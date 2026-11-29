@@ -39,10 +39,13 @@ Reporting the 64 would have buried the real finding in its own noise.
 
 import argparse
 import csv
+import os
 import re
-import subprocess
 import sys
 import unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import addon_entries  # noqa: E402
 
 CITY_PARENTS = {
     "stormwind city", "ironforge", "orgrimmar", "darnassus",
@@ -86,39 +89,13 @@ def areas(path):
 
 
 def entries():
-    """name, kind, parent, era, aliases, straight from the real resolver."""
-    lua = r'''
-local ADDON = "ForAllTheNerds"
-package.path = "tools/?.lua;" .. package.path
-local mock = require("mock_wow"); mock.install()
-local files = {}
-for line in io.lines(ADDON .. ".toc") do
-    local f = line:match("^([%w_/\\%.]+%.lua)%s*$")
-    if f then files[#files + 1] = (f:gsub("\\", "/")) end
-end
-local ns = {}
-for i = 1, #files do assert(loadfile(files[i]))(ADDON, ns) end
-if ns.db then ns.db.showForeverContent = true end
-local seen = {}
-ns.EachEntry(function(e)
-    if seen[e] then return end
-    seen[e] = true
-    -- io.write, not print: mock_wow replaces print with WoW's chat version and
-    -- the output goes into mock.printed instead of stdout.
-    io.write(e.name, "\t", e.kind or "?", "\t", e.parent or "", "\t",
-        e.era or "vanilla", "\t", table.concat(e.aliases or {}, "|"), "\n")
-end)
-'''
-    r = subprocess.run(["lua", "-"], input=lua, capture_output=True, text=True)
-    if r.returncode != 0:
-        sys.exit("could not load the addon: %s" % r.stderr.strip())
-    out = []
-    for line in r.stdout.splitlines():
-        p = line.split("\t")
-        if len(p) >= 5:
-            out.append(dict(name=p[0], kind=p[1], parent=p[2], era=p[3],
-                            aliases=[a for a in p[4].split("|") if a]))
-    return out
+    """Every entry with its aliases, from the addon itself.
+
+    The Lua that does this used to be duplicated here. It lives in
+    tools/addon_entries.py now, because two copies of a loader drift and this
+    file's whole purpose is catching things that drifted.
+    """
+    return addon_entries.load()
 
 
 def main():

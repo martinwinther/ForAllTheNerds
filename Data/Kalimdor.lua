@@ -148,16 +148,6 @@ SubsOf("Mulgore", {
 		},
 	},
 	{
-		name = "Thunder Bluff", faction = "Horde", levels = "Capital",
-		hook = "The tauren capital, built on four mesas joined by rope bridges.",
-		lore = {
-			"Thunder Bluff stands above the grasslands of northern Mulgore. Bridges of wood and rope connect its mesas, and lifts carry visitors up from the plains.",
-			"With Thrall's help, Cairne Bloodhoof and his people drove back the centaur and claimed Mulgore. Cairne built Thunder Bluff as a refuge where tauren of every tribe were welcome.",
-			"Cairne rules as High Chieftain. Druids and shaman have their places in the city, while the Forsaken keep mage and priest trainers in the Pools of Vision beneath Spirit Rise.",
-		},
-		readMore = { "Wowpedia: Thunder Bluff", "Wowpedia: Pools of Vision" },
-	},
-	{
 		name = "The Golden Plains", parent = "Mulgore", faction = "Horde",
 		hook = "The grassland basin south-east of Thunder Bluff, and a favoured hunting ground.",
 		lore = {
@@ -255,16 +245,6 @@ SubsOf("Teldrassil", {
 			"Dolanaar is the night elves' settlement on the tree's slopes, with an inn, a trainer's hall and the administration for the region.",
 			"Its chief concern is the Gnarlpine. Furbolgs were peaceful neighbours and allies of the night elves for a long time, and the Gnarlpine tribe's descent into madness is both a security problem and a real grief.",
 		},
-	},
-	{
-		name = "Darnassus", faction = "Alliance", levels = "Capital",
-		hook = "The night elf capital in Teldrassil's branches, built around a temple to the moon goddess.",
-		lore = {
-			"Darnassus is the night elves' city and the seat of Tyrande Whisperwind, High Priestess of Elune. It holds the Temple of the Moon, the Cenarion Enclave where the druids gather, and the Warrior's Terrace where the Sentinels train.",
-			"The city is new, like the tree. The night elves' old capital was Zin-Azshari and then, after the Sundering, they lived scattered across Kalimdor's forests for ten thousand years without a city at all.",
-			"Tyrande rules alone at present. Malfurion Stormrage, her partner and the first druid, is in the Emerald Dream and not reachable, and the Cenarion Circle's politics under Fandral Staghelm have become difficult in his absence.",
-		},
-		readMore = { "Wowpedia: Darnassus", "Wowpedia: Tyrande Whisperwind" },
 	},
 	{
 		name = "Gnarlpine Hold", parent = "Teldrassil", faction = "Hostile",
@@ -1824,11 +1804,16 @@ SubsOf("Winterspring", {
 		},
 	},
 	{
+		-- There was a second entry for this gorge under Mount Hyjal, marked
+		-- forever, until 2026-11-29. Both clients parent area 2256 to
+		-- Winterspring and neither carries a Mount Hyjal row for it, so that
+		-- copy could never fire. What it said that this did not is folded in.
 		name = "Darkwhisper Gorge", parent = "Winterspring", faction = "Hostile",
 		hook = "A gorge in the far south, full of demons, leading toward Hyjal.",
 		lore = {
 			"Darkwhisper Gorge is a demon-held canyon in southern Winterspring, and the worst corner of the zone by a distance.",
-			"It sits on the approach to Mount Hyjal, which is not accessible from here in any ordinary sense. The demons in the gorge are Legion remnants from the Third War that nobody has cleared.",
+			"It sits on the approach to Mount Hyjal, with no ordinary way through from here. The demons in it are not a new invasion. They are what was left on the mountain's slopes when Archimonde died: survivors of that battle who were cut off, sitting in a canyon nobody has had the strength to clear since.",
+			"The road to the most sacred site in Kalimdor runs through it. That is what the victory left behind.",
 		},
 	},
 	{

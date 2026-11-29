@@ -429,6 +429,36 @@ do
 	end
 end
 
+-- A subzone entry duplicating a zone entry
+--
+-- Data/Index.lua drops these at load, and its comment names Thunder Bluff and
+-- Darnassus as the cases it was written for. The drop is a runtime safety net
+-- and it works, so this was never visible to a player. What it hid is a second
+-- write-up of the same place that nothing can reach: the Darnassus copy under
+-- Teldrassil had drifted into a different account of the city, and because it
+-- was unreachable nothing was ever going to contradict it.
+--
+-- So the net stays and this insists it has nothing to do. P6 found two such
+-- copies on 2026-11-29 and both are gone.
+--
+-- Checking the live index instead of this counter does not work: by the time a
+-- gate can walk ns.Subzones the copy has already been dropped, which is how
+-- the first version of this check came to pass while a copy was sitting in
+-- Data/Kalimdor.lua. Breaking a new check is the only way to learn that.
+do
+	local dropped = ns.Index and ns.Index.droppedSubzoneCopies
+	if dropped == nil then
+		fail("Data/Index.lua did not record droppedSubzoneCopies, so this check is blind")
+	elseif dropped > 0 then
+		local subject = dropped == 1 and "1 subzone entry duplicates a zone entry's name and was"
+			or string.format("%d subzone entries duplicate a zone entry's name and were", dropped)
+		fail("%s dropped at load; remove the duplicate from the data files, "
+			.. "folding in anything the zone entry lacks first", subject)
+	else
+		out("no subzone entry duplicates a zone entry's name")
+	end
+end
+
 section("Prose style")
 
 -- Lua patterns, not regexes: no alternation, so each phrasing is listed.

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.2.26
+
+Three places the addon had written up and never showed anybody.
+
+**Fixed**
+
+- Lordamere Internment Camp, Corrahn's Dagger and the Gates of Ironforge never
+  appeared. Each one names the zone it belongs to so that the addon can tell a
+  Goldshire in Elwynn Forest from a Goldshire anywhere else, and all three named
+  the wrong zone: the first two said Hillsbrad Foothills when the game puts them
+  in the Alterac Mountains, and the Gates said Ironforge when the game reports
+  Dun Morogh to anyone standing at them. Walking into all three told you
+  nothing. They work now.
+- Darkwhisper Gorge had two write-ups and you could only ever reach one of them.
+  The gorge is in Winterspring, and the second write-up filed it under Mount
+  Hyjal, where the game has no such place. There is one entry now, and it keeps
+  what the unreachable one said about the demons being survivors of Archimonde's
+  defeat rather than a new invasion.
+- Thunder Bluff and Darnassus each had a second, unreachable write-up filed
+  under Mulgore and Teldrassil. Darnassus's hidden copy knew something the
+  visible one did not, that the night elves' capital before the Sundering was
+  Zin-Azshari, so the entry you actually see now says it.
+
 ## 1.2.25
 
 One lighthouse, described twice, now described once.

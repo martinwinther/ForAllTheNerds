@@ -52,7 +52,8 @@ ns.EachEntry(function(e)
     if seen[e] then return end
     seen[e] = true
     io.write(e.name, "\t", e.kind or "?", "\t", e.parent or "", "\t",
-        e.era or "vanilla", "\t", table.concat(e.aliases or {}, "|"), "\n")
+        e.era or "vanilla", "\t", table.concat(e.aliases or {}, "|"), "\t",
+        e.faction or "", "\t", e.levels or "", "\t", e.continent or "", "\n")
 end)
 '''
 
@@ -66,16 +67,17 @@ def norm(s):
 
 
 def load():
-    """Return a list of dicts: name, kind, parent, era, aliases."""
+    """Return a list of dicts: name, kind, parent, era, aliases, faction, levels, continent."""
     r = subprocess.run([interpreter(), "-"], input=_LUA, capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit("could not load the addon: %s" % r.stderr.strip())
     out = []
     for line in r.stdout.splitlines():
         p = line.split("\t")
-        if len(p) >= 5:
+        if len(p) >= 8:
             out.append(dict(name=p[0], kind=p[1], parent=p[2], era=p[3],
-                            aliases=[a for a in p[4].split("|") if a]))
+                            aliases=[a for a in p[4].split("|") if a],
+                            faction=p[5], levels=p[6], continent=p[7]))
     if not out:
         sys.exit("the addon loaded but reported no entries")
     return out

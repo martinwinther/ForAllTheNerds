@@ -258,6 +258,16 @@ that we are consistent with ourselves. It now loads the addon as well, and the
 same question is worth asking of every other check here: what does it compare,
 and does either side know anything we did not write?
 
+A fourth limit, found on 2026-11-29 and worth stating separately because it is
+about where a check sits rather than what it reads. A gate placed downstream of
+a fallback tests the fallback. `Data/Index.lua` drops a subzone entry that
+duplicates a zone entry, deliberately, with a comment naming Thunder Bluff and
+Darnassus. A new validator check written to catch that same shape passed while
+one of them was sitting in `Data/Kalimdor.lua`, because the drop had already
+happened before any gate could walk the index. The check now reads the counter
+the drop records instead. Nothing but breaking it on purpose would have shown
+this, which is the whole argument for the deliberate break rule.
+
 ## What was checked and came back clean
 
 - Every capitalised phrase used twice or more across all vanilla entries,

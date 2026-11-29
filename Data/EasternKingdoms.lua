@@ -1122,14 +1122,6 @@ SubsOf("Hillsbrad Foothills", {
 		},
 		readMore = { "Wowpedia: Southpoint Tower", "Wowpedia: Time To Strike" },
 	},
-	{
-		name = "Lordamere Internment Camp", parent = "Hillsbrad Foothills", faction = "Hostile",
-		hook = "One of the orc camps that is still standing, and still holding prisoners.",
-		lore = {
-			"Most of the internment camps emptied when Thrall freed them. This one did not finish emptying. The Syndicate runs it as a holding pen now, with no Alliance involvement at all.",
-			"The camps are the Alliance's least defensible chapter, and the Horde has never let anyone forget them.",
-		},
-	},
 })
 
 -- ---------------------------------------------------------------------------
@@ -1149,6 +1141,19 @@ Zone{
 }
 
 SubsOf("Alterac Mountains", {
+	{
+		-- Area 278 is parented to Alterac Mountains in both clients, so this
+		-- belongs here and not under Hillsbrad Foothills, where it sat until
+		-- 2026-11-29. The resolver requires the declared parent to be the zone
+		-- the player is standing in, so the old grouping meant the entry never
+		-- fired for anyone.
+		name = "Lordamere Internment Camp", faction = "Hostile",
+		hook = "One of the orc camps that is still standing, and still holding prisoners.",
+		lore = {
+			"Most of the internment camps emptied when Thrall freed them. This one did not finish emptying. The Syndicate runs it as a holding pen now, with no Alliance involvement at all.",
+			"The camps are the Alliance's least defensible chapter, and the Horde has never let anyone forget them.",
+		},
+	},
 	{
 		name = "Dalaran", parent = "Alterac Mountains", faction = "Hostile",
 		aliases = { "Dalaran Crater", "Old Dalaran Ruins" },

@@ -194,13 +194,40 @@ Empire.
 
 ### P6. Do the unread fields agree with the client?
 
-`parent` against the client's own `ParentAreaID`. `faction` against who the
-client actually puts on the ground. `levels` against the creatures standing
-there. `era` against which product's `AreaTable` carries the row.
+Mechanised as `tools/check-fields.py`. Run on 2026-11-29.
 
-None of these is read by the gate, so a wrong one has never been contradicted by
-anything. Run 36 found a `faction` field that was set from an assumption about
-who held a beach.
+**`parent` is not a metadata field, it is a switch.** `Detect.lua` resolves a
+subzone through `ns.FindSubIn`, which requires the declared parent to equal the
+zone the player is standing in and returns nothing otherwise. An entry whose
+parent disagrees with the client never fires for anybody. The first run found
+three: Lordamere Internment Camp and Corrahn's Dagger were grouped under
+Hillsbrad Foothills while the client parents both to Alterac Mountains, and the
+Gates of Ironforge inherited Ironforge while the client reports Dun Morogh at
+the Gates. Corrahn's Dagger's own hook said "in the Alterac Mountains" the
+whole time, which is the lesson: the prose was right and the field nobody reads
+was wrong.
+
+**`era` has to be compared on name and parent together.** On the name alone it
+reports three leads and all three are correct entries. The Forbidding Sea is a
+Forever subzone of Riverglades and also five vanilla coastlines; Ruins of
+Lordaeron is a vanilla subzone of Tirisfal Glades and a top-level Forever area.
+On the pair, zero.
+
+**`faction` and `levels` are not testable from the client, and the oracles that
+look right are worse than nothing.** `FactionGroupMask` is territory for the
+map and for PvP, not who holds the ground, and our vocabulary has `Hostile`,
+which the mask cannot express at all: it reports 15 disagreements and every one
+is the probe being wrong. `ExplorationLevel` is where an area stops paying
+exploration experience, which for Gnomeregan reads 10 against a real 24-34. Both
+are written up in `check-fields.py` as dead ends so nobody wires them up.
+
+**The thing worth carrying to every other probe.** Two findings in this run were
+unreachable duplicate entries, and `Data/Index.lua` was already dropping them at
+load, with a comment naming the exact two places. A new validator gate written
+to catch them passed with one sitting in the data files, because by the time any
+gate can walk the index the safety net has already removed the evidence. Only
+breaking the gate on purpose revealed that. A gate downstream of a fallback
+tests the fallback, not the data.
 
 ### P7. What do the sources say that we do not?
 
