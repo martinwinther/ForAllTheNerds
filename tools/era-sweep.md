@@ -9641,3 +9641,79 @@ written up above, where the next audit run will look for it.
 
 Next: P3, P4, P6 and P7. P7 remains the largest and the only one that finds a
 sentence we never wrote.
+
+### 2026-11-29, audit P6: do the unread fields agree with the client?
+
+Mechanised as `tools/check-fields.py`. Six findings, three of them live bugs and
+three dead source, plus two oracles that had to be thrown away and one gate that
+had to be rewritten after it passed with the defect in front of it.
+
+**Three entries could never fire.** `Detect.lua` resolves a subzone through
+`ns.FindSubIn`, which returns nothing unless the declared parent equals the zone
+the player is standing in. So a wrong `parent` is not untidy metadata, it is an
+entry switched off:
+
+- Lordamere Internment Camp, area 278, parented to Alterac Mountains in both
+  clients, sat in the Hillsbrad Foothills block.
+- Corrahn's Dagger, area 1679, the same, and its own hook said "High ground in
+  the Alterac Mountains" the entire time.
+- Gates of Ironforge, area 809, parented to Dun Morogh, inherited Ironforge
+  from its block. Standing at the Gates the client reports Dun Morogh.
+
+All three now resolve. Checked the way P1 taught, by feeding the client's own
+zone string to the real resolver rather than trusting the validator: nil before,
+the right entry after.
+
+**Three unreachable duplicates.** Darkwhisper Gorge had a second entry under
+Mount Hyjal marked forever, and neither client carries a Mount Hyjal row for it,
+so the Winterspring entry was always the one that answered. Thunder Bluff and
+Darnassus each had a subzone copy, under Mulgore and Teldrassil. The Thunder
+Bluff copy was byte-identical to the zone entry. The Darnassus copy was not: it
+had drifted into a second, different account of the city, naming Zin-Azshari as
+the old capital, which the live entry did not say. That is the real cost of an
+unreachable entry. Nothing reads it, so nothing contradicts it, and it quietly
+becomes a second version of the truth. Everything either copy had and its
+survivor lacked is folded in, Zin-Azshari included.
+
+**The correction I have to record.** I first called the city copies a
+player-visible bug. They were not. `Data/Index.lua` has dropped exactly this
+shape at load since long before this run, with a comment naming Thunder Bluff
+and Darnassus as the cases it was written for. The copies were dead source, not
+a live defect, and the write-up above says so.
+
+**The gate that could not fire.** The first version of the new validator check
+walked the index looking for a subzone entry sharing a zone entry's name. It
+reported clean with a Thunder Bluff copy sitting in `Data/Kalimdor.lua`,
+because the index drop had already removed it before any gate could look. Only
+the deliberate break showed that, and the break is the only reason this is a
+working check rather than a decoration. `Data/Index.lua` now records the drop
+count and the validator fails when it is not zero, so the runtime keeps its
+safety net and the source is held to not needing it. Broken both ways after
+rewriting: one copy gives the singular message and exit 1, two give the plural.
+
+**Two oracles thrown away, which is the more useful half of this run.**
+`AreaTable.FactionGroupMask` looks like an oracle for `faction` and is not. It
+is territory for the map and for PvP, it is set on 65 of 1212 rows, and our
+vocabulary has `Hostile`, which it cannot express. Compared anyway it reports 15
+disagreements, every one of them the probe being wrong: the Deadmines is in
+Alliance territory and held by the Defias, so the client says Alliance, the
+entry says Hostile, and both are right. `AreaTable.ExplorationLevel` looks like
+an oracle for `levels` and is not: it is where an area stops paying exploration
+experience, and for Gnomeregan it reads 10 against a real 24-34. Both are
+written into `check-fields.py` under what it cannot test, with the numbers, so
+nobody wires them up on a quiet afternoon. `faction` and `levels` remain
+unverified by anything, and the honest oracle for `levels` is the level of the
+creatures standing there, which needs the creature dump bound to subzone
+geometry. That binding does not exist.
+
+**One thing found in passing, recorded not acted on.** The `wow_classic_era`
+AreaTable has 131 rows with an id above 5000, including Test Dungeon, Elsewhen
+and a second Felwood with its own children. Our vanilla oracle is therefore not
+purely 1.12. Nothing in the corpus matches only such a row, so nothing is wrong
+today, but P1 treats a row's existence as proof the client has the name and this
+is a way that could be true of a row no 1.12 player could reach.
+
+974 entries now, down from 977.
+
+Next: P3, P4 and P7. P7 is still the largest and the only one that finds a
+sentence we never wrote.

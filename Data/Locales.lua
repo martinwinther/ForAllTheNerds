@@ -100,7 +100,14 @@ SubsOf("Hillsbrad Foothills", {
 			"The Darrow name is all over this part of Lordaeron: Darrowmere Lake, the village of Darrowshire out in the Plaguelands, and Caer Darrow on its island in the lake. Nothing in this period says where the name came from, or which of them carried it first.",
 		},
 	},
+})
+
+SubsOf("Alterac Mountains", {
 	{
+		-- Area 1679 is parented to Alterac Mountains in both clients, which the
+		-- hook below already said in words. It sat in the Hillsbrad Foothills
+		-- block until 2026-11-29, and the resolver requires the declared parent
+		-- to be the zone the player is in, so it never fired.
 		name = "Corrahn's Dagger", faction = "Hostile",
 		hook = "High ground in the Alterac Mountains, with the Syndicate holding it.",
 		lore = {
@@ -108,9 +115,6 @@ SubsOf("Hillsbrad Foothills", {
 			"Titles, land and income went in one stroke, and they have been financing a grudge ever since, working the ridges above Hillsbrad for whatever the roads and the mines will yield. They are better dressed than ordinary bandits and no less dangerous for it.",
 		},
 	},
-})
-
-SubsOf("Alterac Mountains", {
 	{
 		name = "The Uplands", faction = "Hostile",
 		hook = "Alterac's old bread basket, and where the Syndicate is strongest.",

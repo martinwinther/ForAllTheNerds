@@ -104,6 +104,12 @@ local function build()
 		table.sort(list, function(a, b) return a.name < b.name end)
 	end
 
+	-- Recorded, not just logged: tools/validate.lua fails when this is not
+	-- zero. The drop above is a runtime safety net and should never have
+	-- anything to do, because a subzone copy of a zone entry is a second
+	-- write-up that nothing can reach and nothing will ever contradict.
+	ns.Index.droppedSubzoneCopies = dropped
+
 	U.Debug("index built: %d zones, %d subzones, %d instances (%d duplicate subzone keys dropped)",
 		ns.Index.zones, ns.Index.subs, ns.Index.instances, dropped)
 end

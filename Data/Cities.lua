@@ -172,7 +172,13 @@ SubsOf("Ironforge", {
 		readMore = { "Wowpedia: Mystic Ward", "Wowpedia: Hall of Mysteries" },
 	},
 	{
-		name = "Gates of Ironforge", faction = "Alliance",
+		-- Area 809 is parented to Dun Morogh, not to Ironforge, in both
+		-- clients: standing at the Gates the client reports the zone as Dun
+		-- Morogh. The entry stays here with the rest of the city material, but
+		-- it has to declare the parent the client will report, because the
+		-- resolver requires the two to agree. Until 2026-11-29 it inherited
+		-- Ironforge from the block and never fired.
+		name = "Gates of Ironforge", parent = "Dun Morogh", faction = "Alliance",
 		hook = "The mountain's front door, opening onto Dun Morogh's snow.",
 		lore = {
 			"The Gates open at the top of the great ramp in central Dun Morogh and they are built to be held. They are not the only way in. The Deeprun Tram runs under the mountains from Stormwind and surfaces inside Tinker Town.",
@@ -400,7 +406,7 @@ Zone{
 	name = "Darnassus", continent = KA, faction = "Alliance", levels = "Capital",
 	hook = "A city grown in the branches of a sick World Tree, ruled by a priestess whose partner is asleep.",
 	lore = {
-		"Darnassus sits in the branches of Teldrassil and it is the night elves' capital. It is also brand new. The night elves had no city for ten thousand years: after the Sundering they scattered into Kalimdor's forests and lived as guardians rather than citizens.",
+		"Darnassus sits in the branches of Teldrassil and it is the night elves' capital. It is also brand new. Their capital before the Sundering was Zin-Azshari, and for the ten thousand years after it they had no city at all: they scattered into Kalimdor's forests and lived as guardians rather than citizens.",
 		"Tyrande Whisperwind rules as High Priestess of Elune. She leads alone, because Malfurion Stormrage, the first druid and her partner, is in the Emerald Dream and has not come back. In his absence the Cenarion Circle's politics have fallen to Fandral Staghelm, who pushed for Teldrassil and for the attempt to recover the night elves' lost immortality.",
 		"That attempt is failing. Teldrassil was planted without the dragon Aspects' blessings, it is sick, and the corruption is spreading into the furbolgs and the barrow dens. The night elves are mortal now, they are in the Alliance now, and both of those are recent, unwelcome facts that the city is still absorbing.",
 	},

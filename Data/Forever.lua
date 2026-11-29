@@ -92,16 +92,6 @@ Zone{
 
 SubsOf("Mount Hyjal", {
 	{
-		name = "Darkwhisper Gorge", parent = "Mount Hyjal", faction = "Hostile",
-		era = "forever", spoiler = true,
-		hook = "The demon-held canyon on the approach to Hyjal, never cleared after the Third War.",
-		lore = {
-			"Darkwhisper Gorge runs up out of southern Winterspring toward Hyjal, and it has been held by Burning Legion remnants since the Third War ended.",
-			"These are not a new invasion. They are what was left on the mountain's slopes when Archimonde died: demons that survived the battle, were cut off, and have been sitting in a canyon nobody had the strength to clear.",
-			"The road to the most sacred site in Kalimdor runs through a canyon full of demons. That is what the victory left behind.",
-		},
-	},
-	{
 		name = "Nordrassil", parent = "Mount Hyjal", faction = "Neutral",
 		era = "forever", spoiler = true,
 		hook = "The first World Tree, spent to kill a demon lord and still standing over the Well.",
