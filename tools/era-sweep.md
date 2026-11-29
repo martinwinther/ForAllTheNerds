@@ -9717,3 +9717,29 @@ is a way that could be true of a row no 1.12 player could reach.
 
 Next: P3, P4 and P7. P7 is still the largest and the only one that finds a
 sentence we never wrote.
+
+### 2026-11-29, release 1.2.26
+
+Martin called it straight after P6. Both version strings read 1.2.26.
+
+**What a player gets.** Three entries that were switched off are on: Lordamere
+Internment Camp, Corrahn's Dagger and the Gates of Ironforge. The CHANGELOG
+explains the parent field in the player's terms, as the thing that tells a
+Goldshire in Elwynn Forest from a Goldshire anywhere else, because that is the
+only reason a reader should care what the field is for. Two entries gained a
+sentence from a copy nobody could reach, Darkwhisper Gorge on the demons being
+Archimonde's survivors and Darnassus on Zin-Azshari.
+
+**What rode along without shipping.** `tools/check-fields.py` is new and not in
+CI, `tools/check-names.py` lost its duplicated loader, and the audit documents
+grew the gate-placement lesson. The one shipped change beyond entry data is the
+counter `Data/Index.lua` now records for the validator, which costs a player
+nothing.
+
+**The release carries a correction as well as a fix**, which is worth saying
+plainly in the log even though the CHANGELOG has no reason to mention it: two of
+P6's six findings were dead source rather than live defects, because
+`Data/Index.lua` was already dropping them, and the first version of the new
+gate passed with the defect in front of it.
+
+Next: P3, P4 and P7 remain.
