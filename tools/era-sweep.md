@@ -9743,3 +9743,81 @@ P6's six findings were dead source rather than live defects, because
 gate passed with the defect in front of it.
 
 Next: P3, P4 and P7 remain.
+
+### 2026-11-30, audit P3: who else says this, and was it checked there too?
+
+One entry finding, one probe defect, and a set of false positives worth keeping
+so nobody runs the same filters again expecting more.
+
+**Method.** `tools/dump-prose.lua` gives 974 entries and 102,684 words. Shingled
+into eight-word runs, keeping runs that appear in more than one entry, that is
+231 shared runs across 71 entry groups, which is readable in one sitting. Exact
+repeated sentences were only 4, so the copying in this corpus is paraphrase
+rather than duplication, and a probe that only looks for identical text would
+have reported almost nothing.
+
+**The finding: Medivh in the Dalaran student list.** Two entries name the
+archmages who studied at Dalaran. `Dalaran` in `Data/EasternKingdoms.lua` says
+Khadgar, Jaina Proudmoore, Antonidas and Kel'Thuzad studied in the Violet
+Citadel. `City of Dalaran` in `Data/Forever.lua` said the same four with Medivh
+in front of them. Nothing supports him in that list. Medivh held Karazhan as
+the last Guardian of Tirisfal, his power came from Aegwynn rather than from any
+school, and the wiki's account of him has Dalaran sending him apprentices,
+Khadgar among them, after he had rebuked dozens. The Dalaran article mentions
+him once, in a Legion-era image caption. The four-name version is the verified
+one and the five-name version had grown a name, so Medivh is out of it.
+
+**The probe defect, which is the more durable half.** `check-names.py` opened by
+claiming it matched "every entry name and alias" against the client's AreaTable.
+It did not. The test was a single `any()` over the name and the aliases
+together, so any entry whose own name matched an area was never examined
+further, and no alias was ever really tested. It had been passing in that state
+since the probe was written, through P1, P5, P2 and P6. The name test now stands
+on its own, and it still passes, which says no entry was leaning on an alias to
+match.
+
+**Aliases now have a standard, and it is deliberately not the same standard.**
+An alias is not only a claim that the client says this. Of 45, twenty-one are an
+article or an apostrophe away from their own entry's name, and nine are areas a
+client really carries, including three that only Forever has, which is how a
+vanilla entry keeps working on the Forever client. Raven Hill Cemetery is the
+case that settles the principle: its useful alias is `The Cemetary`, the
+client's own misspelling, and the correctly spelled one sits beside it. Holding
+that to "must be an area" would delete the thing that works. So the rule is that
+an alias passes if any client carries it or if it collapses onto a name that
+one does, and the eleven that do neither are listed in `ALLOWED_ALIAS` with a
+reason each. Broken both ways: an invented `Corrahn's Spire` reports
+`UNEXPLAINED ALIAS` and exit 1, and deleting the `Andorhal` reason does the
+same.
+
+**Two aliases checked properly for the first time, with one near miss.**
+`Gunstan's Dig` sits on an entry named `Gunstan's Post`, and both have wiki
+articles, which is the alias-theft shape P8 found three times. It is not theft:
+`Gunstan's Post` redirects to `Gunstan's Dig`, so they are one camp and the
+wiki prefers the alias. `Ruins of Darrowshire` and `O'Breen's Encampment` have
+no article and no area row at all; they are natural phrasings of their own
+entry's place rather than names of other places, so they stay as lookup help
+with that said plainly.
+
+**False positives, recorded so the filters are not re-run.** Counts looked like
+the ideal automatic contradiction detector. 116 counted nouns, 4 with more than
+one count, and all 4 were the probe: the five dragon Aspects against the four
+scepter shards are both correct, dwarf clans against centaur clans are
+different nouns, and one was a parse artefact on the word "is". Settling the
+Aspects took reading the scepter quest chain to find that a bronze shard exists
+and is simply the one never recovered, because Anachronos holds it. Reused
+background is not an error in this corpus either: the ogres being Gul'dan's
+leavings appears in four entries, consistent in all four, and the same fact
+belongs wherever it is relevant in a per-place addon.
+
+**Closed while here.** ptk042 reported two places, Dalaran and Alterac
+Mountains. Only the Dalaran work was written up at the time. The Alterac
+Mountains zone entry carries the corrected sentence, that Dalaran is "crushed by
+the demon Archimonde during the Legion's invasion and sitting under a dome its
+own wizards raised over the ruins afterwards", so the 1.2.22 fix did cover both
+reports. Checked the deleted names too: Shok'Thokar, Thalassian Vanguard Camp,
+The Sludgewerks, Whisperwind Grove and The Red Reaches appear nowhere in the
+data, and no prose claims a Darrow family or a Zeppelin Master. Corrections
+from earlier runs were carried across.
+
+Next: P4, whether an entry's only source is another of our entries, and P7.

@@ -78,6 +78,45 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", "", s)
 
 
+# Aliases that no client AreaTable carries and that are not an article or
+# punctuation variant of a name that one does. Each needs a reason it exists.
+ALLOWED_ALIAS = {
+    # The two halves players name. The client reports "Blackrock Spire" inside
+    # both and has no row for either half.
+    ("Blackrock Spire", "Lower Blackrock Spire"): "player name for the lower half",
+    ("Blackrock Spire", "Upper Blackrock Spire"): "player name for the upper half",
+    # The area's name from Wrath onward. Kept so anyone who knows it by that
+    # name finds the entry; 1.2.22 took the crater out of the prose.
+    ("Dalaran", "Dalaran Crater"): "the later name for this ground, prose corrected in 1.2.22",
+    # Natural phrasings of the same place. No client row, and no article under
+    # the alias either, so they are lookup help and nothing more.
+    ("Darrowshire", "Ruins of Darrowshire"): "natural phrasing of the ruin; no row, no article",
+    ("O'Breen's Camp", "O'Breen's Encampment"): "natural phrasing of the camp; no row, no article",
+    # The wall the gates stand in. This entry covers both and the wall has no
+    # area row of its own.
+    ("Gates of Ahn'Qiraj", "Scarab Wall"): "the wall the gates stand in, covered by this entry",
+    # The wiki's own title for the camp, sourced to the flight map point;
+    # Gunstan's Post redirects to it.
+    ("Gunstan's Post", "Gunstan's Dig"): "the wiki's title for this camp, Post redirects to Dig",
+    # The correct spelling, kept beside the client's misspelling. "The Cemetary"
+    # is the alias that actually matches what the client reports.
+    ("Raven Hill Cemetery", "The Cemetery"): "correct spelling beside the client's own The Cemetary",
+    # The town's name. The client's row is "Ruins of Andorhal".
+    ("Ruins of Andorhal", "Andorhal"): "the town's name; the client's row is the ruins",
+    # Both names players use for The Stockade. The client has neither.
+    ("The Stockade", "Stormwind Stockade"): "player name; the client has neither spelling",
+    ("The Stockade", "The Stockades"): "player name; the client has neither spelling",
+}
+
+
+def bare(s):
+    """Drop a leading article and all punctuation, so "The Dream Bough" and
+    "Dream Bough" collapse and an apostrophe difference does not matter."""
+    s = unicodedata.normalize("NFKD", s).lower().strip()
+    s = re.sub(r"^(the|a|an)\s+", "", s)
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
 def areas(path):
     out = {}
     with open(path, encoding="utf-8") as fh:
@@ -122,13 +161,38 @@ def main():
             skipped["allowed"] += 1
             continue
         table = tables.get(e["era"], tables["vanilla"])
-        if not any(norm(c) in table for c in [e["name"]] + e["aliases"]):
+        if norm(e["name"]) not in table:
             leads.append(e)
 
+    # Aliases, to the weaker standard the docstring describes. Fine if any
+    # client carries the string, or if it collapses onto a name that one does.
+    anywhere = set(tables["vanilla"]) | set(tables["forever"])
+    unexplained = []
+    for e in rows:
+        rooted = {bare(e["name"])}
+        for a in e["aliases"]:
+            if norm(a) in anywhere:
+                rooted.add(bare(a))
+        for a in e["aliases"]:
+            if norm(a) in anywhere or bare(a) in rooted:
+                continue
+            if (e["name"], a) in ALLOWED_ALIAS:
+                continue
+            unexplained.append((e, a))
+
     print("%d entries, %d not testable %s" % (len(rows), sum(skipped.values()), skipped))
-    if not leads:
-        print("\nevery testable entry matches an area its client knows")
+    print("%d aliases, %d listed in ALLOWED_ALIAS with a reason, %d unexplained"
+          % (sum(len(e["aliases"]) for e in rows), len(ALLOWED_ALIAS), len(unexplained)))
+    for e, a in unexplained:
+        print("  UNEXPLAINED ALIAS  %r on %s: no client carries it and it is not a"
+              " variant of a matched name. Give it a row in ALLOWED_ALIAS or drop it."
+              % (a, e["name"]))
+    if not leads and not unexplained:
+        print("\nevery testable entry matches an area its client knows, and every"
+              " alias is accounted for")
         return 0
+    if not leads:
+        return 1
 
     print("\n%d entries whose name and aliases match no area in their own client:\n"
           % len(leads))
