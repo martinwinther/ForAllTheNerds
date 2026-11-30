@@ -137,6 +137,37 @@ been applied to the entry the error was spotted in and never carried across.
 **A correction is not finished when the entry it was found in is fixed.** The
 same holds for an unverified claim: it spreads by being reused.
 
+Run on 2026-11-30. The method that worked: dump the prose with
+`tools/dump-prose.lua`, shingle it into eight-word runs, keep the runs that
+appear in more than one entry, and then read the whole sentence from each side.
+102,000 words gave 71 entry groups, which is a readable afternoon. Exact
+repeated sentences were only 4, so paraphrase is where the work is.
+
+**What it found is the shape to look for: a list copied and then extended in one
+copy only.** Two Dalaran entries named the archmages who studied there. One said
+Khadgar, Jaina Proudmoore, Antonidas and Kel'Thuzad; the other said the same
+four with Medivh in front. Nothing supports Medivh in it. He held Karazhan as
+Guardian of Tirisfal, Dalaran sent him apprentices rather than teaching him,
+and he rebuked most of them. The shorter list was the verified one and the
+longer had grown a name.
+
+**Where it found nothing, and why that is worth knowing.** Reused background is
+not an error here, because the addon is per-place and the same fact belongs
+wherever it is relevant. The ogres being Gul'dan's leavings appears in four
+entries and is consistent in all four. Counts looked like the best automatic
+contradiction detector and produced four flags, every one a false positive: the
+five dragon Aspects against the four scepter shards are both right, and dwarf
+clans against centaur clans are different nouns. Checking the shards took
+reading the quest chain to find that the bronze shard exists and is simply
+never recovered.
+
+**Do not trust a probe's own description of itself.** `check-names.py` said it
+matched every entry name and alias against the client. Its test was one `any()`
+over the name and the aliases together, so an entry whose own name matched was
+never examined again and no alias was ever really checked. It had been passing
+in that state for weeks. The name test is now its own, and aliases are held to a
+weaker standard with every unconfirmable one listed with a reason.
+
 ### P4. What is this entry's only source?
 
 For each claim, name the oracle. If the honest answer is "another of our

@@ -820,7 +820,12 @@ Instance{
 	aliases = { "The City of Dalaran" },
 	hook = "Inside the Kirin Tor's ruined city, through a sewer grate in the western wall.",
 	lore = {
-		"Dalaran was the magocracy, and the Violet Citadel at its centre was the finest school of arcane learning in the world. Medivh, Khadgar, Jaina Proudmoore, Antonidas and Kel'Thuzad all studied here.",
+		-- Medivh was in this list until 2026-11-30 and nothing supports him in
+		-- it. He held Karazhan as Guardian of Tirisfal, Dalaran sent him
+		-- apprentices rather than teaching him, and he rebuked most of them.
+		-- The sibling entry in Data/EasternKingdoms.lua never named him, which
+		-- is what P3 is for: the same list, extended in one copy only.
+		"Dalaran was the magocracy, and the Violet Citadel at its centre was the finest school of arcane learning in the world. Khadgar, Jaina Proudmoore, Antonidas and Kel'Thuzad all studied here.",
 		"Archimonde destroyed it during the Legion's invasion. The mages threw everything they had into a shield and the demon broke it and crushed the city underneath. What is visible from the Alterac Mountains is the ruin and the dome the wizards raised over the heart of it afterwards, with the outskirts outside patrolled by Kirin Tor who keep people out.",
 		"Kel'Thuzad is the name that hangs over the place. He was a Kirin Tor archmage until Dalaran expelled him for studying necromancy, and he went north, found the Lich King, and came back with the plague that killed Lordaeron. The order that threw him out paid for it as much as anyone.",
 	},

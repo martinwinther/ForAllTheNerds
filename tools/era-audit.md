@@ -268,6 +268,15 @@ happened before any gate could walk the index. The check now reads the counter
 the drop records instead. Nothing but breaking it on purpose would have shown
 this, which is the whole argument for the deliberate break rule.
 
+A fifth, from P3 on 2026-11-30, and it is about the checks again rather than the
+prose. A probe's own description of itself is a claim like any other and it can
+be wrong. `check-names.py` said in its first paragraph that it matched every
+entry name and alias against the client. Its test was one `any()` over the name
+and the aliases together, so no alias was ever tested and any entry whose own
+name matched was never looked at again. It passed in that state through four
+audit runs. Read what a check does, not what it says it does, and the cheapest
+way to read it is to break it.
+
 ## What was checked and came back clean
 
 - Every capitalised phrase used twice or more across all vanilla entries,
