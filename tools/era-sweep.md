@@ -9821,3 +9821,26 @@ data, and no prose claims a Darrow family or a Zeppelin Master. Corrections
 from earlier runs were carried across.
 
 Next: P4, whether an entry's only source is another of our entries, and P7.
+
+### 2026-11-30, release 1.2.27
+
+Martin called it after P3. Both version strings read 1.2.27.
+
+**This is a thin release and the log should say so.** One name comes out of one
+sentence: Medivh is no longer listed among the archmages who studied at
+Dalaran. That is the whole player-visible change. The entry is inside the
+Forever instance of the city, marked spoiler, so a player with Forever content
+switched off will see no difference at all.
+
+**The CHANGELOG argues the case rather than stating it**, because a reader who
+knows the lore might otherwise think the removal is the error. The four names
+left in the sentence are all genuine Dalaran students, which is exactly why the
+fifth survived being read so many times.
+
+**What rode along without shipping.** The repair to `check-names.py`, which had
+never tested a single alias, and the `ALLOWED_ALIAS` list of eleven reasons.
+Neither is in the zip. That repair is the more valuable half of P3 and it
+reaches no player, which is worth remembering the next time a release looks
+thin: the probes are not the product.
+
+Next: P4 and P7.

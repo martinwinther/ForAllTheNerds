@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.27
+
+One name removed from one sentence, and it is the right name to remove.
+
+**Fixed**
+
+- The write-up inside Dalaran no longer says Medivh studied there. The four
+  archmages it names alongside him all did, which is how the claim survived
+  being read: Khadgar was Dalaran's own novice, Jaina Proudmoore trained under
+  Antonidas, and Kel'Thuzad was a Kirin Tor archmage until they expelled him.
+  Medivh was none of that. He held Karazhan as the last Guardian of Tirisfal,
+  his power came from his mother rather than from any school, and Dalaran's
+  part in his story was sending him apprentices he mostly turned away. The
+  entry for the ground outside the city never named him, which is what gave
+  him away.
+
 ## 1.2.26
 
 Three places the addon had written up and never showed anybody.
