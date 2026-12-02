@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.28
+
+The grave in Tirisfal now gets the teaching line right.
+
+**Fixed**
+
+- Faol's Rest had Arthas Menethil as Archbishop Faol's own best student. He was
+  not. Faol took Uther as his apprentice before the First War and later made him
+  the first paladin of Azeroth; Arthas was trained in the order Faol founded a
+  generation afterwards, by Uther. The entry now says so, which is the line the
+  paragraph was reaching for: the Silver Hand ran from Faol to Uther to Arthas,
+  and the grave's whole point is that the man who started it died before he
+  could see where it ended up.
+
 ## 1.2.27
 
 One name removed from one sentence, and it is the right name to remove.

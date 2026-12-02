@@ -177,6 +177,37 @@ The sweep found entries contradicting each other many times, because a
 contradiction is visible. Two entries quietly agreeing on something false is
 not, and nothing in the build can see it.
 
+Run on 2026-12-02. **The claim-level version of this probe cannot be
+mechanised, and saying why is part of the answer.** No claim in the corpus
+carries its own source. `readMore` looks like one and is not: it is an optional
+hint, 368 of 974 entries have none at all, and the sweep verified most of what
+it verified against quest text that `readMore` was never going to cite. A
+missing `readMore` is not evidence of anything.
+
+**What does record sources is the ledger, and nothing read that column.**
+`tools/era-terms.tsv` carries a source for all 2,493 terms, and until this run
+`validate.lua` parsed columns 1, 2, 3 and 5 and skipped 4. The one place in the
+project that says where evidence came from was the one place nothing checked.
+Six rows had drifted to a shorter spelling, all six really citing cmangos. The
+validator now requires every row to name a recognised oracle, and restricts the
+two inward-pointing sources to the verdicts where pointing inward is the right
+answer: "our prose" to `fragment`, where the claim is about our own
+capitalisation, and "tools/" to `out-of-era`, where the row records a ban.
+
+**For the prose, target the reading rather than reading everything.** The
+claims most at risk are relational ones, X was Y's son or student or killer,
+resting on a term whose only oracle is the wiki or a `history` verdict, because
+a relation is easy to assume and nothing in the game text states it. Filtering
+for that gave 10 sentences out of 102,000 words, which is an hour's work, and
+one of them was wrong: Faol's Rest had Arthas Menethil as Alonsus Faol's own
+best student. The wiki lists Faol's students and Arthas is not among them.
+Uther was Faol's apprentice and the first paladin; Arthas was Uther's pupil.
+
+That error could not have been caught by P3, because only one entry says
+anything about it. **A claim made once is the hardest kind to check, and the
+relational filter is the cheapest way found so far to pick those worth
+reading.**
+
 ### P5. Does the linked article describe this place?
 
 **Mechanised: `tools/check-refs.py`.** Fails on a dead reference, and reports

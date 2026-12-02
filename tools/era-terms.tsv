@@ -2095,12 +2095,12 @@ Frostmaw	vanilla	Named in 1.12 creature_template 4504 (Frostmaw)	cmangos 1.12.1 
 Gallows' Corner	vanilla	Original Alterac crossroads with Crushridge ogres and ruined scout tower	warcraft.wiki.gg/wiki/Gallows%27_Corner	cs
 Genavie Callow	vanilla	Named in 1.12 creature_template 4486 (Genavie Callow)	cmangos 1.12.1 creature_template 4486	cs
 Gnarlpine Hold	vanilla	Named in 1.12 quest_template 486 (Ursal the Mauler)	cmangos 1.12.1 quest_template 486	cs
-Go'Shek Farm	vanilla	Original area and Horde farm described in quest 659	cmangos quest_template 659; Go'Shek Farm original-game section	cs
-Grimesilt Dig Site	vanilla	Original excavation with Dorius Stonetender and the outhouse quest	Grimesilt Dig Site; cmangos quests 3367 and 4449	cs
+Go'Shek Farm	vanilla	Original area and Horde farm described in quest 659	cmangos 1.12.1 quest_template 659; warcraft.wiki.gg Go'Shek Farm, original-game section	cs
+Grimesilt Dig Site	vanilla	Original excavation with Dorius Stonetender and the outhouse quest	cmangos 1.12.1 quest_template 3367 and 4449; warcraft.wiki.gg Grimesilt Dig Site	cs
 Grimson	vanilla	Short form of Grimson the Pale, the tainted foreman at Deep Elem Mine	cmangos 1.12.1 creature_template 1972; quest_template 424	cs
-Growless Cave	vanilla	Original yeti cave with Flame of Uzel; quest 553 describes the cave	Growless Cave; cmangos quest_template 553	cs
-Hammertoe's Digsite	vanilla	Original Badlands excavation attacked by Dark Iron dwarves	Hammertoe's Digsite; cmangos quest 719	cs
-Harvest	vanilla	Harvest Golem is creature 36; existing Dust Plains prose uses the shortened name	cmangos creature_template 36	cs
+Growless Cave	vanilla	Original yeti cave with Flame of Uzel; quest 553 describes the cave	cmangos 1.12.1 quest_template 553; warcraft.wiki.gg Growless Cave	cs
+Hammertoe's Digsite	vanilla	Original Badlands excavation attacked by Dark Iron dwarves	cmangos 1.12.1 quest_template 719; warcraft.wiki.gg Hammertoe's Digsite	cs
+Harvest	vanilla	Harvest Golem is creature 36; existing Dust Plains prose uses the shortened name	cmangos 1.12.1 creature_template 36	cs
 Harvest Festival	vanilla	Named in 1.12 quest_template 8149 (Honoring a Hero)	cmangos 1.12.1 quest_template 8149	cs
 Ilkrud Magthrull	vanilla	Named in 1.12 creature_template 3664 (Ilkrud Magthrull)	cmangos 1.12.1 creature_template 3664	cs
 Krazek	vanilla	Named in 1.12 creature_template 773 (Krazek)	cmangos 1.12.1 creature_template 773	cs
@@ -2114,7 +2114,7 @@ Ruins of Alterac	vanilla	Original ruined city in Alterac Mountains	warcraft.wiki
 Thule	vanilla	Named in 1.12 creature_template 1947 (Thule Ravenclaw)	cmangos 1.12.1 creature_template 1947	cs
 Ursal	vanilla	Named in 1.12 creature_template 2039 (Ursal the Mauler)	cmangos 1.12.1 creature_template 2039	cs
 William Pestle	vanilla	Named in 1.12 creature_template 253 (William Pestle)	cmangos 1.12.1 creature_template 253	cs
-Wraiths	fragment	Sentence-opening common creature noun; quest 5225 names wraiths and ghosts	cmangos quest_template 5225	cs
+Wraiths	fragment	Sentence-opening common creature noun; quest 5225 names wraiths and ghosts	cmangos 1.12.1 quest_template 5225	cs
 Apothecary Zamah	vanilla	Name or shortened form of Apothecary Zamah	cmangos 1.12.1 creature_template 3419	cs
 Balos Jacken	vanilla	Name or shortened form of Balos Jacken	cmangos 1.12.1 creature_template 5089	cs
 Blue	fragment	Colour adjective before dragonkin	prose grammar	cs
