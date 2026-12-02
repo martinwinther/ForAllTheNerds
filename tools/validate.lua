@@ -621,6 +621,7 @@ section("Era scope")
 -- "ci" scans the prose for the term in any case, and "cs" is for the two whose
 -- lower-cased form is ordinary English.
 local LEDGER, OOE_CI, ledgerRows = {}, {}, 0
+local SOURCES = {}
 do
 	local path = root .. "tools/era-terms.tsv"
 	local fh = io.open(path, "r")
@@ -635,6 +636,7 @@ do
 				for field in (line .. "\t"):gmatch("([^\t]*)\t") do col[#col + 1] = field end
 				local term, verdict = col[1] or "", col[2] or ""
 				local evidence, match = col[3] or "", col[5] or "cs"
+				local source = col[4] or ""
 				if term == "" or verdict == "" then
 					fail("tools/era-terms.tsv line %d has no term or no verdict", lineNo)
 				elseif LEDGER[term] then
@@ -642,6 +644,8 @@ do
 				else
 					ledgerRows = ledgerRows + 1
 					LEDGER[term] = { verdict = verdict, evidence = evidence }
+					SOURCES[#SOURCES + 1] = { term = term, verdict = verdict,
+						source = source, lineNo = lineNo }
 					if verdict == "out-of-era" and match == "ci" then
 						OOE_CI[#OOE_CI + 1] = { term = term, evidence = evidence }
 					end
@@ -649,6 +653,72 @@ do
 			end
 		end
 		fh:close()
+	end
+end
+
+-- Every row has to name an oracle
+--
+-- P4 asks what a claim's only source is, and the honest answer for a term is
+-- whatever the ledger's fourth column says. Nothing read that column until
+-- 2026-12-02, so it was the one record in the project that recorded where
+-- evidence came from and was itself unchecked. Six rows had drifted to a
+-- shorter spelling by then, all six really citing cmangos.
+--
+-- The vocabulary is deliberately short. An oracle prefix means a source
+-- outside this project: the 1.12.1 dump, a client AreaTable, Forever, or the
+-- wiki. Two prefixes point inward and are restricted to the verdicts where
+-- pointing inward is the right answer. "our prose" and "prose grammar" belong
+-- only to `fragment`, where the claim really is about our own writing: that
+-- "Tuesday" or "Water" was capitalised at the start of a sentence and is not a
+-- name. "tools/" belongs only to `out-of-era`, where the row records a ban and
+-- the evidence column carries the expansion that justifies it.
+do
+	local ORACLE = {
+		"cmangos 1.12.1", "wow_classic_era", "wowf", "Forever",
+		"warcraft.wiki.gg", "https://warcraft.wiki.gg/",
+	}
+	local INWARD = {
+		["our prose"] = "fragment", ["prose grammar"] = "fragment",
+		["tools/"] = "out-of-era",
+	}
+	local function startsWith(s, prefix)
+		return s:sub(1, #prefix) == prefix
+	end
+
+	local offenders = 0
+	for i = 1, #SOURCES do
+		local row = SOURCES[i]
+		local src = row.source
+		if src == "" then
+			offenders = offenders + 1
+			fail("tools/era-terms.tsv line %d, %q, names no source", row.lineNo, row.term)
+		else
+			local inwardFor = nil
+			for prefix, verdict in pairs(INWARD) do
+				if startsWith(src, prefix) then inwardFor = verdict end
+			end
+			if inwardFor then
+				if row.verdict ~= inwardFor then
+					offenders = offenders + 1
+					fail("tools/era-terms.tsv line %d, %q, cites this project (%q) on a %s row; "
+						.. "only %s may do that", row.lineNo, row.term, src, row.verdict, inwardFor)
+				end
+			else
+				local ok = false
+				for j = 1, #ORACLE do
+					if startsWith(src, ORACLE[j]) then ok = true end
+				end
+				if not ok then
+					offenders = offenders + 1
+					fail("tools/era-terms.tsv line %d, %q, names %q, which is not an oracle this "
+						.. "project recognises", row.lineNo, row.term, src)
+				end
+			end
+		end
+	end
+	if offenders == 0 then
+		-- out is mock.realPrint, a plain print and not a formatter.
+		out(string.format("all %d ledger rows name a source this project recognises", #SOURCES))
 	end
 end
 

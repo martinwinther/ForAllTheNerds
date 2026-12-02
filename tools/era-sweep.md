@@ -9844,3 +9844,69 @@ reaches no player, which is worth remembering the next time a release looks
 thin: the probes are not the product.
 
 Next: P4 and P7.
+
+### 2026-12-02, audit P4: what is this entry's only source?
+
+One entry finding, one gate, and a clear statement of what this probe cannot do,
+which took most of the thinking.
+
+**What P4 cannot be.** No claim in this corpus carries its own source, so there
+is no mechanical way to ask a sentence where it came from. `readMore` looks like
+the answer and is not. It is an optional hint, 368 of 974 entries carry none at
+all, that is 33,000 words with no pointer, and most of what the sweep verified
+was verified against quest text `readMore` was never going to cite. Counting
+entries without `readMore` produces a big number and no information. Recorded
+here so nobody mistakes it for a finding.
+
+**What does record sources is the ledger, and nothing was reading it.**
+`tools/era-terms.tsv` has carried a `source` for every one of its 2,493 rows
+since P1 of the sweep. `validate.lua` parsed columns 1, 2, 3 and 5 and skipped
+column 4 entirely. So the single place in this project that records where
+evidence came from was the single place nothing checked, which is as close to
+P4's own question as the tooling gets: the record of our sources had no source
+of truth itself.
+
+Reading it was worth it. 2,022 rows cite the cmangos dump, 276 a client
+AreaTable, 66 Forever, 76 the wiki. Fifty point inward, and on inspection all
+fifty are right to: 23 are `fragment` rows where the claim genuinely is about
+our own prose, that "Tuesday" and "Water" were capitalised at a sentence start
+and are not names, and 27 are `out-of-era` rows where the source names where the
+ban lives and the evidence column carries the expansion that justifies it.
+Six rows had drifted to a shorter spelling, all six really citing cmangos, four
+of them with a wiki article title folded into the same field.
+
+**The gate.** Every row must now name a source from a short vocabulary: the
+1.12.1 dump, a client AreaTable, Forever, or the wiki. The two inward-pointing
+sources are restricted to the verdicts where pointing inward is the right
+answer, "our prose" to `fragment` and "tools/" to `out-of-era`. Broken three
+ways before committing: an empty source, "our prose" moved onto a `vanilla`
+row, and the string "a mate told me", each failing with its own message and exit
+1. The six drifted rows were normalised first so the gate lands clean.
+
+**The entry finding: Arthas was not Alonsus Faol's student.** Faol's Rest said
+Faol "was spared the sight of what his own best student became: Arthas Menethil
+was raised in that tradition". The wiki lists Faol's students, Benedictus, Uther
+the Lightbringer, Turalyon, Tirion Fordring, Saidan Dathrohan, Gavinrad and
+Calia Menethil, and Arthas is not one of them. Faol met Uther before the First
+War and made him his apprentice and then the first paladin of Azeroth; Arthas
+was Uther's pupil, a generation further down. The entry now says that, which is
+both true and a better sentence, because the chain from Faol to Uther to Arthas
+is the point the paragraph was reaching for.
+
+**How that one was found, which is the method worth keeping.** Relational
+claims are where an unsourced assumption hides: X was Y's son, student, killer,
+founder. They are easy to assume and the game text rarely states them. Filtering
+102,000 words for a relational phrase in the same sentence as a term whose only
+oracle is the wiki or a `history` verdict gave 10 sentences. That is an hour of
+reading rather than a week. Nine held up: Blackmoore raising Thrall, Arthas
+killing Terenas on the throne, Modgud as Thaurissan's wife struck down by
+Khardros, Vereesa married to Rhonin. The Valley of Kings claim that the two
+statues were raised by the kings' sons after their deaths is confirmed almost
+word for word by the place's own article.
+
+**P3 could never have found this one.** Only one entry says anything about
+Faol's students, so there was nothing to contradict it. A claim made once is the
+hardest kind to check, and the relational filter is the cheapest way yet found
+to choose which ones to read.
+
+Next: P7, the last probe, and the only one that finds a sentence we never wrote.

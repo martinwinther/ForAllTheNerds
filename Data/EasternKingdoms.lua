@@ -2464,7 +2464,13 @@ SubsOf("Tirisfal Glades", {
 		hook = "The grave of the archbishop who founded the Silver Hand, now untended.",
 		lore = {
 			"Alonsus Faol was Archbishop of the Church of the Holy Light. With Uther at his side he founded the Knights of the Silver Hand, the first paladins, and trained the generation who fought the orcs to a standstill.",
-			"He died before the Scourge came and was spared the sight of what his own best student became: Arthas Menethil was raised in that tradition, and took up Frostmourne regardless.",
+			-- This said Arthas was Faol's own best student until 2026-12-02 and he
+			-- was not. Faol's apprentice was Uther, whom he made the first of the
+			-- paladins; Arthas was Uther's pupil, a generation further down. The
+			-- wiki lists Faol's students and Arthas is not among them. P4 found it:
+			-- a relational claim in a single entry, which no cross-entry check can
+			-- contradict because no other entry says anything about it.
+			"He died before the Scourge came and was spared what became of the order he founded. Uther was his own apprentice, and the first of the paladins; Arthas Menethil was trained in that order a generation later, and took up Frostmourne regardless.",
 			"The grave sits in eastern Tirisfal, a short way south-west of the Scarlet Monastery. It drew mourners in numbers before the plague. Nobody tends it now, and the ground around it belongs to the Forsaken and the Scarlet Crusade, neither of whom have any use for a shrine to the other side's saint. The Scarlet raid out of a ruined tower further north, past the grave.",
 		},
 		readMore = { "Wowpedia: Alonsus Faol", "Wowpedia: Knights of the Silver Hand" },
