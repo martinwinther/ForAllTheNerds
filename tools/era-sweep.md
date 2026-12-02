@@ -9910,3 +9910,28 @@ hardest kind to check, and the relational filter is the cheapest way yet found
 to choose which ones to read.
 
 Next: P7, the last probe, and the only one that finds a sentence we never wrote.
+
+### 2026-12-02, release 1.2.28
+
+Martin called it after P4. Both version strings read 1.2.28.
+
+**What a player gets.** One corrected sentence at Faol's Rest, in Tirisfal
+Glades, which is vanilla ground a player walks through rather than gated Forever
+content, so unlike 1.2.27 this one is visible to everybody. The CHANGELOG puts
+the chain in the order the entry now has it: Faol to Uther to Arthas.
+
+**What rode along without shipping.** The ledger source gate in
+`tools/validate.lua`, the six normalised `source` fields in
+`tools/era-terms.tsv`, and P4's write-up. The gate is the durable half again and
+reaches no player, which is now the pattern for the whole audit: the probes find
+single sentences and leave behind checks that stop the next one.
+
+**Four releases in five days, each smaller than the last.** 1.2.25 merged a
+duplicate lighthouse, 1.2.26 turned three dead entries back on, 1.2.27 removed
+one name, 1.2.28 corrects one teaching line. That is what an audit looks like
+when it is working: the findings get smaller because the large ones are gone.
+P7 is the exception still waiting, because it looks for sentences that are
+missing rather than wrong, and a missing sentence is new content rather than a
+correction.
+
+Next: P7, the last of the eight.
