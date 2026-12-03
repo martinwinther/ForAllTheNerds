@@ -85,7 +85,7 @@ SubsOf("Redridge Mountains", {
 		hook = "The falls below the captured keep, with a small murloc camp at the bottom.",
 		lore = {
 			"Lake Everstill's eastern river ends here. It cascades down the hill below Stonewatch and pools deep in a nook of the eastern Redridge Mountains.",
-			"A small tribe of murlocs lives at the bottom of it, fishing the pool and putting up crude shelters to sleep in. They are all that holds the falls. The Blackrock orcs and the Shadowhide gnolls are both up the hill at the keep instead, and neither comes down for this.",
+			"A small tribe of murlocs lives at the bottom of it, fishing the pool and putting up crude shelters to sleep in. Shadowhide gnolls work the slope above them, between the pool and the keep.",
 		},
 		readMore = { "Wowpedia: Stonewatch Falls", "Wowpedia: Lake Everstill" },
 	},

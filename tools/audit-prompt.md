@@ -301,6 +301,55 @@ check can ever fail on. Most of the sweep's best material came out of it: the
 quest text that explains why a dome is there, the officer who cannot be bothered
 to walk down the coast, the boy making mud dragons instead of watching sheep.
 
+**Mechanised: `tools/check-roster.py`.** It prints the oracle side of the diff
+for one zone. Not in CI, because it needs a download.
+
+Run on 2026-12-03, on Redridge Mountains, one zone end to end. **The method is
+one zone at a time, and the order to read the oracles in is the order they
+rank.** `quest_template` sorted on `ZoneOrSort` gives every quest in the zone
+with the whole of its text, which is the richest source in the project; then
+every quest sorted elsewhere whose text names the zone or one of its child
+areas, which is how a place gets described from the outside; then
+`questgiver_greeting`, which is four lines per creature and had never been read
+by anything here; then the spawn tables for who is on the ground. Only then the
+entry. About three hours for seventeen entries, most of it reading.
+
+**The shape of finding it produces is not the one it was built for.** Six
+entries changed in Redridge and only four of the changes were additions. The
+other two were claims that no forward pass would ever have questioned, because
+the inversion reaches a place by asking who is standing there: Three Corners had
+"the handful of guards posted here" where 1.12 has exactly one guard on a road
+patrol and the watchtower is Cataclysm, and Render's Valley was put in the south
+rather than the south-east and called the staging ground for the pressure on
+Lakeshire, which is Render's Camp in the north and says so in quest 128.
+**Asking what is missing is also the cheapest way found so far to catch what is
+wrong in a place nobody has had a reason to re-read.**
+
+**The additions that earned their place all came from somewhere a wiki article
+would not go.** Three letters rather than one out of Lakeshire, with Westfall
+and Duskwood both answering that Stormwind abandoned them too. Foreman Oslow
+rebuilding the bridge under siege and defending his on-time-and-under-budget
+record, out of a `questgiver_greeting` row. Dockmaster Baren noticing his
+murlocs are a long way from the sea and wondering what they are running from.
+A stone lion that has kept a lonely watch on the Tower of Ilgalar for decades,
+described in passing by the quest that uses it.
+
+**What it cannot see, and the two numbers that bound it.** The reading does not
+compress: three hours a zone puts the vanilla corpus at roughly fifty runs,
+more than the sweep itself took, so this is not a sweep and should not be run as
+one. Pick the zone whose quest text is richest. And `creature` and `gameobject`
+carry a point and a map id, never an area id, while the client decides which
+subzone a point falls in from map data neither oracle carries. So a creature
+near a boundary needs a third source before it goes in an entry, and skipping
+that step files a true fact under the wrong place, which is error class 3. The
+captured servant in Render's Valley took the wiki to place. Deriving a zone's
+spawn footprint automatically is also harder than it looks, and the probe
+deliberately stops short: it seeds a box from the quest-objective creatures,
+reports every named thing outside it as `OUT`, and leaves `--box` to the reader.
+Growing the box towards everything the quest text names was built and removed,
+because that set includes everyone a zone sends you out of the zone to visit and
+two rounds of it from Redridge reached Stormwind.
+
 ### P8. Can two entries answer for one string?
 
 Now gated: `tools/validate.lua` fails on an alias colliding with another entry's

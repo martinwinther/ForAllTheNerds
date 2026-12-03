@@ -9935,3 +9935,240 @@ missing rather than wrong, and a missing sentence is new content rather than a
 correction.
 
 Next: P7, the last of the eight.
+
+### 2026-12-03, audit P7 run 1: what do the sources say that we do not?
+
+Redridge Mountains, end to end, as the method-proving zone. Six entries changed,
+and the shape of what came out is not what the probe was built for: half of it
+is additions and half is deletions. **Inverting the method does not only find
+missing sentences. It finds wrong ones that no forward pass was ever going to
+look at, because it reaches a place by asking who is standing there rather than
+by reading what we already wrote.**
+
+**Why Redridge.** Vanilla, sixteen child areas in the client against sixteen
+entries of ours, and the densest quest text per entry of any zone in its level
+band. If the inversion could not produce anything there it could not produce
+anything anywhere, and that would have been the result.
+
+**The method, and what it cost.** `quest_template` sorted on `ZoneOrSort` gives
+36 quests with the whole of their text, which is the single richest source in
+the project and took one extraction to get. Then every quest sorted elsewhere
+whose text names the zone or one of its sixteen child areas, which is 15 more
+and is where a place gets described from the outside. Then `questgiver_greeting`
+for the creatures standing in the zone: eight rows, four lines each, and two of
+the six findings came out of those eight rows alone. Then the creature and
+gameobject spawn tables for who and what is actually on the ground. The whole
+zone is about three hours, most of it reading rather than extracting, and the
+extraction is now `tools/check-roster.py` so run 2 does not repeat it.
+
+**One zone, not four.** The brief allowed extending to Loch Modan, Westfall and
+Duskwood if the first zone came in cheap. It did not come in cheap, and the
+reason is worth recording: the reading does not compress. Thirty-six quests of
+quest text is about 9,000 words to read against sixteen entries, and the four
+findings that are additions each needed a second and third source before they
+could be written. Three hours for one zone of seventeen entries means the
+vanilla corpus is roughly fifty runs at this rate, which is more than the sweep
+took. **P7 is therefore not a sweep. It is a probe to point at the zones whose
+quest text is richest, and Redridge was chosen that way on purpose.**
+
+**Four additions.**
+
+*Lakeshire: Solomon wrote to three places, not one.* The entry had the mayor's
+office "writing to Stormwind about the orcs in Stonewatch and receiving polite
+acknowledgements", which is true and is a third of it. Quests 120, 121, 143,
+144, 145 and 146 are three separate letters. Stormwind promised reinforcements
+as soon as the word came from the King and sent none. Gryan Stoutmantle wrote
+back from Westfall that the People's Militia exists because Stormwind deserted
+Westfall too, and that his heart is heavy with the loss of good men. Lord
+Ebonlocke wrote back from Darkshire that the Night Watch was raised for the same
+reason and that sending it north would leave Duskwood overrun before his guards
+reached the forest's edge. **Three abandoned towns writing to each other is the
+zone's whole situation and no entry had it.**
+
+*Lakeshire: Foreman Oslow.* His `questgiver_greeting` is four lines long: he has
+to get the bridge rebuilt before the rains come, he has finished every project
+on time and under budget, and he is not about to start slipping now. A man
+rebuilding a bridge under siege and defending his delivery record is the best
+single detail in the zone and it is in a table nothing in this project had ever
+read. It is now the entry's `didYouKnow`.
+
+*Lake Everstill: the lake had two sentences and three sources' worth of
+material.* Quest 127 has the lake famous for its spotted sunfish and Dockmaster
+Baren short of them. Quest 150 has the murlocs eating the catch, and then Baren
+closes with the line that is actually interesting: it is strange seeing them so
+far from the sea, and he wonders whether they are running from something.
+Nothing in 1.12 answers that and the entry now says he asked. Quest 3741 has
+children fishing off the Lakeshire dock and being told by their parents that
+there are monsters in the water, and there is an elite Lake Thresher in the
+deeps, so they are not being lied to. Quest 125 puts Foreman Oslow's toolbox on
+the bottom, sunk when an orc catapult hit the boat carrying it across while the
+bridge was out, and `Sunken Chest` is still there in `gameobject`.
+
+*Tower of Ilgalar: the Old Lion Statue.* Quest 94 sends a glyph to it and
+describes it in passing: it has sat there for decades and keeps a lonely watch
+over the tower, and there is a depression at its base where a gem or a glyph
+might be set. `gameobject` 31 is `Old Lion Statue`, a hundred yards from
+Morganth. Nothing in the period says who put it there, and the entry now says
+that too, which is the right answer rather than a gap.
+
+**Two deletions, both of them class 1 and class 4 from `era-audit.md`.**
+
+*Three Corners had a garrison the period does not have.* The entry called it "a
+guard post" and said "the handful of guards posted here are the thin seam
+holding the kingdom's southern map together". In the whole south-western quarter
+of Redridge the 1.12 `creature` table has exactly one Stormwind guard, Guard
+Parker, and quest 244 has him saying he is charged to patrol this stretch of
+road. The wiki is explicit about the rest: Three Corners was "once a relatively
+quiet spot patrolled by a lone Stormwind guard, Guard Parker", and the
+watchtower, the barricades and the Redridge Garrison Watchmen are Cataclysm.
+**This is the Headland again** and it got in the same way. What is actually here
+is better than what we invented: a signpost at the fork carrying four names,
+Duskwood, Elwynn, Lakeshire and Stonewatch Keep, with the keep at the far end of
+that last road in Blackrock hands and the sign still pointing the way to it;
+gnoll cooking fires about a hundred yards up the slope, which Parker reports as
+camps to the north and east of him; and Deputy Feldon taking the report in
+Lakeshire, calling it dire news at a bad time and saying the town is ill
+equipped to deal with it.
+
+*Render's Valley was put at the wrong end of the zone and given the wrong job.*
+The entry said "the orc-held valley in the south" and "this is the staging
+ground for the Blackrock pressure on Lakeshire, and it sits uncomfortably close
+to the town". It is the south-**east** corner, about a thousand yards from
+Lakeshire and the furthest point in the zone from it, and the staging ground is
+Render's Camp in the north: quest 128 puts the Blackrock Champions "in their
+encampment to the north, just west of the road to the Burning Steppes", which
+our Render's Camp entry already said, while quest 20 treats the south-eastern
+pocket as a secondary report Marshal Marris mentions after the orcs to the
+north. Both halves of the sentence were wrong and the entry has lost it. What
+replaced it was found by looking at the ground instead: `Captured Servant of
+Azora`, creature 3096, standing in the camp ringed by Blackrock Grunts and
+Outrunners with `gameobject` 175544, `Ball and chain`, at the same coordinates,
+still selling specialist tailoring supplies to anyone who gets that far. One of
+Theocritus' own servants from the Tower of Azora, held prisoner by the orcs.
+The wiki's Render's Valley article corroborates it and dates it pre-Cataclysm.
+
+*Stonewatch Falls claimed two things nothing supports.* The first two sentences
+of its second paragraph are the wiki's article almost verbatim and are sound.
+What followed them was ours: "they are all that holds the falls. The Blackrock
+orcs and the Shadowhide gnolls are both up the hill at the keep instead, and
+neither comes down for this." The 1.12 `creature` table puts Shadowhide Gnolls,
+Slayers, Darkweavers, Warriors, Brutes and Rabid Shadowhide Gnolls across the
+slope between the murloc pool and the keep, some of them within a hundred yards
+of the pool, so the exclusive claim is unsupported and the nearest data
+contradicts its spirit. Deleted rather than softened, and replaced with the one
+thing the spawn table does say.
+
+**Leads chased and deliberately not used, so nobody chases them again.**
+
+* **The True Masters, quests 4183 to 4186.** A level 54 chain in which Helendis
+  Riverhorn writes to Magistrate Solomon, Solomon replies that Lakeshire cannot
+  survive the Blackrock orcs and the black dragonflight together, Bolvar
+  Fordragon refuses to move troops without proof, and the expert he sends you to
+  for an opinion on dragons is Lady Prestor. It is the payoff of everything this
+  zone is about and it is the resolution of a chain, so it is not ours to add.
+  Recorded here because it is the most tempting thing in the zone and the next
+  run will find it again.
+* **Black dragon whelps.** Quest 122 has them "flying around south of
+  Lakeshire", and `creature` has 34 spawns of them in the zone plus Singe beside
+  Gath'Ilzogg. Left out: stating the presence is harmless, but the only reason to
+  state it is the connection the level 54 chain makes, and an entry that points
+  at a reveal without making it is worse than silence.
+* **`Lands of Conflict`, page 51, on Stonewatch Falls.** The wiki's RPG section
+  has the falls as a swimming run: smooth river bottom, rapids, a cave, a thirty
+  foot drop into a dark pool, and tarantulas discouraging anyone from following
+  the current further. Published 2003 and therefore inside the period by date,
+  and refused anyway, because the RPG books are neither in-game text nor
+  Warcraft I to III nor the novels. Class 7 of `era-audit.md` draws the line at
+  what a 1.12 player can read in the game, and this is not that.
+* **Dragon bones in the Tower of Ilgalar.** The wiki's pre-Cataclysm section has
+  bones hung throughout the tower and a human skull and a dragon skull on the
+  alchemy table, with nobody knowing what Morganth wants with them. Wiki-only:
+  they are static scenery in the world model, so neither `gameobject` nor
+  `AreaTable` can corroborate them. Left out of this run on the same reasoning
+  as the whelps.
+* **Lakeshire's notice board.** `gameobject` has `Wanted: Gath'Ilzogg` at the
+  town hall and `Wanted: Lieutenant Fangore` and `Missing: Corporal Keeshan`
+  together at the inn. Two bounties and a missing man on one board is a good
+  three sentences about the town and the entry is now at its paragraph budget.
+  For run 2 if Redridge is ever revisited.
+* **Lakeshire's dock.** Wiley the Black in the inn for Stoutmantle's Defias
+  infiltration, Lucius of SI:7 and Arantir of Ravenholdt both on the docks, and
+  quests 2206 and 2360 describing a Defias contraband route running out of
+  Redridge to Westfall through Jerod's Landing. Real, sourced, and crowded out.
+* **The Burning Steppes were once part of the Redridge range.** Quest 4182 says
+  it in as many words: "before the great explosion, this was all part of the
+  Redridge mountain range". A fact about Redridge said in a Burning Steppes
+  quest, which is exactly what section 3 of the new probe exists to surface.
+  Not used because the zone entry is at four paragraphs and a `didYouKnow`.
+* **Dead ends.** Corporal Keeshan's capture "after the fighting at Stonewatch
+  Keep" looked unsourced and is not: the wiki's Render's Rock article says it.
+  Alther's Mill, Redridge Canyons, Lakeridge Highway, Rethban Caverns, Stonewatch
+  Keep, Stonewatch Tower, Render's Camp, Render's Rock and the zone entry were
+  all read against the oracle and all hold. Nine of seventeen entries needed
+  nothing, which is about the sweep's own ratio.
+
+**The probe: `tools/check-roster.py`.** P1, P5 and P6 all left a script behind
+and P7 had none, which is why it went unrun for four audit cycles: the oracle
+side of the diff had to be built from scratch before any reading could start.
+It prints the client's child areas against our entries, every quest sorted into
+the zone with its whole text, every quest sorted elsewhere that names the zone or
+a child area, everything the quest text names with where it stands, the
+questgiver greetings, and the creature and gameobject roster on the ground. It
+reproduces all six of this run's findings from one command line.
+
+It prints rather than passes, for the reason `check-era.py` does: absence has two
+meanings. But **a probe that hunts absences has a failure mode the others do not,
+and it has a gate for exactly that.** A probe which looked nowhere and a zone
+with nothing in it produce identical output, so two things exit 1:
+
+* **Schema drift.** Every column offset is resolved by name out of the dump's own
+  `CREATE TABLE` rather than hard-coded. This is not hypothetical: the first
+  extraction in this run had `quest_template` off by one and printed `Details`
+  under the heading `Title` for a whole zone, and it looked entirely plausible.
+  Broken on purpose twice, renaming `Title` to `QuestTitle` as a later core
+  spells it and adding a `creature_template.Reputation` that does not exist in
+  1.12, both reporting `SCHEMA DRIFT: the dump does not carry ...` and exit 1.
+* **A zone the client does not have.** Broken on purpose twice, with a typo and
+  with `Lakeshire`, which is a real area and a subzone: `NO SUCH ZONE: the
+  AreaTable has no top-level area named 'Lakeshire'. It is in the table as a
+  child of area 44, so it is a subzone rather than a zone.` Exit 1 both times,
+  and restored.
+
+**Two things the probe cannot see, both worth carrying.**
+
+*The footprint is not the zone.* `creature` and `gameobject` carry a point and a
+map id, never an area id, and the client decides which subzone a point falls in
+from map data neither oracle carries. So attributing a creature to one of our
+sixteen entries needs a third source, and getting it wrong files a true fact
+under the wrong place, which is error class 3. That is what happened on the way
+to the Render's Valley finding: the captured servant's coordinates put it
+somewhere in the south-east and nothing in either of the first two oracles said
+which subzone, and it took the wiki to settle it. The probe now says this in its
+own output rather than leaving the reader to work it out.
+
+*Deriving the footprint is harder than it looks and the probe no longer tries
+very hard.* Seeding a bounding box from the creatures a zone's quests require to
+be killed works and is principled, and for Redridge it covers about half the
+zone, because 31 of the 36 quests are item turn-ins with no creature objective
+and the five that have one are all gnolls in the west. Growing the box towards
+the creatures the quest text merely names was built, tested and removed: that
+set includes everyone a zone sends you out of the zone to visit, and two rounds
+of it from Redridge reached Stormwind. What the probe does instead is report
+every named thing with its position whether or not the box contains it, flag the
+ones outside as `OUT`, and say that `--box` is how the next pass covers them. Of
+73 named things in Redridge, 46 fell outside, and that number is the signal to
+widen rather than a defect.
+
+Also removed on the way: substring matching on template names, which put every
+Meeting Stone in the game on the Redridge list because "Stone" sits inside
+"Stonewatch", and a leading-word rule that put every Food Crate in the world
+there off the back of "the Crate of Horseshoes". Word boundaries, and the
+leading word may only be dropped when two words are left.
+
+**Zones covered by P7: Redridge Mountains. Not covered: every other one.**
+
+Next: P7 run 2. All eight probes have now been run at least once. The zone to
+pick is the one whose quest text is richest rather than the next one
+alphabetically, and `tools/check-roster.py --zone X --download` answers that in
+one command before any reading starts. Duskwood, Westfall, Loch Modan and
+Dustwallow Marsh were the shortlist this run did not reach.

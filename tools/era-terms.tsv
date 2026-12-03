@@ -445,6 +445,7 @@ Den of Flame	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Den'dralass	forever	used only by Forever entries	Forever	cs
 Denni'ka	vanilla	named in 1.12 game text, the butcher at Camp Aparaje	cmangos 1.12.1	cs
 Depths	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Deputy Feldon	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Dervish	vanilla	the title in Verog the Dervish, a Kolkar at the Stagnant Oasis	cmangos 1.12.1	cs
 Desolace	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Desolation Hold	out-of-era	Cataclysm, Southern Barrens	tools/validate.lua, 1.2.5	ci
@@ -456,6 +457,7 @@ Diathorus	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Diplomacy	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Dire Maul	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Discs of Norgannon	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Dockmaster Baren	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Doctor Weavil	vanilla	named in 1.12 game text, on Alcaz Island	cmangos 1.12.1	cs
 Dolanaar	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Doomed Fleet	vanilla	named in 1.12 quest text	cmangos 1.12.1 quest_template	cs
@@ -572,6 +574,7 @@ Estelle Gendry	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Ethel Rethor	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Everlook	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Everstill	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Everstill Bridge	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Excavations	fragment	an ordinary word, sentence-initial in the Dun Morogh entry	our prose	cs
 Executor Arren	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Exodar	out-of-era	the draenei capital, patch 2.0.1	warcraft.wiki.gg	ci
@@ -645,6 +648,7 @@ Foothill Caverns	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Foothold Citadel	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Forbidding Sea	vanilla	AreaTable row	wow_classic_era	cs
 Fordring	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Foreman Oslow	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Forest	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Forest Song	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Forge	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -781,6 +785,7 @@ Grove	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Grove of the Ancients	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Grundig Darkcloud	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Gryan Stoutmantle	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Guard Parker	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Guard Thomas	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Guardian	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Guardian of Tirisfal	vanilla	every part named in 1.12 sources	cmangos 1.12.1	cs
@@ -999,6 +1004,7 @@ Lake Everstill	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lake Kel'Theril	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lake Mennar	vanilla	AreaTable row	wow_classic_era	cs
 Lake Nazferiti	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Lake Thresher	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lakeridge Highway	vanilla	pre-Cataclysm road along Lake Everstill; separate later-era paragraph	https://warcraft.wiki.gg/wiki/Lakeridge_Highway	cs
 Lakeshire	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lakkari Tar Pits	vanilla	AreaTable row	wow_classic_era	cs
@@ -1034,6 +1040,7 @@ Lord	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Admiral of Kul Tiras	vanilla	every part named in 1.12 sources	cmangos 1.12.1	cs
 Lord Aliden Perenolde	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Arkkoroc	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Lord Ebonlocke	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Ello Ebonlocke	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Jorach Ravenholdt	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Kazzak	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -1103,6 +1110,7 @@ Marrosis	forever	used only by Forever entries	Forever	cs
 Marsh	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Marshal	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Marshal Haggard	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Marshal Marris	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Marshal Maxwell	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Marshal McBride	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Marshal Windsor	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
