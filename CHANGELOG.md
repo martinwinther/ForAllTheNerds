@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.2.29
 
 Redridge Mountains, read against the 1.12 game's own quest text from scratch.
-Four places gained something, two lost a claim that was not true.
+Four places gained something and three lost a claim that was not true, Render's
+Valley managing both.
 
 **Added**
 

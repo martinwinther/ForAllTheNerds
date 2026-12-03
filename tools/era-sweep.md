@@ -10172,3 +10172,41 @@ pick is the one whose quest text is richest rather than the next one
 alphabetically, and `tools/check-roster.py --zone X --download` answers that in
 one command before any reading starts. Duskwood, Westfall, Loch Modan and
 Dustwallow Marsh were the shortlist this run did not reach.
+
+### 2026-12-03, release 1.2.29
+
+Martin called it after P7 run 1. Both version strings read 1.2.29:
+`ForAllTheNerds.toc` line 5 and `Core.lua` line 10.
+
+**What shipped in it: P7 run 1, and nothing else.** No other run is waiting. P1
+through P6 and P8 all shipped before it, P0 to P4 across 1.2.6 to 1.2.21 during
+the sweep, and the audit probes in 1.2.22 to 1.2.28. **This is the first release
+in which every one of the eight probes has been run at least once.**
+
+**What a player gets, and it is more than the four releases before it.** 1.2.25
+merged a duplicate lighthouse, 1.2.26 turned three dead entries back on, 1.2.27
+removed one name and 1.2.28 corrected one teaching line. This one changes six
+entries in one zone: four gain sourced material and three lose a claim the
+period does not support, with Render's Valley doing both. All of it is vanilla
+ground a level 15 to 25 player walks through, none of it is gated Forever
+content, so unlike 1.2.27 every bit of it is visible to everybody.
+
+**The run of ever-smaller findings has broken, and the reason is the method
+rather than the corpus.** The note under 1.2.28 read the shrinking findings as
+the audit working: the large errors were gone, so the new ones were small. That
+holds for the seven probes that start from one of our claims and look for
+support. P7 does not start there. It starts from the sources and asks what we
+left out, and the first zone it was pointed at gave up six entries, two of them
+carrying a garrison and a staging ground that the period does not have. **The
+findings were getting smaller because of where the probes were looking, not
+because there was less left to find.**
+
+**What rode along without shipping.** `tools/check-roster.py`, which is the
+durable half again, and P7's write-up in `tools/audit-prompt.md`. The probe
+reaches no player and is the reason run 2 will cost a fraction of what run 1
+did, which is now the pattern for the whole audit: the findings reach the zip
+and the checks stay behind.
+
+Next: P7 run 2, on a zone chosen for the richness of its quest text rather than
+by alphabet. `tools/check-roster.py --zone X --download` answers that before any
+reading starts.
