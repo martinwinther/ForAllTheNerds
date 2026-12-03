@@ -10210,3 +10210,28 @@ and the checks stay behind.
 Next: P7 run 2, on a zone chosen for the richness of its quest text rather than
 by alphabet. `tools/check-roster.py --zone X --download` answers that before any
 reading starts.
+
+### 2026-12-03, 1.2.29 went out
+
+Tagged and published. `1.2.29` is an annotated tag on `6051921`, the merge
+commit on `main`, which is where 1.2.27 and 1.2.28 put theirs. The release
+workflow ran its three steps in the right order: it refused nothing, the
+validator passed on all six configs ahead of the packager, and
+`ForAllTheNerds-1.2.29.zip` went to CurseForge project 1786890 under two
+flavours and no third. `release.json` records them as `forever` at interface
+16001 and `classic` at 11509, so nothing was offered to retail. The GitHub
+release is published rather than drafted, carrying the zip at 328,264 bytes.
+
+**One procedural thing this release turned up, now written into
+`PUBLISHING.md`.** The standing rule for this project is to confirm CI green
+for the SHA you pushed and never to accept "the latest run on the branch is
+green". That rule cannot be followed for a release merge, because
+`ci.yml` triggers on pushes to `dev`, `dev/**` and `feature/**` and on pull
+requests targeting `main`, and a direct push to `main` is none of those. No run
+will ever exist for the merge commit. Waiting for one is a wait with no end, and
+a few minutes went into exactly that before the workflow file was read. What
+satisfies the spirit of the rule is comparing tree objects: `git rev-parse
+dev^{tree} main^{tree}` printed the same hash, `b2329c5`, so run 47078947477 on
+the `dev` tip was green on precisely the tree that was tagged. The release
+workflow then validates the tagged commit itself before the packager runs, which
+is the check that actually stands between a broken build and CurseForge.

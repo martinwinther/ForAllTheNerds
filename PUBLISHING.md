@@ -46,6 +46,22 @@ workflow refuses to run unless the tagged commit is on `main`. It fails with
 anything proposed for `main`, in all six client configurations. That check used
 to happen for the first time at tag time, when the tag had already been pushed.
 
+**It does not run on a push to `main`. Do not wait for one.** The triggers are
+pushes to `dev`, `dev/**` and `feature/**`, and pull requests targeting `main`.
+A release merged straight into `main` is neither. No run will ever appear for
+the merge commit, and watching for one is a wait with no end. This cost a few
+minutes during 1.2.29. What to check instead is the tree: a `--no-ff` merge
+that introduces nothing of its own leaves `main` and `dev` pointing at the
+**same tree object**, which makes the green run on the `dev` tip a green run on
+exactly what is about to be tagged.
+
+```bash
+git rev-parse dev^{tree} main^{tree}   # two identical lines, or look again
+```
+
+Then the release workflow validates the tagged commit itself before the
+packager is reached, which is the check that actually guards the upload.
+
 ---
 
 ## Route 1: manual upload
