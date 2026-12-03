@@ -698,7 +698,9 @@ SubsOf("Redridge Mountains", {
 		lore = {
 			"Lakeshire is Redridge's only real town: a mill, a quarry, an inn and a town hall, strung along the north shore of Lake Everstill. The bridge is the zone's lifeline and the orcs know it, so repairing the bridge is a recurring item of town business.",
 			"The mayor's office spends its time writing to Stormwind about the orcs in Stonewatch and receiving polite acknowledgements.",
+			"Magistrate Solomon has written to three places. Stormwind promised reinforcements the moment its king gave the word and sent none. Gryan Stoutmantle wrote back from Westfall that the People's Militia exists because Stormwind deserted Westfall too. Lord Ebonlocke wrote back from Darkshire that the Night Watch was raised for the same reason, and that sending it north would leave Duskwood overrun before his guards reached the forest's edge.",
 		},
+		didYouKnow = "Foreman Oslow is rebuilding the Everstill Bridge in the middle of a siege and wants it done before the rains come. His account of himself is that he has finished every project on time and under budget and is not about to start slipping now.",
 	},
 	{
 		name = "Stonewatch", parent = "Redridge Mountains", faction = "Hostile",
@@ -717,6 +719,7 @@ SubsOf("Redridge Mountains", {
 			"He is not suspected of anything. Lakeshire knows what he is doing: the Shadowhide gnoll clan takes his orders, Lieutenant Fangore leads them for him, and the pendants the gnolls carry are how he sends those orders. Magistrate Solomon has made aiding him a capital matter.",
 			"Theocritus, the high mage of the Tower of Azora over in Elwynn, is his rival and watches him from a distance through a device called the Eye of Azora. Morganth keeps servants of his own in the tower, and a copy of Ur's treatise on shadow magic.",
 		},
+		didYouKnow = "A stone lion sits on the path below the tower, and nothing in this period says who set it there. What is recorded is that it has sat there for decades keeping a lonely watch on the place, and that there is a depression at its base where a gem or a glyph would be set.",
 		readMore = { "Wowpedia: Tower of Ilgalar", "Wowpedia: Morganth", "Wowpedia: Solomon's Law" },
 	},
 	{
@@ -724,15 +727,16 @@ SubsOf("Redridge Mountains", {
 		hook = "The lake Redridge is built around, and the reason there is a town here at all.",
 		lore = {
 			"Everstill is fresh, deep and full of fish, and Lakeshire exists because of it. The lake also splits the zone, so control of the bridge is control of Redridge.",
-			"Murlocs have established themselves on the shoreline, as murlocs do, and the fishermen have adapted.",
+			"Everstill is known for its spotted sunfish, and Dockmaster Baren trades them out of Lakeshire. Murlocs have moved onto the shoreline in numbers and are fishing the lake out from under him. His complaint is the fish. His other remark is the more interesting one: this is a long way from the sea, and he wonders what the murlocs are running from.",
+			"Children fish off the Lakeshire dock and are told by their parents that there are monsters in the water. They are not being lied to: a Lake Thresher patrols the deep part of the lake. Foreman Oslow's toolbox is down there as well, sunk when an orc catapult hit the boat carrying it across while the bridge was out.",
 		},
 	},
 	{
 		name = "Render's Valley", parent = "Redridge Mountains", faction = "Hostile",
-		hook = "The orc-held valley in the south, named for the warchief who never accepted defeat.",
+		hook = "A Blackrock camp in Redridge's south-eastern corner, with a prisoner chained up in it.",
 		lore = {
 			"The valley is named for Rend Blackhand, son of the Horde's first warchief, who still styles himself warchief of the Dark Horde from Blackrock Spire. The orcs camped here answer to that chain of command.",
-			"This is the staging ground for the Blackrock pressure on Lakeshire, and it sits uncomfortably close to the town.",
+			"Marshal Marris mentions this south-eastern pocket almost as an afterthought, after the orcs to the north. The camp holds a prisoner as well as a garrison: a captured servant of Azora, sat among the tents with a ball and chain, still trading specialist tailoring supplies to anybody who gets that far.",
 		},
 	},
 	{
@@ -745,10 +749,11 @@ SubsOf("Redridge Mountains", {
 	},
 	{
 		name = "Three Corners", parent = "Redridge Mountains", faction = "Alliance",
-		hook = "A guard post where Redridge, Elwynn and Duskwood meet.",
+		hook = "A signposted crossroads where Redridge, Elwynn and Duskwood meet, watched by one guard.",
 		lore = {
 			"Three Corners watches the junction of three regions: strategically sensible, chronically understaffed. Traffic between Stormwind, Duskwood and Redridge passes through here.",
-			"The handful of guards posted here are the thin seam holding the kingdom's southern map together.",
+			"The signpost at the fork carries four names: Duskwood, Elwynn, Lakeshire and Stonewatch Keep. At the far end of that last road the keep is in Blackrock hands, and the sign still points the way to it.",
+			"Guard Parker is the garrison. His orders are to patrol this stretch of road rather than hold the junction, and he has seen gnoll camps to the north and east of him. Deputy Feldon takes the report down in Lakeshire, calls it dire news at a bad time, and says the town is ill equipped to deal with it.",
 		},
 	},
 	{

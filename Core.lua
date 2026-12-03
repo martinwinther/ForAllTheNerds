@@ -7,7 +7,7 @@ local addonName, ns = ...
 local U = ns.U
 
 ns.NAME      = addonName
-ns.VERSION   = "1.2.28"
+ns.VERSION   = "1.2.29"
 ns.TITLE     = "ForAllTheNerds"
 
 -- ---------------------------------------------------------------------------

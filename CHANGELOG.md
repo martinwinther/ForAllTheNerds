@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.2.29
+
+Redridge Mountains, read against the 1.12 game's own quest text from scratch.
+Four places gained something and three lost a claim that was not true, Render's
+Valley managing both.
+
+**Added**
+
+- Lakeshire's magistrate wrote to three places, not one. The entry now carries
+  all three answers: Stormwind promised reinforcements as soon as the word came
+  from the king and sent none, Westfall replied that the People's Militia exists
+  because Stormwind deserted Westfall too, and Darkshire replied that the Night
+  Watch was raised for the same reason and that sending it north would leave
+  Duskwood overrun before the guards reached the forest's edge.
+- Foreman Oslow, who is rebuilding the Everstill Bridge in the middle of a siege
+  and would like it known that he has finished every project on time and under
+  budget and is not about to start slipping now.
+- Lake Everstill is a lake again rather than a line. It is known for its spotted
+  sunfish, the murlocs are eating the catch, and the dockmaster's own remark is
+  the better one: this is a long way from the sea, and he wonders what they are
+  running from. Children fish off the dock and are told there are monsters in the
+  water, which is true, and the foreman's toolbox is on the bottom where an orc
+  catapult put the boat carrying it across.
+- The stone lion below the Tower of Ilgalar, which has kept a lonely watch on the
+  place for decades with a socket at its base where a glyph would be set. Nothing
+  in this period says who put it there, and the entry says that rather than
+  guessing.
+- Render's Valley has a prisoner in it: a servant taken from the Tower of Azora,
+  sat among the orc tents with a ball and chain, and still trading tailoring
+  supplies to anybody who gets that far.
+
+**Fixed**
+
+- Three Corners is not a guard post and never had a handful of guards. In this
+  period it is a crossroads with one man on it, Guard Parker, whose orders are to
+  patrol the road rather than hold the junction; the tower and the garrison
+  arrive much later. What is actually there is better: a signpost carrying four
+  names, one of them Stonewatch Keep, which is in orc hands at the far end of
+  that road, and gnoll cooking fires a hundred yards up the slope that Parker
+  reports and Lakeshire has no men to do anything about.
+- Render's Valley was in the wrong corner and given the wrong job. It is the
+  south-east, the furthest point in the zone from Lakeshire rather than
+  uncomfortably close to it, and the camp the Blackrock press the town from is
+  Render's Camp in the north.
+- Stonewatch Falls no longer says the murlocs at the bottom are all that holds
+  the place and that nothing comes down the hill. Shadowhide gnolls work the
+  slope between the pool and the keep.
+
 ## 1.2.28
 
 The grave in Tirisfal now gets the teaching line right.
