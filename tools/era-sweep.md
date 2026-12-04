@@ -10643,3 +10643,38 @@ What the run did not do: read the 73 in-zone quests against our 16 subzone
 entries, which is the actual work of P7. Nothing in `Data/` changed. Coverage is
 16 of 17 with the seventeenth being ocean, so Darkshore has no missing place of
 the kind Eastern Plaguelands had.
+
+### 2026-12-04, release 1.2.30
+
+Martin called it mid-run, with P7 run 4 one finding in. Both version strings
+read 1.2.30: `ForAllTheNerds.toc` line 5 and `Core.lua` line 10.
+
+**What shipped in it: P7 runs 2 and 3, in full, plus run 4's register fix.**
+Run 2 is Western Plaguelands and run 3 Eastern Plaguelands. Run 4 is Darkshore,
+and it contributed no prose: its one finding was a false positive in its own
+gate, so what ships from it is a table in `tools/area-sweep.md` and nothing a
+player sees. Run 4's zone is still unread and the log above says so plainly.
+
+**What a player gets.** Thirteen entries gain sourced material, one loses a
+claim the period does not support, and one place that was missing entirely
+arrives: The Scarlet Basilica, the cathedral inside Tyr's Hand. That makes it
+the largest release of the P7 series so far, against six entries in 1.2.29 and
+one or two in each of the four before that. Everything in it is vanilla ground
+a level 35 to 60 player walks through, with no gated Forever content, so every
+part of it is visible to everybody.
+
+One line of the changelog was wrong and is corrected here rather than shipped.
+It said Hearthglen keeps "foremen" over its workers. There is one, Foreman
+Jerris, and the entry itself was corrected in `fd55e60` while the changelog line
+was not. A release is the last point at which that kind of drift is cheap to
+find, so the version bump is a reasonable place to re-read the section being
+published rather than only the files being tagged.
+
+**What the release does not include.** The two unrecorded areas run 3 measured
+outside its zone bound are still unrecorded: Witherbark Caverns [1837] in Arathi
+Highlands and Thieves Camp in Elwynn Forest. The gate was re-run against both on
+this tree and still stops on each by name, which is the intended behaviour and
+not a regression. They are work for the runs that take those zones.
+
+`tools/` does not ship. The packager excludes it and `.pkgmeta` says so, which
+is why run 4's gate fix is invisible to a player even though it is in the tag.

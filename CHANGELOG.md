@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.30
 
 Western Plaguelands and Eastern Plaguelands, both read against the 1.12 game's
 own quest text from scratch. Thirteen places gained something, one lost a claim
@@ -47,8 +47,8 @@ entirely.
   Harold had that key.
 - Hearthglen is a town that works, not just a garrison. The Scarlet Crusade
   keeps more labourers in it than fighters of any one kind, with a smith, a
-  forge, foremen and tool buckets stacked about, and the timber comes up the
-  road from the mill at Northridge.
+  forge, a foreman over the workers and tool buckets stacked about, and the
+  timber comes up the road from the mill at Northridge.
 - Northridge Lumber Camp gained the two men who want it destroyed, neither of
   them a soldier. Nathaniel Dumah's family ran the mill and Mickey Levine spent
   his childhood at it; one serves the Alliance and one the Forsaken, and both
