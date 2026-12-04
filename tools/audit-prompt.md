@@ -350,6 +350,48 @@ Growing the box towards everything the quest text names was built and removed,
 because that set includes everyone a zone sends you out of the zone to visit and
 two rounds of it from Redridge reached Stormwind.
 
+Run on 2026-12-04, on Western Plaguelands, nine entries changed in about four
+hours. **Count before choosing the zone.** Run 1 left a shortlist picked by
+impression and every zone on it was wrong: ranking all top-level areas by the
+quest text `quest_template` sorts into them took under a minute and put Western
+Plaguelands first at 88,267 characters over 17 entries, against Redridge's
+24,784 over the same 17. Richest per entry is the number that matters, and the
+ranking is the first thing to run.
+
+**The oracles are not the same set in every zone, so a quiet one is news.**
+`questgiver_greeting`, which produced Redridge's best single find, is empty for
+all 67 creatures here and for the zone entire. What stood in for it was the
+"sorted elsewhere" section: Caer Darrow's best fact is in an Eastern
+Plaguelands quest, and Northridge's two claimants are in a Tirisfal quest and a
+Western Plaguelands one that mirror each other. **A zone's material does not
+have to be filed under the zone.** That emptiness is also now a gate: the probe
+exits 1 if the greeting table yields nothing at all anywhere, because "0 of 67"
+is what a broken join prints too, and zero in one zone is a result while zero in
+the table is a probe that looked nowhere.
+
+**The deletion shape from run 1 repeated, by a different route.** Run 1 caught
+two wrong claims by asking who was standing in a place. Run 2 caught one by
+asking whether a herb grew where the entry said it did: the Weeping Cave claimed
+Plaguebloom at its mouth, and the nearest of its 191 spawns is 487 yards off.
+Across two runs, twelve of fifteen changes were additions and three were
+deletions of claims no forward pass would have questioned. **The inversion keeps
+paying twice, and the second payment is always a detail nobody had a reason to
+re-read.**
+
+**The third oracle earned its rank again.** Lord Maldazzar spawns at z=31 where
+the ground is z≈80, beside Uther's Tomb, exactly matching a quest's warning
+about an adjacent Scourge-infested tomb. The wiki says he belongs to a
+Cataclysm area and is known to spawn below ground. The coordinate was a bug, not
+a cave, and nothing was written. **A point that fits the story too neatly is the
+one to take to the wiki first.**
+
+**On the footprint, the limitation above is worse in a spread-out zone.** The
+derived box covered 13 of 17 child areas and missed Hearthglen, Caer Darrow, the
+Bulwark and the Weeping Cave, because the kill objectives all sit in the middle.
+Four extra `--box` runs were needed. Budget five probe runs for a zone shaped
+like this one, and read `60 of 92 named things have no spawn inside the
+footprint` as the warning it is.
+
 ### P8. Can two entries answer for one string?
 
 Now gated: `tools/validate.lua` fails on an alias colliding with another entry's

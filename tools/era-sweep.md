@@ -10235,3 +10235,189 @@ dev^{tree} main^{tree}` printed the same hash, `b2329c5`, so run 47078947477 on
 the `dev` tip was green on precisely the tree that was tagged. The release
 workflow then validates the tagged commit itself before the packager runs, which
 is the check that actually stands between a broken build and CurseForge.
+
+### 2026-12-04, audit P7 run 2: Western Plaguelands
+
+**The zone was picked by measurement rather than from the shortlist.** Run 1
+left "Duskwood, Westfall, Loch Modan and Dustwallow Marsh" as the next
+candidates, chosen by impression. Before starting, every top-level area in the
+client was ranked by how much quest text `quest_template` sorts into it. Western
+Plaguelands came first at 88,267 characters across 91 quests, against Redridge's
+24,784 across 36, and it carries 17 entries, the same count as Redridge. That is
+5,192 characters of oracle per entry against Redridge's 1,458, the best ratio in
+the data. None of the four shortlisted zones is in the top ten. **The shortlist
+was wrong and a thirty-second count said so, which is an argument for counting
+before choosing the zone rather than after.**
+
+**Cost: about four hours for 17 entries, against three for Redridge's 17.** The
+extra hour went on the footprint, below. Nine entries changed.
+
+#### What the oracles gave, and which one went quiet
+
+The order held: quests sorted into the zone, then quests sorted elsewhere naming
+it, then greetings, then the spawn tables, then our entries.
+
+**`questgiver_greeting` returned nothing: 0 of 67 creatures in the footprint
+carry a greeting, and none of the zone's other creatures do either.** In
+Redridge this table was the best source in the zone and produced Foreman Oslow
+whole. Here it is empty. The useful consequence is a gate rather than a finding,
+and it is described at the bottom.
+
+What replaced it was quest text sorted *elsewhere*. Caer Darrow's single best
+fact comes from quest 5846, which is sorted into Eastern Plaguelands; the
+Northridge mill's two claimants come from a Tirisfal-sorted quest and a
+Western-Plaguelands-sorted one that mirror each other almost line for line. The
+"sorted elsewhere" section earned its place in this zone more than in Redridge.
+
+#### The additions
+
+Eight entries gained a paragraph, all from material a wiki article would not
+carry or would bury:
+
+* **The Writhing Haunt** had no named inhabitant at all. It has Mulgris
+  Deepriver: a blind tauren druid dying of the plague in the cottage, who came
+  to the Plaguelands to treat what the blight did to the animals rather than to
+  fight anything, and whose remaining work is putting the diseased wolves and
+  grizzlies down because what they carry cannot be cured. Quests 4984 and 4985.
+* **Caer Darrow** had the Barovs and nothing about the rest of the island. Quest
+  5846: "Many of the spirits on this island are cursed to relive their last
+  happy memory before they met their tragic end." The spawn table supplies who
+  they are, citizens and guardsmen and horsemen and cannoneers, and Artist
+  Renfray is the one who remembers all of it instead.
+* **Dalson's Tears** said the family "have not been improved by the experience",
+  which is true and tells you nothing. The diary object is still open at its
+  last entry: Harold had turned, his wife got him into the only structure on the
+  farm that would hold him and locked it from outside, hid the key on herself,
+  and then could not leave because the cabinet with everything the family owned
+  was locked too and Harold had that key. Quests 5058 to 5060.
+* **Hearthglen** was entirely about the Fordrings. The spawn table says it is a
+  working town: 56 Scarlet Workers against 37 Scarlet Paladins, the largest
+  single fighter type, plus a smith, a forge, two foremen and 32 tool buckets.
+  Kirsta Deepshadow, sent to count the garrison, reports in quest 6004 that
+  some in the Alliance think the town has more than historical importance and
+  that she was not told what that means.
+* **Northridge Lumber Camp** gained the two men who want it destroyed, neither
+  of them a soldier: Nathaniel Dumah at Chillwind Camp, whose family ran the
+  mill, and Mickey Levine at the Bulwark, who spent his childhood at it and lost
+  his family with it. One serves the Alliance and one the Forsaken and both ask
+  for the same thing. Quests 5901 to 6390.
+* **Mardenholde Keep** gained the fact Hearthglen's people were proudest of:
+  the walls had never been taken, orcish invasion included, and the keep ran the
+  principality's trade as much as its garrison. From `Of Blood and Honor`, a
+  pre-WoW novel, which `tools/prompt.md` puts in scope and which the sweep has
+  already used for Karazhan by way of `The Last Guardian`.
+* **The Bulwark** gained the reason it is precarious: Forsaken orders treat it
+  as a one-front position whose supply line cannot be cut, and the Scourge that
+  slip past have to be hunted from behind it. Quest 356.
+* **Chillwind Camp** gained a `didYouKnow` about its own name, below.
+
+#### The deletion
+
+**The Weeping Cave claimed "Plaguebloom grows at the mouth of it, which is the
+only reason most people come this far east along the river."** Plaguebloom has
+191 spawns in the dump and the nearest one to The Husk is 487 yards away; every
+spawn sits at y below -2704 while the cave runs -2250 to -2450. Nothing grows at
+the mouth of it. The sentence was deleted rather than softened, and the
+replacement is the honest fact the check turned up on the way: **no quest in
+1.12 names the Weeping Cave at all.** Its roster was confirmed on the way
+through, oozes and behemoths and a decaying horror, and The Husk really does
+have exactly one spawn in the entire game.
+
+#### A name the game cannot keep straight
+
+The AreaTable carries **Chillwind Point [1684] as a child of Alterac Mountains
+[36]** and **Chillwind Camp [3197] as a child of Western Plaguelands [28]**.
+They are two places. 1.12's quest text calls the Alliance camp "Chillwind Point"
+in fourteen quests against nineteen that call it "Chillwind Camp", and two of
+the fourteen are titled that way, one of them literally `Chillwind Point`. Our
+Alterac entry already said "the confusion is easily made"; it turns out the
+confusion is Blizzard's. The `didYouKnow` went on **Chillwind Camp**, which is
+inside this run's zone bound. **The Alterac `Chillwind Point` entry was
+deliberately left alone as outside it**, and the number is recorded here so a
+later run working Alterac Mountains can pick it up.
+
+#### Leads chased that came to nothing
+
+* **Lord Maldazzar, placed by coordinate.** He spawns at x1061 y-1912 at z=31
+  where the surrounding ground is z≈80, next to Uther's Tomb, which read as a
+  Scourge officer inside a tomb and matched quest 8149's warning to steer "clear
+  of the adjacent tomb... one that is infested with the Scourge". The wiki
+  places him at Malicia's Outpost, a Cataclysm area, and notes he "is often
+  bugged and spawns below ground". The low z is the bug, not a cave. **Nothing
+  was written.** This is exactly the failure P7's own section warns about and
+  the third oracle is what caught it.
+* **The "adjacent tomb" of quest 8149** is therefore still unidentified. It is
+  not the Weeping Cave, which the wiki puts in the north-east by the Thondroril.
+  No 1.12 source names it. Left alone.
+* **Tirion Fordring's position.** He spawns at x2672 y-2478, and the wiki puts
+  him on the Eastern Plaguelands side of the river. Our Hearthglen entry says
+  only that he "lives in hiding in the Plaguelands", which is right either way,
+  so there was nothing to fix.
+* **Arden**, captain of Mardenholde's guard in `Of Blood and Honor`, has zero
+  hits anywhere in 1.12. He was written into the Mardenholde paragraph, failed
+  the ledger, and was cut rather than given a row off the novel alone. The
+  walls-never-taken fact survived because it is the one worth having.
+* **Jeziba the Sculptor**, who shares the Andorhal Inn with Chromie and the
+  Catalogue of the Wayward, is a class-quest fixture whose only content is the
+  chain. Not used.
+* **The Barov brothers** sitting in opposing camps at either end of the zone,
+  each hiring the player to kill the other, is a fine standing situation, but
+  both Caer Darrow and Darrowmere Lake already say the relatives "are still
+  litigating the deeds" and the paragraph budget was spent. Noted, not written.
+* **Andorhal's clock** on the town hall ruins, frozen at three o'clock with
+  every watch in the city, from quest 4973. The Ruins of Andorhal entry is
+  already at four paragraphs and is the zone's strongest. Left for a later pass.
+
+#### Two entries checked and left exactly as they were
+
+**Sorrow Hill** already carried the whole cemetery history the wiki gives, down
+to rich and poor together and Uther's tomb being raised by the last of the
+townsfolk, and the quest text only confirmed it. **Uther's Tomb** survived its
+one checkable claim: the Scourge has not defiled it, which quest 8149 supports by
+warning about the neighbouring tomb instead, and "pilgrims still come" is the
+Harvest Festival tribute. Both were read in full and not touched.
+
+#### The gate
+
+**`tools/check-roster.py` now exits 1 if `questgiver_greeting` yields no rows of
+Type 0 anywhere in the dump.** This run is the reason: section 6 printed "0 of
+67 creatures here carry a greeting", and that line is what a broken join prints
+too. Zero greetings in one zone is a result; zero in the table is a probe that
+looked nowhere. The script already had two hard failures on exactly that
+reasoning, for schema drift and for an unknown zone name, and the greeting join
+had none.
+
+Broken deliberately by changing the `Type` filter from `"0"` to `"99"`, which is
+how the failure would really arrive if the column's meaning changed. It exited 1
+with `NO GREETINGS LOADED`, naming both causes. Restored, re-run, and Western
+Plaguelands still prints its honest "0 of 67" at exit 0.
+
+#### Where P7 stands after two runs
+
+Zones covered: Redridge Mountains, Western Plaguelands. Not covered: every other
+one. Two runs is enough to say the shape of the probe's yield is stable: of
+fifteen changes across two zones, twelve were additions and three were deletions
+of claims no forward pass would have questioned. Run 1 found two such claims by
+asking who was standing in a place; run 2 found one by asking whether a herb
+grew where we said it did. **Both deletions came from checking a detail nobody
+had a reason to re-read, which remains the probe's least advertised use.**
+
+The cost per zone is not falling: three hours, then four. At roughly fifty
+remaining zones this stays a tool for a zone worth the attention rather than a
+sweep. **Pick the next one by counting first.** On the measurement above, the
+untouched zones with the most quest text are Stranglethorn Vale (77,402 across
+111 quests, but 43 entries), Eastern Plaguelands (76,298 across 25 entries) and
+Darkshore (64,467 across 17). Eastern Plaguelands and Darkshore have the better
+ratios.
+
+#### One limitation this run made worse, not better
+
+The derived footprint covered 13 of the zone's 17 child areas and missed
+Hearthglen, Caer Darrow, the Bulwark and the Weeping Cave, because it is seeded
+from quest-objective creatures and this zone's objectives cluster in the middle.
+The probe reported "60 of 92 named things have no spawn inside the footprint",
+which is the symptom, but it cannot say which *areas* are missing, because
+`creature` and `gameobject` carry a point and a map id and never an area id.
+Four extra `--box` runs covered the rest. That is the documented limitation
+working as intended, and the honest reading is that a zone this spread out needs
+five probe runs rather than one.

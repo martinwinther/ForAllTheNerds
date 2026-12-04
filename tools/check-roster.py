@@ -278,6 +278,19 @@ def main():
         elif table == "questgiver_greeting" and f[gr["Type"]] == "0":
             greetings[f[gr["Entry"]]] = f[gr["Text"]]
 
+    # A zone where nobody has a greeting is a finding: Redridge's greetings were
+    # the best source in it and Western Plaguelands has none at all. A greeting
+    # table that came back empty is a broken probe. Section 6 prints "0 of N"
+    # for both, so the difference has to be caught here or not at all.
+    if not greetings:
+        sys.exit("NO GREETINGS LOADED: questgiver_greeting yielded no rows of"
+                 " Type 0 anywhere in the dump, so section 6 can only ever"
+                 " print zero and would do so for a zone full of them.\n"
+                 "Either the table is absent from this dump or the Type"
+                 " filter no longer matches it. Check it before trusting a"
+                 " run; zero greetings in one zone is a result, zero in the"
+                 " table is not.")
+
     print("=" * 72)
     print("P7 roster: %s (area %s), %d child areas in the client" %
           (args.zone, zid, len(kids)))

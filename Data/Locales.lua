@@ -1520,7 +1520,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"The Weeping Cave is in the north-east of the Western Plaguelands, just west of the Thondroril River. Nothing in it is working to any plan: it is full of slime.",
 			"The cave holds vile slimes and devouring oozes, with rotting behemoths and a decaying horror among them, and an elemental called The Husk turns up here and nowhere else.",
-			"Plaguebloom grows at the mouth of it, which is the only reason most people come this far east along the river.",
+			"No quest of the period mentions the cave at all. What it is supposed to be weeping for is not recorded anywhere, and the name is the only thing about the place that suggests a story.",
 		},
 		readMore = { "Wowpedia: Weeping Cave", "Wowpedia: Western Plaguelands", "Wowpedia: The Husk" },
 	},
