@@ -2087,7 +2087,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"Hearthglen is intact, fortified and held by the Scarlet Crusade. Its commander is Highlord Taelan Fordring, one of the Crusade's most capable and most conflicted officers.",
 			"His father is Tirion Fordring, once Lord of Mardenholde Keep here, who was stripped of his title and exiled by the Alliance for sparing the life of an orc who had saved him. Tirion lives in hiding in the Plaguelands. Taelan serves an order his father would not recognise.",
-			"It is also a town that works. The Crusade keeps more labourers in it than fighters of any one kind, with a smith, a forge, foremen and tool buckets stacked about the place, and the timber comes up the road from the mill at Northridge. Kirsta Deepshadow, sent to count the garrison, reports that some people in the Alliance think the town has more than historical importance, and that nobody told her what that meant.",
+			"It is also a town that works. The Crusade keeps more labourers in it than fighters of any one kind, with a smith, a forge, a foreman over the workers and tool buckets stacked about the place, and the timber comes up the road from the mill at Northridge. Kirsta Deepshadow, sent to count the garrison, reports that some people in the Alliance think the town has more than historical importance, and that nobody told her what that meant.",
 		},
 		didYouKnow = "Tirion Fordring was one of the five original Knights of the Silver Hand, the first paladins. The Alliance exiled him for an act of honour and the Scarlet Crusade has his son.",
 	},

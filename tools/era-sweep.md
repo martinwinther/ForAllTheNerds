@@ -10292,7 +10292,8 @@ carry or would bury:
   was locked too and Harold had that key. Quests 5058 to 5060.
 * **Hearthglen** was entirely about the Fordrings. The spawn table says it is a
   working town: 56 Scarlet Workers against 37 Scarlet Paladins, the largest
-  single fighter type, plus a smith, a forge, two foremen and 32 tool buckets.
+  single fighter type, plus a smith, a forge, Foreman Jerris over them and 32
+  tool buckets. The zone's other foreman, Marcrid, is down at the mill.
   Kirsta Deepshadow, sent to count the garrison, reports in quest 6004 that
   some in the Alliance think the town has more than historical importance and
   that she was not told what that means.
