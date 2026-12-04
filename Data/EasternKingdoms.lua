@@ -2087,6 +2087,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"Hearthglen is intact, fortified and held by the Scarlet Crusade. Its commander is Highlord Taelan Fordring, one of the Crusade's most capable and most conflicted officers.",
 			"His father is Tirion Fordring, once Lord of Mardenholde Keep here, who was stripped of his title and exiled by the Alliance for sparing the life of an orc who had saved him. Tirion lives in hiding in the Plaguelands. Taelan serves an order his father would not recognise.",
+			"It is also a town that works. The Crusade keeps more labourers in it than fighters of any one kind, with a smith, a forge, a foreman over the workers and tool buckets stacked about the place, and the timber comes up the road from the mill at Northridge. Kirsta Deepshadow, sent to count the garrison, reports that some people in the Alliance think the town has more than historical importance, and that nobody told her what that meant.",
 		},
 		didYouKnow = "Tirion Fordring was one of the five original Knights of the Silver Hand, the first paladins. The Alliance exiled him for an act of honour and the Scarlet Crusade has his son.",
 	},
@@ -2104,6 +2105,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"Caer Darrow was the Barov family's island holding in Darrowmere Lake, a wealthy and respectable estate. Kel'Thuzad talked the family into handing it over and the cultists killed them afterwards, and the manor's crypts became Scholomance.",
 			"Scholomance is now the Cult of the Damned's primary teaching institution, where necromancers are trained. The Barovs' ghosts are on the island and the family's surviving relatives are still litigating the deeds.",
+			"The rest of the island's dead are still on it and still busy. Caer Darrow's citizens, guardsmen, horsemen and cannoneers are spirits now, and most of them are cursed to relive the last happy memory they had before the end came, over and again. Artist Renfray is one of the few who remembers all of it instead.",
 		},
 		readMore = { "Wowpedia: Scholomance", "Wowpedia: Caer Darrow" },
 	},
@@ -2113,6 +2115,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"The Writhing Haunt is one of the four great farms of the Western Plaguelands, all of which the Scourge has converted into production sites for more blight.",
 			"The farms are not ruins. They are working facilities producing something nobody wants produced.",
+			"Mulgris Deepriver came here on his own. He is a tauren druid, he is blind, and he is dying of the plague in the cottage, having travelled to the Plaguelands to treat what the blight did to the animals rather than to fight anybody over it. His remaining work is putting down the diseased wolves and grizzlies in the fields outside, on the grounds that what they carry cannot be cured and a quick death is the only mercy left to give them.",
 		},
 	},
 	{
@@ -2139,6 +2142,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"Dalson's Tears was the Dalson family farm. They are still here and they have not been improved by the experience.",
 			"The name is one of the bleaker pieces of naming in a zone with stiff competition.",
+			"What happened to them is written down. The diary in the farmhouse lies open at its last entry: Harold had turned, his wife had got him into the one structure on the farm that would hold him and locked it from the outside, and she had hidden the key on herself. She wanted to leave, but the cabinet with everything the family owned in it was locked as well, and Harold had that key. The outhouse door is splintered from the inside.",
 		},
 	},
 	{
@@ -2147,6 +2151,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"Northridge is the Scarlet Crusade's mill, close to Hearthglen, and their timber comes from it. It is still cutting.",
 			"That makes it worth attacking, and both the Alliance and the Horde have worked out that the cheapest way to do it is termites rather than soldiers.",
+			"The two who want it ruined are not soldiers either. Nathaniel Dumah's family ran the mill before the Third War and he sits at Chillwind Camp now. Mickey Levine spent his childhood at it and lost his family along with it, and he sits at the Bulwark. One of them serves the Alliance and one the Forsaken, and both would rather see the place eaten than leave it to the Crusade.",
 		},
 	},
 	{
@@ -2164,6 +2169,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"Mardenholde was the Fordring family's holding and Tirion's seat as Lord of Hearthglen. The Scarlet Crusade holds it now, with his son commanding.",
 			"A paladin lord, an act of mercy, an exile, and a fanatic order living in the house afterwards. The Alliance has worked through that sequence elsewhere, but rarely so neatly.",
+			"The walls have never been taken. Hearthglen's people made a point of it after the Second War, when the orcs had been the length of Lordaeron and Mardenholde had still not fallen, and the keep ran the principality's trade as much as its garrison. Tirion ruled from it for several years before any of this, and the Crusade took the whole arrangement over intact.",
 		},
 	},
 	{
@@ -2172,6 +2178,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"The Bulwark is the Forsaken's wall and checkpoint between Tirisfal Glades and the Western Plaguelands. The front there is live.",
 			"The Forsaken are the Scourge's most committed enemies, because the alternative to fighting is being reclaimed.",
+			"Holding it depends on nobody arriving from behind. Forsaken orders treat the Bulwark as a one-front position whose supply line cannot be cut, and the Scourge that do slip past it into Tirisfal have to be hunted down from the rear, out of Brill and the waystation on the road east.",
 		},
 	},
 })
@@ -2199,6 +2206,7 @@ SubsOf("Eastern Plaguelands", {
 		lore = {
 			"Light's Hope is a modest building on ground the Scourge cannot take. Beneath it lie the remains of many of the Silver Hand's fallen, and the Light here is strong enough that the undead cannot press in at all.",
 			"The Argent Dawn runs its whole campaign from this chapel. Alliance, Horde and Forsaken all work out of it, because the Dawn's only membership requirement is willingness to fight the Scourge.",
+			"Lord Maxwell Tyrosus is inside the church and has not granted an audience to an outsider in years. The Argent Hold stands beside him and has stayed locked just as long, on the reasoning that nobody had yet been worth opening it for. Both facts describe an order that has been under siege long enough to stop expecting help.",
 		},
 	},
 	{
@@ -2208,6 +2216,7 @@ SubsOf("Eastern Plaguelands", {
 			"Stratholme was Lordaeron's second city, a centre of the Church of the Holy Light, and the city where the Knights of the Silver Hand were founded. When the plagued grain reached it, Arthas ordered the city killed. Uther and Jaina walked away rather than take part; Arthas carried out the purge and then followed Mal'Ganis to Northrend.",
 			"The city is now held by the Scourge under Baron Rivendare, with the Scarlet Crusade fighting for the other half under Grand Crusader Dathrohan. Two of the most fanatical forces in the world are contesting a city that is already dead.",
 			"Neither side will leave while the other is standing. The fighting over the districts is constant, and anyone who walks in has both of them to deal with before long.",
+			"Not everyone in the city died of the purge or the plague. When Stratholme burned, a great many of its people threw themselves into the fires rather than be taken into the Scourge, and they are still in the streets as restless spirits, which is a different thing from undead. Freeing them is work the Argent Dawn has people on, and the only reason anyone has counted them.",
 		},
 		readMore = { "Wowpedia: Stratholme", "Wowpedia: Culling of Stratholme" },
 	},
@@ -2217,6 +2226,7 @@ SubsOf("Eastern Plaguelands", {
 		lore = {
 			"Plaguewood lies south of Stratholme in the Eastern Plaguelands. Scourge forces occupy its ziggurats and slaughterhouses, while Naxxramas hangs above the forest.",
 			"A rune portal in the woods provides an entrance to the necropolis. The Argent Dawn has devised an arcane disguise to pass its wards and offers assistance to those who have earned its trust.",
+			"The Dawn's other approach to the ziggurats is less arcane. It has put a goblin on retainer: Smokey LaRue, who takes the commission because gold was on the table, sends his people in to mark the buildings worth demolishing, and hands out sticks of a compound he admits is unstable. The Argent Dawn does not mess around when it comes to payment, which is the part of the arrangement he mentions twice.",
 		},
 		readMore = { "Wowpedia: Plaguewood", "Wowpedia: The Dread Citadel - Naxxramas" },
 	},
@@ -2227,6 +2237,15 @@ SubsOf("Eastern Plaguelands", {
 			"Tyr's Hand is in better condition than anywhere else in the Plaguelands, because the Scarlet Crusade holds it in strength and has kept the Scourge out.",
 			"It is also completely closed to outsiders. The Crusade treats the Argent Dawn as heretics and anyone else as infected, so an intact town full of paladins is as hostile as the undead next door.",
 		},
+	},
+	{
+		name = "The Scarlet Basilica", parent = "Eastern Plaguelands", faction = "Hostile",
+		hook = "The cathedral inside Tyr's Hand, and the Scarlet Crusade's seat of religious power.",
+		lore = {
+			"The Scarlet Basilica is the large cathedral standing inside Tyr's Hand, and it is where the Scarlet Crusade's religious authority actually sits. Away west in Tirisfal Glades, the Scarlet Monastery is the other half of the same institution, and this is the senior one.",
+			"Crusader Lord Valdelmar holds it. An order that treats everyone outside itself as either heretic or infected needs somewhere to decide which, and a cathedral full of paladins in the last intact town in the Plaguelands is where that gets done.",
+		},
+		readMore = { "Wowpedia: Scarlet Basilica", "Wowpedia: Tyr's Hand", "Wowpedia: Scarlet Crusade" },
 	},
 	{
 		name = "Corin's Crossing", parent = "Eastern Plaguelands", faction = "Hostile",
@@ -2457,7 +2476,8 @@ SubsOf("Eastern Plaguelands", {
 		lore = {
 			"Darrowshire lies in the southern hills of the Eastern Plaguelands. The village made a stand against the Scourge during the Third War and lost, the battle was a massacre on both sides, and many of its defenders now serve as undead elsewhere in the region.",
 			"It has not stopped. The dead of Darrowshire are still in the village fighting the same fight, and laying them to rest is one of the Argent Dawn's long-standing concerns. Doing it requires knowing exactly who did what on the day, which means the heroes, the defenders, the villains and the marauders all have to be accounted for separately.",
-			"Pamela Redpath remains among the ruins. Her surviving family is searching for news of her.",
+			"Pamela Redpath remains among the ruins, and she is a child. Her aunt told her to stay in the house because her father had to go and fight, so she has stayed, and she is still waiting for him. She knows that bad people come and whisper to her when it gets dark, and that she left her doll somewhere in the village and cannot go and get it.",
+			"Both her surviving relatives are looking for her and neither knows she is dead. Her sister Jessica got out of Lordaeron before the Scourge came through and asks travellers to find the family she assumes was lost. Her uncle Carlin Redpath is at Light's Hope Chapel, close enough that on quiet nights Pamela can hear him crying and hopes it is not for her.",
 		},
 		readMore = { "Wowpedia: Darrowshire", "Wowpedia: Sister Pamela", "Wowpedia: Defenders of Darrowshire (Classic)" },
 	},
@@ -2748,6 +2768,7 @@ SubsOf("Western Plaguelands", {
 			"What it guards is the road. North of here is Andorhal, the Scourge, and the dead; south is Hillsbrad and country that still has living people in it.",
 			"The Argent Dawn work out of this region too, and they are the one organisation that treats the Plaguelands as a problem to be solved rather than a border to be watched. Chillwind is where the Alliance's version of that effort starts.",
 		},
+		didYouKnow = "Quests send you to Chillwind Point instead of Chillwind Camp fourteen times, and two of them are titled that way. Chillwind Point is a real place and a different one: a troll ruin at the eastern edge of the Alterac Mountains, carried by the client as its own area since the beginning.",
 		readMore = { "Wowpedia: Chillwind Camp", "Wowpedia: Argent Dawn" },
 	},
 })

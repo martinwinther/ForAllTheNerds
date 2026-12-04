@@ -10210,3 +10210,471 @@ and the checks stay behind.
 Next: P7 run 2, on a zone chosen for the richness of its quest text rather than
 by alphabet. `tools/check-roster.py --zone X --download` answers that before any
 reading starts.
+
+### 2026-12-03, 1.2.29 went out
+
+Tagged and published. `1.2.29` is an annotated tag on `6051921`, the merge
+commit on `main`, which is where 1.2.27 and 1.2.28 put theirs. The release
+workflow ran its three steps in the right order: it refused nothing, the
+validator passed on all six configs ahead of the packager, and
+`ForAllTheNerds-1.2.29.zip` went to CurseForge project 1786890 under two
+flavours and no third. `release.json` records them as `forever` at interface
+16001 and `classic` at 11509, so nothing was offered to retail. The GitHub
+release is published rather than drafted, carrying the zip at 328,264 bytes.
+
+**One procedural thing this release turned up, now written into
+`PUBLISHING.md`.** The standing rule for this project is to confirm CI green
+for the SHA you pushed and never to accept "the latest run on the branch is
+green". That rule cannot be followed for a release merge, because
+`ci.yml` triggers on pushes to `dev`, `dev/**` and `feature/**` and on pull
+requests targeting `main`, and a direct push to `main` is none of those. No run
+will ever exist for the merge commit. Waiting for one is a wait with no end, and
+a few minutes went into exactly that before the workflow file was read. What
+satisfies the spirit of the rule is comparing tree objects: `git rev-parse
+dev^{tree} main^{tree}` printed the same hash, `b2329c5`, so run 47078947477 on
+the `dev` tip was green on precisely the tree that was tagged. The release
+workflow then validates the tagged commit itself before the packager runs, which
+is the check that actually stands between a broken build and CurseForge.
+
+### 2026-12-04, audit P7 run 2: Western Plaguelands
+
+**The zone was picked by measurement rather than from the shortlist.** Run 1
+left "Duskwood, Westfall, Loch Modan and Dustwallow Marsh" as the next
+candidates, chosen by impression. Before starting, every top-level area in the
+client was ranked by how much quest text `quest_template` sorts into it. Western
+Plaguelands came first at 88,267 characters across 91 quests, against Redridge's
+24,784 across 36, and it carries 17 entries, the same count as Redridge. That is
+5,192 characters of oracle per entry against Redridge's 1,458, the best ratio in
+the data. None of the four shortlisted zones is in the top ten. **The shortlist
+was wrong and a thirty-second count said so, which is an argument for counting
+before choosing the zone rather than after.**
+
+**Cost: about four hours for 17 entries, against three for Redridge's 17.** The
+extra hour went on the footprint, below. Nine entries changed.
+
+#### What the oracles gave, and which one went quiet
+
+The order held: quests sorted into the zone, then quests sorted elsewhere naming
+it, then greetings, then the spawn tables, then our entries.
+
+**`questgiver_greeting` returned nothing: 0 of 67 creatures in the footprint
+carry a greeting, and none of the zone's other creatures do either.** In
+Redridge this table was the best source in the zone and produced Foreman Oslow
+whole. Here it is empty. The useful consequence is a gate rather than a finding,
+and it is described at the bottom.
+
+What replaced it was quest text sorted *elsewhere*. Caer Darrow's single best
+fact comes from quest 5846, which is sorted into Eastern Plaguelands; the
+Northridge mill's two claimants come from a Tirisfal-sorted quest and a
+Western-Plaguelands-sorted one that mirror each other almost line for line. The
+"sorted elsewhere" section earned its place in this zone more than in Redridge.
+
+#### The additions
+
+Eight entries gained a paragraph, all from material a wiki article would not
+carry or would bury:
+
+* **The Writhing Haunt** had no named inhabitant at all. It has Mulgris
+  Deepriver: a blind tauren druid dying of the plague in the cottage, who came
+  to the Plaguelands to treat what the blight did to the animals rather than to
+  fight anything, and whose remaining work is putting the diseased wolves and
+  grizzlies down because what they carry cannot be cured. Quests 4984 and 4985.
+* **Caer Darrow** had the Barovs and nothing about the rest of the island. Quest
+  5846: "Many of the spirits on this island are cursed to relive their last
+  happy memory before they met their tragic end." The spawn table supplies who
+  they are, citizens and guardsmen and horsemen and cannoneers, and Artist
+  Renfray is the one who remembers all of it instead.
+* **Dalson's Tears** said the family "have not been improved by the experience",
+  which is true and tells you nothing. The diary object is still open at its
+  last entry: Harold had turned, his wife got him into the only structure on the
+  farm that would hold him and locked it from outside, hid the key on herself,
+  and then could not leave because the cabinet with everything the family owned
+  was locked too and Harold had that key. Quests 5058 to 5060.
+* **Hearthglen** was entirely about the Fordrings. The spawn table says it is a
+  working town: 56 Scarlet Workers against 37 Scarlet Paladins, the largest
+  single fighter type, plus a smith, a forge, Foreman Jerris over them and 32
+  tool buckets. The zone's other foreman, Marcrid, is down at the mill.
+  Kirsta Deepshadow, sent to count the garrison, reports in quest 6004 that
+  some in the Alliance think the town has more than historical importance and
+  that she was not told what that means.
+* **Northridge Lumber Camp** gained the two men who want it destroyed, neither
+  of them a soldier: Nathaniel Dumah at Chillwind Camp, whose family ran the
+  mill, and Mickey Levine at the Bulwark, who spent his childhood at it and lost
+  his family with it. One serves the Alliance and one the Forsaken and both ask
+  for the same thing. Quests 5901 to 6390.
+* **Mardenholde Keep** gained the fact Hearthglen's people were proudest of:
+  the walls had never been taken, orcish invasion included, and the keep ran the
+  principality's trade as much as its garrison. From `Of Blood and Honor`, a
+  pre-WoW novel, which `tools/prompt.md` puts in scope and which the sweep has
+  already used for Karazhan by way of `The Last Guardian`.
+* **The Bulwark** gained the reason it is precarious: Forsaken orders treat it
+  as a one-front position whose supply line cannot be cut, and the Scourge that
+  slip past have to be hunted from behind it. Quest 356.
+* **Chillwind Camp** gained a `didYouKnow` about its own name, below.
+
+#### The deletion
+
+**The Weeping Cave claimed "Plaguebloom grows at the mouth of it, which is the
+only reason most people come this far east along the river."** Plaguebloom has
+191 spawns in the dump and the nearest one to The Husk is 487 yards away; every
+spawn sits at y below -2704 while the cave runs -2250 to -2450. Nothing grows at
+the mouth of it. The sentence was deleted rather than softened, and the
+replacement is the honest fact the check turned up on the way: **no quest in
+1.12 names the Weeping Cave at all.** Its roster was confirmed on the way
+through, oozes and behemoths and a decaying horror, and The Husk really does
+have exactly one spawn in the entire game.
+
+#### A name the game cannot keep straight
+
+The AreaTable carries **Chillwind Point [1684] as a child of Alterac Mountains
+[36]** and **Chillwind Camp [3197] as a child of Western Plaguelands [28]**.
+They are two places. 1.12's quest text calls the Alliance camp "Chillwind Point"
+in fourteen quests against nineteen that call it "Chillwind Camp", and two of
+the fourteen are titled that way, one of them literally `Chillwind Point`. Our
+Alterac entry already said "the confusion is easily made"; it turns out the
+confusion is Blizzard's. The `didYouKnow` went on **Chillwind Camp**, which is
+inside this run's zone bound. **The Alterac `Chillwind Point` entry was
+deliberately left alone as outside it**, and the number is recorded here so a
+later run working Alterac Mountains can pick it up.
+
+#### Leads chased that came to nothing
+
+* **Lord Maldazzar, placed by coordinate.** He spawns at x1061 y-1912 at z=31
+  where the surrounding ground is z≈80, next to Uther's Tomb, which read as a
+  Scourge officer inside a tomb and matched quest 8149's warning to steer "clear
+  of the adjacent tomb... one that is infested with the Scourge". The wiki
+  places him at Malicia's Outpost, a Cataclysm area, and notes he "is often
+  bugged and spawns below ground". The low z is the bug, not a cave. **Nothing
+  was written.** This is exactly the failure P7's own section warns about and
+  the third oracle is what caught it.
+* **The "adjacent tomb" of quest 8149** is therefore still unidentified. It is
+  not the Weeping Cave, which the wiki puts in the north-east by the Thondroril.
+  No 1.12 source names it. Left alone.
+* **Tirion Fordring's position.** He spawns at x2672 y-2478, and the wiki puts
+  him on the Eastern Plaguelands side of the river. Our Hearthglen entry says
+  only that he "lives in hiding in the Plaguelands", which is right either way,
+  so there was nothing to fix.
+* **Arden**, captain of Mardenholde's guard in `Of Blood and Honor`, has zero
+  hits anywhere in 1.12. He was written into the Mardenholde paragraph, failed
+  the ledger, and was cut rather than given a row off the novel alone. The
+  walls-never-taken fact survived because it is the one worth having.
+* **Jeziba the Sculptor**, who shares the Andorhal Inn with Chromie and the
+  Catalogue of the Wayward, is a class-quest fixture whose only content is the
+  chain. Not used.
+* **The Barov brothers** sitting in opposing camps at either end of the zone,
+  each hiring the player to kill the other, is a fine standing situation, but
+  both Caer Darrow and Darrowmere Lake already say the relatives "are still
+  litigating the deeds" and the paragraph budget was spent. Noted, not written.
+* **Andorhal's clock** on the town hall ruins, frozen at three o'clock with
+  every watch in the city, from quest 4973. The Ruins of Andorhal entry is
+  already at four paragraphs and is the zone's strongest. Left for a later pass.
+
+#### Two entries checked and left exactly as they were
+
+**Sorrow Hill** already carried the whole cemetery history the wiki gives, down
+to rich and poor together and Uther's tomb being raised by the last of the
+townsfolk, and the quest text only confirmed it. **Uther's Tomb** survived its
+one checkable claim: the Scourge has not defiled it, which quest 8149 supports by
+warning about the neighbouring tomb instead, and "pilgrims still come" is the
+Harvest Festival tribute. Both were read in full and not touched.
+
+#### The gate
+
+**`tools/check-roster.py` now exits 1 if `questgiver_greeting` yields no rows of
+Type 0 anywhere in the dump.** This run is the reason: section 6 printed "0 of
+67 creatures here carry a greeting", and that line is what a broken join prints
+too. Zero greetings in one zone is a result; zero in the table is a probe that
+looked nowhere. The script already had two hard failures on exactly that
+reasoning, for schema drift and for an unknown zone name, and the greeting join
+had none.
+
+Broken deliberately by changing the `Type` filter from `"0"` to `"99"`, which is
+how the failure would really arrive if the column's meaning changed. It exited 1
+with `NO GREETINGS LOADED`, naming both causes. Restored, re-run, and Western
+Plaguelands still prints its honest "0 of 67" at exit 0.
+
+#### Where P7 stands after two runs
+
+Zones covered: Redridge Mountains, Western Plaguelands. Not covered: every other
+one. Two runs is enough to say the shape of the probe's yield is stable: of
+fifteen changes across two zones, twelve were additions and three were deletions
+of claims no forward pass would have questioned. Run 1 found two such claims by
+asking who was standing in a place; run 2 found one by asking whether a herb
+grew where we said it did. **Both deletions came from checking a detail nobody
+had a reason to re-read, which remains the probe's least advertised use.**
+
+The cost per zone is not falling: three hours, then four. At roughly fifty
+remaining zones this stays a tool for a zone worth the attention rather than a
+sweep. **Pick the next one by counting first.** On the measurement above, the
+untouched zones with the most quest text are Stranglethorn Vale (77,402 across
+111 quests, but 43 entries), Eastern Plaguelands (76,298 across 25 entries) and
+Darkshore (64,467 across 17). Eastern Plaguelands and Darkshore have the better
+ratios.
+
+#### One limitation this run made worse, not better
+
+The derived footprint covered 13 of the zone's 17 child areas and missed
+Hearthglen, Caer Darrow, the Bulwark and the Weeping Cave, because it is seeded
+from quest-objective creatures and this zone's objectives cluster in the middle.
+The probe reported "60 of 92 named things have no spawn inside the footprint",
+which is the symptom, but it cannot say which *areas* are missing, because
+`creature` and `gameobject` carry a point and a map id and never an area id.
+Four extra `--box` runs covered the rest. That is the documented limitation
+working as intended, and the honest reading is that a zone this spread out needs
+five probe runs rather than one.
+
+### 2026-12-04, audit P7 run 3: Eastern Plaguelands
+
+**Picked by the ranking, as run 2 said to.** Eastern Plaguelands was second on
+quest-text volume at 76,298 characters over 109 quests, and second on
+characters per entry at 3,052 over 25 entries. Darkshore was the other
+candidate. Four hours again, and the yield was nothing like run 2's.
+
+#### The zone's prose was already good, and that is the headline
+
+**Five entries gained a paragraph and nothing was deleted.** Our Eastern
+Plaguelands entries were the best-developed of the three zones audited: the
+Undercroft already had Zaeldarr, Caretaker Alen's grave pit and Infiltrator
+Hameya's note; Quel'Lithien already had Aurora Skycaller and the registry;
+Mazra'Alor already had the Tablets of Mosh'aru; Corin's Crossing already had
+the five-way signpost. Reading 109 quests against them turned up five absences
+worth a paragraph and **not one claim that was wrong**.
+
+Directional claims were the place to look, because that is where run 2's
+deletion came from, and they were checked rather than assumed. Plaguewood's
+structures sit at x2795-3293, y-3095 to -3870 against Light's Hope at x2250,
+y-5300, so "northwest of Light's Hope" in quest 6041 holds and our "south of
+Stratholme" is not contradicted. The four tower banners put Northpass at the
+highest x of the four, so "northernmost of the zone's four towers" holds. The
+Undercroft at x1609 and Darrowshire at x1456 are both in the south-west as
+described. **Nothing moved. Three runs in, a zone can come back clean, and
+saying so plainly is part of the result.**
+
+#### The five additions
+
+* **Stratholme** had the purge, Rivendare and Dathrohan but not the people who
+  are still there. Quest 5281: many of its people threw themselves into the
+  fires rather than be taken, and walk the streets as restless spirits, which
+  is a different thing from undead.
+* **Darrowshire** had one flat sentence about Pamela Redpath. She is a child
+  ghost told by her aunt to stay in the house while her father went to fight,
+  still waiting, who knows bad people whisper to her after dark and that her
+  doll is somewhere in the village. Her sister Jessica got out of Lordaeron
+  before the Scourge and is still asking travellers for news; her uncle Carlin
+  is at Light's Hope, near enough that she hears him crying at night. Quests
+  5142, 5149, 5241 and 5601.
+* **Light's Hope Chapel** gained Lord Maxwell Tyrosus, who has granted no
+  outsider an audience in years, and the Argent Hold beside him, locked just as
+  long because nobody had been worth opening it for. Quests 5264 and 5265.
+* **Plaguewood** gained Smokey LaRue, the goblin the Argent Dawn keeps on
+  retainer to demolish ziggurats, who took the commission because gold was on
+  the table and hands out a compound he admits is unstable. Quests 6026, 6041.
+* **Thondroril River** gained Tirion Fordring, who lives on the eastern bank
+  with his supplies running low, eating carrion worm because the carrion worms
+  are the only beasts here the plague left alone. Quests 5542 to 5544 and the
+  wiki for which bank.
+
+Joseph Redpath's betrayal, which Marlene and Carlin both state outright in
+quest text, was kept out of all of it. It is the reveal the Darrowshire chain
+is built on, and the standing situation does not need it.
+
+#### What this run actually found: a coverage hole, not a prose one
+
+The probe's coverage section reported **six of 34 child areas with no entry**,
+and four of the six were in no register anywhere: not in `tools/coverage.md`,
+not in `tools/no-source.md`, not in `tools/area-gaps.tsv`, not in
+`tools/area-sweep.md`. **`tools/coverage.md` reported the zone at 100% with
+nothing empty, and `tools/check-gaps.py` passed.**
+
+The mechanism took a while to find and is worth writing down. First guess was a
+product difference, since `coverage.md` and `area-gaps.tsv` were built from
+`wowf` and the probe reads `wow_classic_era`. Both tables were downloaded and
+compared: **34 Eastern Plaguelands children each, byte-identical names, no
+differences.** That hypothesis was dead, so the omission was ours.
+
+It was in `tools/area-sweep.md`. The subzone sweep binned its 396 entry-less
+child areas by category, and one row read **"Wrath death-knight content inside
+Eastern Plaguelands | 6"**. Only one Eastern Plaguelands child area is Wrath
+content: New Avalon [16335]. The other five were Northdale, which went to
+`area-gaps.tsv` and has since been written, `UNUSEDThe Marris Stead`, which the
+dev-leftover rule already covered, and three real vanilla areas, plus a fourth
+with enough lore to write. **A category label that sounded right for the zone
+absorbed four places, the count stayed plausible, and nothing downstream could
+tell a mislabelled place from an absent one.**
+
+Adjudicated, one at a time, against 1.12 and the wiki:
+
+* **The Scarlet Basilica [2267]** is a real vanilla place and now has an entry.
+  A cathedral inside Tyr's Hand, the Scarlet Crusade's seat of religious power,
+  held by Crusader Lord Valdelmar, who is creature 11898 in the 1.12 table.
+* **Scourgehold [2278]** never existed. The wiki article is one sentence: "was
+  a planned subzone located in the Eastern Plaguelands." Filed under the beta
+  leftovers.
+* **Scarlet Base Camp [2265]** has a vanilla area id and a post-vanilla
+  population. Every name the wiki lists in it, Commander Beatrix, Scarlet
+  Inquisitor Caldoran, Inquisitor Jociphine and the Tyr's Hand Refugees, has no
+  row in the 1.12 creature table at all. In this period it is an empty
+  barricade. Filed under out of era.
+* **Eastwall Gate [2625]** is real, in era, and has nothing to write. No 1.12
+  quest names it and the wiki article is entirely how to get through the door:
+  the Key to the City, lockpicking at 300, walking in as a corpse. Filed under
+  a new heading, because a mechanic is not a place and the city behind the wall
+  already has an entry.
+
+`coverage.md` now reads 29 entries, 3 empty, 91% for the zone, with the three
+on the checklist. `area-sweep.md`'s Wrath row reads 1 and names its single
+member in a table, and the in-scope total moves from 231 to 235.
+
+#### The gate
+
+**`tools/check-roster.py` now fails on a child area that is neither entried nor
+written down anywhere.** It reads `coverage.md`, `no-source.md`,
+`area-sweep.md` and `area-gaps.tsv` as one set and does not care which file a
+name is in or what the verdict was, only that somebody adjudicated it. The
+coverage section marks each area `ok`, `gap, logged` or `UNRECORDED`, and an
+`UNRECORDED` one makes the probe exit 1 after printing everything, so the
+reading still happens and the exit code still fails.
+
+The reasoning is the same as the two failures already in that script, and it is
+the reasoning `check-gaps.py` was extended with in November, carried one step
+further. `check-gaps.py` compares `coverage.md`, `no-source.md` and the addon,
+which catches a gap whose row went stale. **A gap that was never written down
+has nothing to go stale against, so no amount of cross-checking those three
+could ever see it.** The missing input was the client's own area list, and that
+is the one the probe already holds.
+
+Broken deliberately, twice. Dropping `no-source.md` and `area-sweep.md` from
+the register list surfaced only New Avalon, because the other three are on
+`coverage.md`'s checklist, so that break proved one path and not the class.
+Making `registers()` return an empty set, which is exactly the world as it
+stood before this run, surfaced all four: Eastwall Gate, New Avalon, Scarlet
+Base Camp and Scourgehold, exit 1. Restored both times; the zone now exits 0.
+
+#### Residue outside this run's zone
+
+The same measurement run across every zone found 171 child areas in neither the
+addon nor any register, which sounds alarming and mostly is not: battleground
+internals, open water, `UNUSED*` rows, post-vanilla Forever maps and raid
+interiors account for nearly all of it. After the exclusions `coverage.md`
+states, 25 remain, and 17 of those are Zul'Gurub and Ruins of Ahn'Qiraj
+interiors, with a dungeon interior and a dev map besides. **The genuine residue
+is six places, four of them in this zone and now settled.** The two left are
+**Witherbark Caverns** in Arathi Highlands and **Thieves Camp** in Elwynn
+Forest. Both are outside this run's zone bound and were deliberately not
+touched; the new gate will stop on each of them when those zones are probed.
+
+#### My own regressions, fixed rather than waved through
+
+Three, all introduced by this run's writing. A new RHYTHM finding in
+`Data/EasternKingdoms.lua`, because the Scarlet Basilica's hook and its first
+two sentences all opened with "The" and the check counts the hook. One more em
+dash in `coverage.md`, from a checklist heading written to match the generated
+style; `check-gaps.py` parses a hyphen or an em dash either way, so the hyphen
+was the better choice. And `, which` at 9 uses against a budget of 6 in
+`area-sweep.md`, which had been clean. All three reworded. The counts are back
+to 7 pre-existing RHYTHM findings, 24 pre-existing em dashes and clean.
+
+A fourth was mine from an hour earlier in the same run: the first draft of the
+Scarlet Basilica entry said the Abbey next door was part of the same
+institution, on the wiki's word. **`Tyr's Hand Abbey` has zero hits in 1.12.**
+Deleted rather than softened, which is the rule, and a reminder that writing a
+new entry is not exempt from the standard the audit applies to old ones.
+
+#### Where P7 stands after three runs
+
+Zones covered: Redridge Mountains, Western Plaguelands, Eastern Plaguelands.
+Not covered: every other one. Twenty changes across three zones, seventeen
+additions and three deletions. The deletion rate is falling because the zones
+are getting better, not because the probe is getting worse: Redridge had not
+been re-read in a while, Western Plaguelands had thin farm entries, and Eastern
+Plaguelands was already carefully done.
+
+**The new thing this run teaches is that P7 finds missing entries as well as
+missing sentences, and that is the larger failure.** A thin paragraph is visible
+to anyone who reads the entry. An area with no entry at all is invisible by
+construction, and this one had been invisible since the subzone sweep in
+November. Run the coverage section first and take it seriously; it is the
+cheapest part of the probe and it found more this time than 109 quests did.
+
+Cost is flat at about four hours a zone. On the ranking, the untouched zones
+with the most quest text per entry are **Darkshore** (64,467 over 17 entries),
+Silithus (70,557 over 21, but repetitive war-effort text) and Felwood (55,814
+over 19). Darkshore next, on the same reasoning that picked this one.
+
+### 2026-12-04, audit P7 run 4: Darkshore, started and parked
+
+Zone bound: Darkshore alone, picked by the ranking at the end of run 3. The run
+reached its first finding and stopped there, because Martin called release
+1.2.30 while it was in progress. What follows is the whole of what it got to.
+
+**The gate from run 3 fired, and it was wrong.** `tools/check-roster.py` exited 1
+on The Veiled Sea [2326], a child area of Darkshore with no entry and no row in
+any of the four registers. The gate was right that nothing readable adjudicated
+it. It was wrong that nobody had: `tools/area-sweep.md` bins that row under
+"Open water", and the bin is a count in a sentence. A person had decided it, in
+prose, and the gate reads tables and checklists.
+
+So the first finding of the run was in the probe rather than the zone, which is
+what "suspect the probe before the data" is for. Before fixing it, the bin was
+worth testing, because run 3's lesson was that a bin is only as good as its
+label. Derived from the client's own area list: ten rows named The Great Sea,
+six named The Veiled Sea and two named South Seas, eighteen in all, which is
+exactly the count the bin claims. Unlike the Wrath bin, this one is honest.
+
+The fix is the one run 3 used. The bin is now written out by name in a table the
+gate can read, with every area id spelled out, so the adjudication survives
+contact with a machine. Nothing about the zone changed and no prose moved.
+
+Two things found on the way, recorded here because they are leads and not fixes:
+
+* **The footprint cannot be derived for Darkshore.** Section 4 reported zero
+  usable seed spawns, so sections 5 through 8 printed nothing at all: no roster,
+  no greetings, no placements. The seed comes from quest-objective creatures,
+  and Darkshore's quests are collection quests almost throughout. The 28 named
+  things in section 5 are all in Ironforge, Menethil and the Wetlands, which is
+  the zone's own quest text sending the player away rather than a broken probe.
+  A `--box` is not optional here, it is the only way to get a roster.
+* **`tools/area-gaps.tsv` holds 203 rows against the 235 the sweep counted.**
+  The drift is expected, since every run since has written places up and removed
+  their rows, and the file is an upper bound by its own admission. Recorded
+  rather than changed: a Darkshore run is not where that gets settled.
+
+What the run did not do: read the 73 in-zone quests against our 16 subzone
+entries, which is the actual work of P7. Nothing in `Data/` changed. Coverage is
+16 of 17 with the seventeenth being ocean, so Darkshore has no missing place of
+the kind Eastern Plaguelands had.
+
+### 2026-12-04, release 1.2.30
+
+Martin called it mid-run, with P7 run 4 one finding in. Both version strings
+read 1.2.30: `ForAllTheNerds.toc` line 5 and `Core.lua` line 10.
+
+**What shipped in it: P7 runs 2 and 3, in full, plus run 4's register fix.**
+Run 2 is Western Plaguelands and run 3 Eastern Plaguelands. Run 4 is Darkshore,
+and it contributed no prose: its one finding was a false positive in its own
+gate, so what ships from it is a table in `tools/area-sweep.md` and nothing a
+player sees. Run 4's zone is still unread and the log above says so plainly.
+
+**What a player gets.** Thirteen entries gain sourced material, one loses a
+claim the period does not support, and one place that was missing entirely
+arrives: The Scarlet Basilica, the cathedral inside Tyr's Hand. That makes it
+the largest release of the P7 series so far, against six entries in 1.2.29 and
+one or two in each of the four before that. Everything in it is vanilla ground
+a level 35 to 60 player walks through, with no gated Forever content, so every
+part of it is visible to everybody.
+
+One line of the changelog was wrong and is corrected here rather than shipped.
+It said Hearthglen keeps "foremen" over its workers. There is one, Foreman
+Jerris, and the entry itself was corrected in `fd55e60` while the changelog line
+was not. A release is the last point at which that kind of drift is cheap to
+find, so the version bump is a reasonable place to re-read the section being
+published rather than only the files being tagged.
+
+**What the release does not include.** The two unrecorded areas run 3 measured
+outside its zone bound are still unrecorded: Witherbark Caverns [1837] in Arathi
+Highlands and Thieves Camp in Elwynn Forest. The gate was re-run against both on
+this tree and still stops on each by name, which is the intended behaviour and
+not a regression. They are work for the runs that take those zones.
+
+`tools/` does not ship. The packager excludes it and `.pkgmeta` says so, which
+is why run 4's gate fix is invisible to a player even though it is in the tag.

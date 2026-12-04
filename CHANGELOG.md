@@ -1,5 +1,75 @@
 # Changelog
 
+## 1.2.30
+
+Western Plaguelands and Eastern Plaguelands, both read against the 1.12 game's
+own quest text from scratch. Thirteen places gained something, one lost a claim
+that was not true, and the Eastern Plaguelands turned out to be missing a place
+entirely.
+
+**Added, Eastern Plaguelands**
+
+- The Scarlet Basilica is a new entry. The cathedral inside Tyr's Hand is the
+  Scarlet Crusade's seat of religious power, held by Crusader Lord Valdelmar,
+  and the addon had nothing for it at all.
+- Stratholme now says who else is still in the city. When it burned, a great
+  many of its people threw themselves into the fires rather than be taken into
+  the Scourge, and they are in the streets as restless spirits, which is a
+  different thing from undead.
+- Darrowshire now tells Pamela Redpath's situation properly. Her aunt told her
+  to stay in the house because her father had to go and fight, so she has
+  stayed, and she is still waiting. Her sister Jessica escaped Lordaeron before
+  the Scourge and is still asking after the family; her uncle Carlin is close
+  enough that she can hear him crying at night.
+- Light's Hope Chapel gained Lord Maxwell Tyrosus, who has granted no outsider
+  an audience in years, and the Argent Hold beside him, locked just as long.
+- Plaguewood gained Smokey LaRue, the goblin the Argent Dawn keeps on retainer
+  to demolish ziggurats, who took the job because gold was on the table.
+- Thondroril River gained Tirion Fordring, living on the eastern bank with his
+  supplies running low, eating carrion worm because the carrion worms are the
+  only beasts there the plague left alone.
+
+**Added, Western Plaguelands**
+
+- The Writhing Haunt had nobody in it. It has Mulgris Deepriver: a blind tauren
+  druid dying of the plague in the cottage, who came to the Plaguelands to treat
+  what the blight did to the animals rather than to fight anything, and whose
+  remaining work is putting down the diseased wolves and grizzlies outside
+  because what they carry cannot be cured.
+- Caer Darrow now says what is wrong with its ghosts. The island's citizens,
+  guardsmen, horsemen and cannoneers are cursed to relive the last happy memory
+  they had before the end came, over and again. Artist Renfray is one of the few
+  who remembers all of it instead.
+- Dalson's Tears now carries what the farmhouse diary actually says. Harold had
+  turned, his wife got him into the one structure on the farm that would hold
+  him and locked it from the outside, and she hid the key on herself. She wanted
+  to leave, but the cabinet with everything the family owned was locked too and
+  Harold had that key.
+- Hearthglen is a town that works, not just a garrison. The Scarlet Crusade
+  keeps more labourers in it than fighters of any one kind, with a smith, a
+  forge, a foreman over the workers and tool buckets stacked about, and the
+  timber comes up the road from the mill at Northridge.
+- Northridge Lumber Camp gained the two men who want it destroyed, neither of
+  them a soldier. Nathaniel Dumah's family ran the mill and Mickey Levine spent
+  his childhood at it; one serves the Alliance and one the Forsaken, and both
+  ask for the same thing.
+- Mardenholde Keep gained the fact Hearthglen's people were proudest of: the
+  walls had never been taken, the orcish invasion of Lordaeron included, and the
+  keep ran the principality's trade as much as its garrison.
+- The Bulwark gained the reason it is precarious. Forsaken orders treat it as a
+  one-front position whose supply line cannot be cut, and the Scourge that slip
+  past it have to be hunted down from behind.
+- Chillwind Camp gained a note on its own name. Quests send you to Chillwind
+  Point instead fourteen times, and two are titled that way, while the real
+  Chillwind Point is a troll ruin in the Alterac Mountains.
+
+**Fixed, Western Plaguelands**
+
+- The Weeping Cave said Plaguebloom grows at its mouth and that this is why
+  people come that far east. It does not grow there: the nearest of its spawns
+  is 487 yards away, down the river. The claim is gone, and what replaces it is
+  that no quest of the period mentions the cave at all.
+
 ## 1.2.29
 
 Redridge Mountains, read against the 1.12 game's own quest text from scratch.

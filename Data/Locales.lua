@@ -383,6 +383,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"The Thondroril runs down the border between the Western and Eastern Plaguelands, and the crossing is how most people enter the region at all. Argent Dawn traffic, Scarlet Crusade patrols and the Scourge all use it.",
 			"Upstream, before the plague, this was Lordaeron's water, and it irrigated the kingdom's granary. The grain that came out of those fields is what Kel'Thuzad's cult infected.",
+			"Tirion Fordring lives on the eastern bank, in hiding, an old man with his food supplies running low. What he eats is carrion worm, because the carrion worms are the only beasts here the plague left alone, and he salts enough of it to last a winter. His account of the country around him is that the Scarlet Crusade will kill anyone without their mark and the Scourge only wants the bodies, so there is nobody he can ask for help.",
 		},
 	},
 })
@@ -1520,7 +1521,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"The Weeping Cave is in the north-east of the Western Plaguelands, just west of the Thondroril River. Nothing in it is working to any plan: it is full of slime.",
 			"The cave holds vile slimes and devouring oozes, with rotting behemoths and a decaying horror among them, and an elemental called The Husk turns up here and nowhere else.",
-			"Plaguebloom grows at the mouth of it, which is the only reason most people come this far east along the river.",
+			"No quest of the period mentions the cave at all. What it is supposed to be weeping for is not recorded anywhere, and the name is the only thing about the place that suggests a story.",
 		},
 		readMore = { "Wowpedia: Weeping Cave", "Wowpedia: Western Plaguelands", "Wowpedia: The Husk" },
 	},

@@ -15,6 +15,15 @@ Four rows left on 2026-11-28, because the places had been written in the
 meantime and nobody came back here to say so. `tools/check-gaps.py` now loads
 the addon and fails on exactly that, so a row cannot outlive its gap again.
 
+Three rows arrived on 2026-12-04, from audit P7 run 3. They are the opposite
+failure: Eastwall Gate, Scarlet Base Camp and Scourgehold are Eastern
+Plaguelands child areas that had never reached this file or the checklist in
+`tools/coverage.md`, so the zone read 100% complete while four of its areas had
+nothing. The fourth, The Scarlet Basilica, had enough to write and now has an
+entry. A gap that is never written down cannot go stale, which is why no check
+caught these; `tools/check-roster.py` now fails on an area that is neither
+entried nor listed here.
+
 ## Never left the World of Warcraft beta
 
 Nineteen areas. Each has an article on the wiki saying in as many words that it
@@ -42,6 +51,7 @@ them. These will never change.
 | Gornia | Thousand Needles | 2238 | Planned subzone, removed |
 | Zane's Eye Crater | Thousand Needles | 2239 | Planned subzone, removed |
 | The Rumble Cage | Tanaris | 2857 | Planned subzone, removed |
+| Scourgehold | Eastern Plaguelands | 2278 | "Was a planned subzone located in the Eastern Plaguelands", and that is the whole article. Nothing in 1.12 names it |
 
 ## Nothing under that name
 
@@ -61,6 +71,18 @@ them. These will never change.
 | Place | Zone | Area id | Why |
 |---|---|---|---|
 | Caverns of Time | Tanaris | 2300 | In the client's AreaTable, but the Caverns are Burning Crusade content and everything inside them is later still. Out by the same rule that keeps Outland and Gilneas out |
+| Scarlet Base Camp | Eastern Plaguelands | 2265 | A barricade on the east bank of Lake Mereldar, and the area id really is a vanilla one. Everyone the wiki lists in it is not: Commander Beatrix, Scarlet Inquisitor Caldoran, Inquisitor Jociphine and the Tyr's Hand Refugees have no row in the 1.12 creature table at all. In this period it is an empty barricade |
+
+## Named, but only as a mechanic
+
+One area. The client names it and the wiki has an article, so it is neither a
+beta leftover nor a blank search. What the article contains is instructions for
+getting through a door. There is no history of the place to write, and the
+place the door leads into has an entry of its own.
+
+| Place | Zone | Area id | What the article contains |
+|---|---|---|---|
+| Eastwall Gate | Eastern Plaguelands | 2625 | Stratholme's side entrance. No 1.12 quest names it; the article is the Key to the City, lockpicking at 300, and walking in as a corpse. See the near miss below |
 
 ## Forever areas with no mention anywhere
 
@@ -125,6 +147,7 @@ Forever place.
 
 | Place | What happened |
 |---|---|
+| Eastwall Gate | The gate is real and so is the wall, but a side door is not a place with a history, and everything true about what is behind it belongs to Stratholme, which has an entry. Writing it would mean restating Stratholme's lore under a second name. Left on the list instead. |
 | Nightclaw Cavern | Zephras Isle has a druid order called the Nightclaw Druids and they are based in Shadowgale Forest, not in any cavern. A shared name on the same island is suggestive and it is all there is, so the cavern stays on the list rather than being written from a guess. |
 
 ## One borderline case
