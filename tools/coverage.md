@@ -56,6 +56,7 @@ the client's, but the matching is this file's rather than the addon's own.
 | The Hinterlands | 21 | 1 | 95% |
 | Westfall | 18 | 1 | 94% |
 | Zephras Isle | 27 | 1 | 96% |
+| Eastern Plaguelands | 29 | 3 | 91% |
 | Ashenvale | 42 | 0 | 100% |
 | Badlands | 18 | 0 | 100% |
 | Blackrock Depths | 1 | 0 | 100% |
@@ -67,7 +68,6 @@ the client's, but the matching is this file's rather than the addon's own.
 | Deadwind Pass | 11 | 0 | 100% |
 | Dun Algaz | 1 | 0 | 100% |
 | Durotar | 27 | 0 | 100% |
-| Eastern Plaguelands | 28 | 0 | 100% |
 | Felwood | 19 | 0 | 100% |
 | Gates of Ahn'Qiraj | 1 | 0 | 100% |
 | Hillsbrad Foothills | 15 | 0 | 100% |
@@ -121,6 +121,12 @@ is where the most ground is gained per sitting.
 - [ ] Ironclad Prison
 - [ ] Moggle Point
 - [ ] West Point Tower
+
+### Eastern Plaguelands - 3 empty of 32
+
+- [ ] Eastwall Gate
+- [ ] Scarlet Base Camp
+- [ ] Scourgehold
 
 ### Thousand Needles — 3 empty of 23
 

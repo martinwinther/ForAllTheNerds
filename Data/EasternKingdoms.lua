@@ -2206,6 +2206,7 @@ SubsOf("Eastern Plaguelands", {
 		lore = {
 			"Light's Hope is a modest building on ground the Scourge cannot take. Beneath it lie the remains of many of the Silver Hand's fallen, and the Light here is strong enough that the undead cannot press in at all.",
 			"The Argent Dawn runs its whole campaign from this chapel. Alliance, Horde and Forsaken all work out of it, because the Dawn's only membership requirement is willingness to fight the Scourge.",
+			"Lord Maxwell Tyrosus is inside the church and has not granted an audience to an outsider in years. The Argent Hold stands beside him and has stayed locked just as long, on the reasoning that nobody had yet been worth opening it for. Both facts describe an order that has been under siege long enough to stop expecting help.",
 		},
 	},
 	{
@@ -2215,6 +2216,7 @@ SubsOf("Eastern Plaguelands", {
 			"Stratholme was Lordaeron's second city, a centre of the Church of the Holy Light, and the city where the Knights of the Silver Hand were founded. When the plagued grain reached it, Arthas ordered the city killed. Uther and Jaina walked away rather than take part; Arthas carried out the purge and then followed Mal'Ganis to Northrend.",
 			"The city is now held by the Scourge under Baron Rivendare, with the Scarlet Crusade fighting for the other half under Grand Crusader Dathrohan. Two of the most fanatical forces in the world are contesting a city that is already dead.",
 			"Neither side will leave while the other is standing. The fighting over the districts is constant, and anyone who walks in has both of them to deal with before long.",
+			"Not everyone in the city died of the purge or the plague. When Stratholme burned, a great many of its people threw themselves into the fires rather than be taken into the Scourge, and they are still in the streets as restless spirits, which is a different thing from undead. Freeing them is work the Argent Dawn has people on, and the only reason anyone has counted them.",
 		},
 		readMore = { "Wowpedia: Stratholme", "Wowpedia: Culling of Stratholme" },
 	},
@@ -2224,6 +2226,7 @@ SubsOf("Eastern Plaguelands", {
 		lore = {
 			"Plaguewood lies south of Stratholme in the Eastern Plaguelands. Scourge forces occupy its ziggurats and slaughterhouses, while Naxxramas hangs above the forest.",
 			"A rune portal in the woods provides an entrance to the necropolis. The Argent Dawn has devised an arcane disguise to pass its wards and offers assistance to those who have earned its trust.",
+			"The Dawn's other approach to the ziggurats is less arcane. It has put a goblin on retainer: Smokey LaRue, who takes the commission because gold was on the table, sends his people in to mark the buildings worth demolishing, and hands out sticks of a compound he admits is unstable. The Argent Dawn does not mess around when it comes to payment, which is the part of the arrangement he mentions twice.",
 		},
 		readMore = { "Wowpedia: Plaguewood", "Wowpedia: The Dread Citadel - Naxxramas" },
 	},
@@ -2234,6 +2237,15 @@ SubsOf("Eastern Plaguelands", {
 			"Tyr's Hand is in better condition than anywhere else in the Plaguelands, because the Scarlet Crusade holds it in strength and has kept the Scourge out.",
 			"It is also completely closed to outsiders. The Crusade treats the Argent Dawn as heretics and anyone else as infected, so an intact town full of paladins is as hostile as the undead next door.",
 		},
+	},
+	{
+		name = "The Scarlet Basilica", parent = "Eastern Plaguelands", faction = "Hostile",
+		hook = "The cathedral inside Tyr's Hand, and the Scarlet Crusade's seat of religious power.",
+		lore = {
+			"The Scarlet Basilica is the large cathedral standing inside Tyr's Hand, and it is where the Scarlet Crusade's religious authority actually sits. Away west in Tirisfal Glades, the Scarlet Monastery is the other half of the same institution, and this is the senior one.",
+			"Crusader Lord Valdelmar holds it. An order that treats everyone outside itself as either heretic or infected needs somewhere to decide which, and a cathedral full of paladins in the last intact town in the Plaguelands is where that gets done.",
+		},
+		readMore = { "Wowpedia: Scarlet Basilica", "Wowpedia: Tyr's Hand", "Wowpedia: Scarlet Crusade" },
 	},
 	{
 		name = "Corin's Crossing", parent = "Eastern Plaguelands", faction = "Hostile",
@@ -2464,7 +2476,8 @@ SubsOf("Eastern Plaguelands", {
 		lore = {
 			"Darrowshire lies in the southern hills of the Eastern Plaguelands. The village made a stand against the Scourge during the Third War and lost, the battle was a massacre on both sides, and many of its defenders now serve as undead elsewhere in the region.",
 			"It has not stopped. The dead of Darrowshire are still in the village fighting the same fight, and laying them to rest is one of the Argent Dawn's long-standing concerns. Doing it requires knowing exactly who did what on the day, which means the heroes, the defenders, the villains and the marauders all have to be accounted for separately.",
-			"Pamela Redpath remains among the ruins. Her surviving family is searching for news of her.",
+			"Pamela Redpath remains among the ruins, and she is a child. Her aunt told her to stay in the house because her father had to go and fight, so she has stayed, and she is still waiting for him. She knows that bad people come and whisper to her when it gets dark, and that she left her doll somewhere in the village and cannot go and get it.",
+			"Both her surviving relatives are looking for her and neither knows she is dead. Her sister Jessica got out of Lordaeron before the Scourge came through and asks travellers to find the family she assumes was lost. Her uncle Carlin Redpath is at Light's Hope Chapel, close enough that on quiet nights Pamela can hear him crying and hopes it is not for her.",
 		},
 		readMore = { "Wowpedia: Darrowshire", "Wowpedia: Sister Pamela", "Wowpedia: Defenders of Darrowshire (Classic)" },
 	},

@@ -219,6 +219,32 @@ def areas(path, zone):
     return zid, kids
 
 
+def registers():
+    """Every area name written down anywhere, whatever the verdict was.
+
+    A gap that is recorded can go stale, and `tools/check-gaps.py` fails when it
+    does. A gap that was never recorded cannot go stale, so nothing downstream
+    could see it: the subzone sweep binned four Eastern Plaguelands areas under
+    "Wrath death-knight content" and `tools/coverage.md` then reported the zone
+    100% complete. This reads the registers as one set and does not care which
+    file a name is in or what it says, only that somebody adjudicated it.
+    """
+    names = set()
+    for path in ("tools/coverage.md", "tools/no-source.md", "tools/area-sweep.md",
+                 "tools/area-gaps.tsv"):
+        try:
+            text = open(path, encoding="utf8").read()
+        except OSError:
+            continue
+        names.update(m.group(1).strip() for m in re.finditer(r"^- \[[ x]\] (.+)$", text, re.M))
+        for line in text.split("\n"):
+            if line.startswith("| ") and not line.startswith(("| Place", "|---", "| parent")):
+                names.add(line.split("|")[1].strip())
+            elif line.count("\t") >= 3 and not line.startswith(("#", "parent")):
+                names.add(line.split("\t")[2].strip())
+    return names
+
+
 def trimmed_box(points, pad, trim):
     """A bounding box over the middle of the spawns, so one stray does not widen it."""
     xs = sorted(p[0] for p in points)
@@ -298,11 +324,19 @@ def main():
 
     index = addon_entries.by_name()
     entries = addon_entries.load()
+    written_down = registers()
+    unrecorded = []
     print("\n-- 1. Coverage ------------------------------------------------------")
     for aid, name in sorted(kids.items(), key=lambda kv: kv[1]):
         hits = index.get(addon_entries.norm(name), [])
-        mark = "ok     " if hits else "NO ENTRY"
-        print("  %s %-28s [%s]" % (mark, name, aid))
+        if hits:
+            mark = "ok      "
+        elif name in written_down or name.startswith(("UNUSED", "Unused")):
+            mark = "gap, logged"
+        else:
+            mark = "UNRECORDED"
+            unrecorded.append((name, aid))
+        print("  %-11s %-28s [%s]" % (mark, name, aid))
     client_names = {addon_entries.norm(n) for n in kids.values()}
     ours = [e for e in entries if e["kind"] == "sub" and e["parent"] == args.zone]
     for e in ours:
@@ -507,6 +541,19 @@ def main():
 
     if tmp:
         print("\nThe database is in %s and is not to be committed." % tmp)
+
+    if unrecorded:
+        sys.stderr.write(
+            "\nUNRECORDED AREAS: %d child area(s) of %s have no entry and no row in"
+            " tools/coverage.md, tools/no-source.md, tools/area-sweep.md or"
+            " tools/area-gaps.tsv:\n" % (len(unrecorded), args.zone))
+        for name, aid in unrecorded:
+            sys.stderr.write("  %s [%s]\n" % (name, aid))
+        sys.stderr.write(
+            "Decide each one and write the decision down: an entry, or a row saying"
+            " why there is none. An unrecorded gap is the one kind no other check can"
+            " see, because it has nothing to go stale against.\n")
+        return 1
     return 0
 
 

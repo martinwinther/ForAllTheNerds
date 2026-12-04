@@ -84,11 +84,32 @@ Accounted for as:
 | Battleground internals (Alterac Valley, Arathi Basin, Warsong Gulch) | 37 |
 | On a post-vanilla map (Gilneas, Scarlet Enclave, Caverns of Time) | 26 |
 | Open water | 18 |
-| Wrath death-knight content inside Eastern Plaguelands | 6 |
-| **In scope: the vanilla overworld, both continents** | **231** |
+| Wrath death-knight content inside Eastern Plaguelands | 1 |
+| **In scope: the vanilla overworld, both continents** | **235** |
 
 The 231 are in `tools/area-gaps.tsv`, under 44 parent zones. Ashenvale has 15,
 Stranglethorn Vale 14, Tirisfal Glades 13.
+
+**Corrected on 2026-12-04, by audit P7 run 3.** That Wrath row said 6, and only
+one Eastern Plaguelands child area is Wrath death-knight content: New Avalon
+[16335]. The other five were Northdale, since written up and recorded in
+`area-gaps.tsv`, `UNUSEDThe Marris Stead`, already covered by the dev-leftover
+rule, and three real vanilla areas that the label absorbed and hid:
+**Eastwall Gate [2625], Scarlet Base Camp [2265] and Scourgehold [2278]**, plus
+**The Scarlet Basilica [2267]**, which had enough to write and now has an
+entry.
+A category name that sounded right for the zone took four places with it, and
+so `tools/coverage.md` reported Eastern Plaguelands at 100% with nothing empty. The three that remain gaps are on the checklist with rows in
+`tools/no-source.md`, and the in-scope total moves from 231 to 235. **A count
+that is binned by category is only as good as its narrowest bin, and nothing
+downstream can tell a mislabelled place from an absent one.**
+
+So the Wrath bin is written out by name rather than left as a count. It has one
+member, and `tools/check-roster.py` reads this table:
+
+| Place | Zone | Area id | Why it is out |
+|---|---|---|---|
+| New Avalon | Eastern Plaguelands | 16335 | The Scarlet Enclave death-knight start, Wrath content sharing the Eastern Plaguelands map. Out by the rule `tools/coverage.md` states, and so absent from that checklist |
 
 They are not building interiors. A sample of what is in there: Darrowshire,
 Ravenholdt Manor, the Old Dalaran Ruins, the Shady Rest Inn, Uldum, the Temple

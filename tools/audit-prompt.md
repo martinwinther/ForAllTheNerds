@@ -392,6 +392,45 @@ Four extra `--box` runs were needed. Budget five probe runs for a zone shaped
 like this one, and read `60 of 92 named things have no spawn inside the
 footprint` as the warning it is.
 
+Run on 2026-12-04, on Eastern Plaguelands, four hours. **Run the coverage
+section first and take it seriously.** It found more than the 109 quests did:
+six of 34 child areas had no entry and four of those were in no register at
+all, so `tools/coverage.md` reported the zone 100% complete with nothing empty
+and `tools/check-gaps.py` passed. One of the four, The Scarlet Basilica, is a
+real vanilla place with a named 1.12 occupant and now has an entry; the rest are
+adjudicated and written down.
+
+**The cause is worth knowing, because it is a shape rather than a typo.** The
+subzone sweep binned 396 entry-less areas by category and one bin read "Wrath
+death-knight content inside Eastern Plaguelands: 6". Only one such area is Wrath
+content. The label absorbed four real places, the total stayed plausible, and
+**nothing downstream can tell a mislabelled place from an absent one.** A first
+guess that the two AreaTable products disagreed was tested by downloading both
+and comparing: identical, 34 children each. **Test the explanation that gets you
+off the hook before accepting it.**
+
+So the gate: `tools/check-roster.py` exits 1 on a child area that is neither
+entried nor named in `coverage.md`, `no-source.md`, `area-sweep.md` or
+`area-gaps.tsv`. `check-gaps.py` already catches a gap whose row went stale.
+**A gap never written down has nothing to go stale against, so cross-checking
+hand-written files can never see it**; the missing input was the client's own
+area list, which this probe already holds.
+
+**The prose side came back clean, and that is a result too.** Five entries
+gained a paragraph, nothing was deleted, and the directional claims that
+produced run 2's deletion were checked by coordinate and all held. Three runs
+in: twenty changes, seventeen additions, three deletions, and the deletion rate
+falls as the zones improve rather than as the probe tires. Eastern Plaguelands
+was the best-developed zone of the three before this run and still gave up
+Stratholme's restless spirits, Pamela Redpath's whole situation, Lord Maxwell
+Tyrosus and the locked Argent Hold, Smokey LaRue, and what Tirion Fordring
+lives on.
+
+**One trap for whoever writes the new entry a run like this produces.** The
+first draft of The Scarlet Basilica cited Tyr's Hand Abbey from the wiki; the
+Abbey has zero hits in 1.12 and the claim was deleted. A new entry is held to
+the same standard as the old ones it was written beside.
+
 ### P8. Can two entries answer for one string?
 
 Now gated: `tools/validate.lua` fails on an alias colliding with another entry's

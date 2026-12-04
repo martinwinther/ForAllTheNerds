@@ -383,6 +383,7 @@ SubsOf("Western Plaguelands", {
 		lore = {
 			"The Thondroril runs down the border between the Western and Eastern Plaguelands, and the crossing is how most people enter the region at all. Argent Dawn traffic, Scarlet Crusade patrols and the Scourge all use it.",
 			"Upstream, before the plague, this was Lordaeron's water, and it irrigated the kingdom's granary. The grain that came out of those fields is what Kel'Thuzad's cult infected.",
+			"Tirion Fordring lives on the eastern bank, in hiding, an old man with his food supplies running low. What he eats is carrion worm, because the carrion worms are the only beasts here the plague left alone, and he salts enough of it to last a winter. His account of the country around him is that the Scarlet Crusade will kill anyone without their mark and the Scourge only wants the bodies, so there is nobody he can ask for help.",
 		},
 	},
 })

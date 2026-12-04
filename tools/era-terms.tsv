@@ -90,6 +90,7 @@ Archdruid Fandral Staghelm	fragment	Staghelm is named in 1.12 game text; the 1.1
 Archimonde	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Argent Crusade	out-of-era	Wrath of the Lich King. The Argent Dawn is the 1.12 organisation	tools/validate.lua, 1.2.5	ci
 Argent Dawn	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Argent Hold	vanilla	gameobject 176317 The Argent Hold; quest 5265	cmangos 1.12.1	cs
 Ariden	vanilla	AreaTable row	wow_classic_era	cs
 Arkkoroc	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Arthas	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -287,6 +288,7 @@ Captain Stoutfist	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Captain Vachon	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Carevin	vanilla	three Carevins in 1.12, and a quest named for the family	cmangos 1.12.1	cs
 Carkad	vanilla	named in 1.12 quest text	cmangos 1.12.1 quest_template	cs
+Carlin Redpath	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Cartel	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Cataclysm	out-of-era	the event and the expansion both postdate 1.12. For the breaking of Kalimdor, say the Sundering	tools/validate.lua, 1.2.5	ci
 Cathedral	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -360,6 +362,7 @@ Crossroads	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Crown Guard	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Crown Guard Tower	vanilla	AreaTable row	wow_classic_era	cs
 Crusade	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Crusader Lord Valdelmar	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Crushridge	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Crystal Lake	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Crystal Shore	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -930,6 +933,7 @@ Jasperlode	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Je'neu Sancrea	vanilla	Named in creature 12736: Je'neu Sancrea	cmangos 1.12.1 creature_template	cs
 Jer'kai Moonweaver	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Jereman	forever	used only by Forever entries	Forever	cs
+Jessica	vanilla	creature 11629 Jessica Redpath; quest 5601	cmangos 1.12.1	cs
 Jintha'Alor	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Jitters	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Joshua Maclure	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -1047,6 +1051,7 @@ Lord Ello Ebonlocke	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Jorach Ravenholdt	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Kazzak	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Kur'talos Ravencrest	history	commanded the night elf host in the War of the Ancients	warcraft.wiki.gg	cs
+Lord Maxwell Tyrosus	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Melenas	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Sakrasis	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lord Varimathras	vanilla	named in 1.12 quest text	cmangos 1.12.1 quest_template	cs
@@ -1304,6 +1309,7 @@ Overmaster Pyron	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Overseer Maltorius	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Pa Maclure	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Palemane	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Pamela	vanilla	creature 10926 Pamela Redpath	cmangos 1.12.1	cs
 Pandaria	out-of-era	Mists of Pandaria	tools/validate.lua, 1.2.5	ci
 Park	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Peacekeepers	vanilla	plural of a 1.12 name (Peacekeeper)	cmangos 1.12.1	cs
@@ -1490,6 +1496,7 @@ Scarab Dais	vanilla	AreaTable row	wow_classic_era	cs
 Scarab Gong	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Scarab Wall	vanilla	AreaTable row	wow_classic_era	cs
 Scarlet	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Scarlet Basilica	vanilla	AreaTable row	wow_classic_era	cs
 Scarlet Crusade	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Scarlet Monastery	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Scarlet Onslaught	out-of-era	Wrath of the Lich King	tools/validate.lua, 1.2.5	ci
@@ -1611,6 +1618,7 @@ Slithering Scar	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Sludge Fen	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Sludgewerks	out-of-era	a Bilgewater base in northern Stonetalon, in neither the Classic Era nor the Forever client	warcraft.wiki.gg	ci
 Smeed Scrabblescrew	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Smokey LaRue	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Smoldar	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Smugglers	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Soarer	vanilla	name or title component of creature_template 6139	cmangos 1.12.1 creature_template	cs
