@@ -10600,3 +10600,46 @@ Cost is flat at about four hours a zone. On the ranking, the untouched zones
 with the most quest text per entry are **Darkshore** (64,467 over 17 entries),
 Silithus (70,557 over 21, but repetitive war-effort text) and Felwood (55,814
 over 19). Darkshore next, on the same reasoning that picked this one.
+
+### 2026-12-04, audit P7 run 4: Darkshore, started and parked
+
+Zone bound: Darkshore alone, picked by the ranking at the end of run 3. The run
+reached its first finding and stopped there, because Martin called release
+1.2.30 while it was in progress. What follows is the whole of what it got to.
+
+**The gate from run 3 fired, and it was wrong.** `tools/check-roster.py` exited 1
+on The Veiled Sea [2326], a child area of Darkshore with no entry and no row in
+any of the four registers. The gate was right that nothing readable adjudicated
+it. It was wrong that nobody had: `tools/area-sweep.md` bins that row under
+"Open water", and the bin is a count in a sentence. A person had decided it, in
+prose, and the gate reads tables and checklists.
+
+So the first finding of the run was in the probe rather than the zone, which is
+what "suspect the probe before the data" is for. Before fixing it, the bin was
+worth testing, because run 3's lesson was that a bin is only as good as its
+label. Derived from the client's own area list: ten rows named The Great Sea,
+six named The Veiled Sea and two named South Seas, eighteen in all, which is
+exactly the count the bin claims. Unlike the Wrath bin, this one is honest.
+
+The fix is the one run 3 used. The bin is now written out by name in a table the
+gate can read, with every area id spelled out, so the adjudication survives
+contact with a machine. Nothing about the zone changed and no prose moved.
+
+Two things found on the way, recorded here because they are leads and not fixes:
+
+* **The footprint cannot be derived for Darkshore.** Section 4 reported zero
+  usable seed spawns, so sections 5 through 8 printed nothing at all: no roster,
+  no greetings, no placements. The seed comes from quest-objective creatures,
+  and Darkshore's quests are collection quests almost throughout. The 28 named
+  things in section 5 are all in Ironforge, Menethil and the Wetlands, which is
+  the zone's own quest text sending the player away rather than a broken probe.
+  A `--box` is not optional here, it is the only way to get a roster.
+* **`tools/area-gaps.tsv` holds 203 rows against the 235 the sweep counted.**
+  The drift is expected, since every run since has written places up and removed
+  their rows, and the file is an upper bound by its own admission. Recorded
+  rather than changed: a Darkshore run is not where that gets settled.
+
+What the run did not do: read the 73 in-zone quests against our 16 subzone
+entries, which is the actual work of P7. Nothing in `Data/` changed. Coverage is
+16 of 17 with the seventeenth being ocean, so Darkshore has no missing place of
+the kind Eastern Plaguelands had.
