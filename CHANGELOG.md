@@ -1,5 +1,50 @@
 # Changelog
 
+## 1.2.31
+
+Darkshore, read against the 1.12 game's own quest text from scratch. Nine places
+gained something and nothing was deleted.
+
+**Added, Darkshore**
+
+- The Grove of the Ancients now says what its Circle decided. After the Third
+  War, with Malfurion Stormrage missing and the druids in disarray, Fandral
+  Staghelm came to the Circle of Ancients arguing that the night elves should
+  rebuild and regain their immortality. The Circle approved, and the most
+  powerful druids grew Teldrassil. Onu's own view of the Arch Druid is cooler.
+- Bashal'Aran now names the cursed spirit its summary always promised. Asterion
+  is Highborne, a mage who last walked free when the Well of Eternity still
+  stood, held a thousand years and more in a shrine on the western bluff by an
+  Ancient Moonstone Seal. His jailor was Athrikus Narassin, who still holds the
+  Tower of Althalaxx up the coast.
+- Ameth'Aran gained two of its dead by name. Lady Moongazer is one. Anaya
+  Dawnrunner is the other, and her lover Cerellean Whiteclaw outlived her by
+  following Malfurion into hibernation. He woke, wandered into the ruins and saw
+  her spirit, and he waits on the Auberdine docks saying he cannot raise his
+  hand against her.
+- Auberdine gained the two people who run it: Thundris Windweaver as elder over
+  the day-to-day affairs, and Sentinel Elissa Starbreeze over the defence, who
+  tells visitors outright that she cannot protect them once they leave the town.
+  It also gained a note on the dwarves and the gnome who hold its trades.
+- Mist's Edge gained the Silver Dawning and the Mist Veil, two ships murlocs
+  took on their way into Auberdine, still on the bottom with their captains'
+  logs aboard, and Gelkak Gyromast, a gnome marooned at the northern end after
+  threshadons sank his ship.
+- Cliffspring Falls gained the naga inside the cave, and Barithras Moonshade,
+  who wants the mushrooms that grow in it and was told by the Ancients to stay
+  out, so he sends other people.
+- Blackwood Den gained what is actually behind the furbolg corruption, which is
+  satyr talismans, and Volcor, trapped in the cave after the Blackwood wounded
+  him. The only reason anyone knows is that his polar bear Grimclaw went down to
+  the road and flagged help for him.
+- Remtravel's Excavation gained Archaeologist Hollee, assigned to work under him
+  and present when the golems overran the dig. Remtravel never seemed to notice
+  them. She will not leave Darkshore without him.
+- Darkshore itself gained its water. Cliffspring Falls is the region's drinking
+  water and is poisoned at the source, the Wildbend carries Felwood's corruption
+  down the other side, the deer are sick the length of the coast, and the
+  druids on Teldrassil report it reaching them too.
+
 ## 1.2.30
 
 Western Plaguelands and Eastern Plaguelands, both read against the 1.12 game's

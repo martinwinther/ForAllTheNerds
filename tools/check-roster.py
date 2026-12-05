@@ -38,7 +38,7 @@ either. Neither is ever committed, nor any bulk extract of one: download to a
 temporary directory, read it, leave it there. That is also why this is not in CI.
 
 Exit status is 0 when the probe ran over real data and 1 when it did not. There
-are exactly two ways it does not, and both exist because a probe that looked
+are three ways it does not, and all three exist because a probe that looked
 nowhere and a zone with nothing to find are indistinguishable in the output:
 
   * a column this script needs is missing from the dump's own CREATE TABLE. The
@@ -47,6 +47,10 @@ nowhere and a zone with nothing to find are indistinguishable in the output:
     Details under the heading Title for a whole zone and looked perfectly fine.
   * the zone name has no row in the AreaTable. A typo there returns zero quests,
     zero areas and zero creatures, which reads exactly like a clean zone.
+  * the spawn tables yield nothing on the zone's own continent. The map filter
+    was hard-coded to 0 for three runs and nobody noticed, because the first
+    three zones probed were all in the Eastern Kingdoms. Pointed at Darkshore it
+    read no spawns at all and exited 0, with sections 4 to 8 empty.
 """
 
 import argparse
@@ -203,7 +207,14 @@ def clean(s):
 
 
 def areas(path, zone):
-    """(zone id, {child id: name}) from the client's AreaTable."""
+    """(zone id, {child id: name}, continent id) from the client's AreaTable.
+
+    The continent is returned because the spawn tables carry every map in one
+    file and have to be filtered to the zone's own. Hard-coding that filter to
+    map 0 made the probe read no spawns whatever for all of Kalimdor, and the
+    run still exited 0: sections 4 to 8 printed nothing, which is exactly what a
+    zone with nobody in it would print.
+    """
     rows_ = list(csv.DictReader(open(path, encoding="utf8")))
     hit = [r for r in rows_ if r["AreaName_lang"] == zone and r["ParentAreaID"] == "0"]
     if not hit:
@@ -216,7 +227,24 @@ def areas(path, zone):
                  " find. Check the spelling against the client." % (zone, extra))
     zid = hit[0]["ID"]
     kids = {r["ID"]: r["AreaName_lang"] for r in rows_ if r["ParentAreaID"] == zid}
-    return zid, kids
+    return zid, kids, hit[0]["ContinentID"]
+
+
+# The dev-leftover rule `tools/area-sweep.md` states, as a predicate. The first
+# version of this test was `name.startswith(("UNUSED", "Unused"))`, and the
+# client does not put the marker at the front: it writes "Orgrimmar UNUSED",
+# "Hunter Rise UNUSED", "Elder RiseUNUSED" with no space, "TESTAzshara" and
+# "Delete ME". Measured across all 47 zones with an entry, that spelling missed
+# 24 leftovers and stopped the gate on nine zones, of which only two held a real
+# unrecorded place. A gate that cries wolf on seven zones out of twenty-two
+# teaches whoever runs it next to skip the message.
+LEFTOVER = re.compile(r"UNUSED|\bUnused\b|^TEST|^Delete ME$|\*\*\*|DELETE ME"
+                      r"|Designer Island|Programmer Isle|GM Island|Prototype")
+
+
+def leftover(name):
+    """True for a name the client never meant a player to read."""
+    return bool(LEFTOVER.search(name))
 
 
 def registers():
@@ -270,7 +298,7 @@ def main():
                     help="give the footprint explicitly instead of deriving it")
     args = ap.parse_args()
 
-    zid, kids = areas(args.areas, args.zone)
+    zid, kids, cmap = areas(args.areas, args.zone)
 
     tmp = None
     path = args.db
@@ -295,14 +323,29 @@ def main():
             creatures[f[ct["Entry"]]] = (f[ct["Name"]], f[ct["SubName"]])
         elif table == "gameobject_template":
             objects[f[gt["entry"]]] = f[gt["name"]]
-        elif table == "creature" and f[cs["map"]] == "0":
+        elif table == "creature" and f[cs["map"]] == cmap:
             spawns.append((f[cs["id"]], float(f[cs["position_x"]]),
                            float(f[cs["position_y"]]), float(f[cs["position_z"]])))
-        elif table == "gameobject" and f[gs["map"]] == "0":
+        elif table == "gameobject" and f[gs["map"]] == cmap:
             go_spawns.append((f[gs["id"]], float(f[gs["position_x"]]),
                               float(f[gs["position_y"]])))
         elif table == "questgiver_greeting" and f[gr["Type"]] == "0":
             greetings[f[gr["Entry"]]] = f[gr["Text"]]
+
+    # Sections 4 through 8 all read the spawn tables, so a filter that matches
+    # nothing empties every one of them at once and leaves the run exiting 0.
+    # That is how the hard-coded map 0 survived three runs: Redridge, Western
+    # Plaguelands and Eastern Plaguelands are all on it, and Darkshore is the
+    # first Kalimdor zone this probe was pointed at. A continent with no spawns
+    # at all does not exist, so this cannot be a true result for any real zone.
+    if not spawns:
+        sys.exit("NO SPAWNS LOADED: the creature table yielded no rows on map %s,"
+                 " the continent the AreaTable gives for %s.\n"
+                 "Sections 4 to 8 all read that table, so every one of them would"
+                 " print nothing and the run would still exit 0, which is what a"
+                 " zone with nobody standing in it looks like. Either the map id"
+                 " is wrong or the column moved. No continent is empty."
+                 % (cmap, args.zone))
 
     # A zone where nobody has a greeting is a finding: Redridge's greetings were
     # the best source in it and Western Plaguelands has none at all. A greeting
@@ -331,7 +374,7 @@ def main():
         hits = index.get(addon_entries.norm(name), [])
         if hits:
             mark = "ok      "
-        elif name in written_down or name.startswith(("UNUSED", "Unused")):
+        elif name in written_down or leftover(name):
             mark = "gap, logged"
         else:
             mark = "UNRECORDED"
@@ -437,6 +480,19 @@ def main():
         print("  seeded from %d spawns of %d quest-objective creatures, padded"
               " %.0f, trimmed %.0f%%" % (len(seed), len(wanted), args.pad,
                                          args.trim * 100))
+        # A derived box is only about one zone while the quests that seeded it
+        # stay in it. Azshara's send the player to Tanaris and Winterspring, so
+        # its box came out 10,275 by 6,421 and section 7 reported 1,667
+        # creatures. Measured over the 39 zones with an entry and a box, the
+        # median longest axis is 2,261 yards and no Eastern Kingdoms zone passes
+        # 3,534, so 4,000 is a line nothing legitimate sat above.
+        longest = max(x1 - x0, y1 - y0)
+        if longest > 4000:
+            print("  WARNING: the longest axis is %.0f yards against a median of"
+                  " 2,261 for\n  all zones measured. A box this wide is not"
+                  " about one zone, so sections 5\n  to 8 below are likely to"
+                  " include a neighbour's ground. Pass --box to\n  cut it down"
+                  " before reading a roster off it." % longest)
     else:
         x0 = x1 = y0 = y1 = None
         print("  Only %d usable seed spawns, too few to place a box. Everything"

@@ -10678,3 +10678,286 @@ not a regression. They are work for the runs that take those zones.
 
 `tools/` does not ship. The packager excludes it and `.pkgmeta` says so, which
 is why run 4's gate fix is invisible to a player even though it is in the tag.
+
+### 2026-12-05, audit P7 run 4 resumed: Darkshore
+
+Zone bound: Darkshore alone, as before. The parked state above stands; this
+continues from it after release 1.2.30 shipped.
+
+**The probe had been reading the wrong continent, and still exited 0.** The spawn
+tables carry every map in one file, and `tools/check-roster.py` filtered them to
+`map == "0"` with the number written into the source. Darkshore is on map 1.
+Pointed at it, the probe loaded no spawns at all: no footprint, no roster, no
+greetings, no placements, sections 4 through 8 blank, exit 0. That is
+indistinguishable from a zone with nobody standing in it, and it is the failure
+the probe's own docstring says it exists to prevent.
+
+It survived three runs because Redridge Mountains, Western Plaguelands and
+Eastern Plaguelands are all in the Eastern Kingdoms. Darkshore is the first
+Kalimdor zone this probe was ever pointed at. Those three runs lost nothing,
+because for them the hard-coded value was the right one: re-run on this tree
+they still report 83, 67 and 107 creatures, the same as they did at the time.
+**What the bug cost was the whole of Kalimdor, silently, and a `--box` passed by
+hand did not help, because the filter had already dropped every row.**
+
+Both halves are fixed. `areas()` now returns the zone's `ContinentID` from the
+AreaTable and the filter uses it, and an empty spawn load is now a gate: no
+continent is empty, so that case cannot be a true result. Broken deliberately by
+returning a map id nothing spawns on, confirmed to exit 1 naming the map and the
+zone, restored, and the three Eastern Kingdoms zones re-run to prove the fix
+narrowed nothing. The docstring's "exactly two ways" the probe can exit 1 is now
+three.
+
+With the probe working, Darkshore gave 73 in-zone quests, 25 outside it naming
+it, 121 creatures, 69 objects and 6 greetings against our 17 entries.
+
+**Nine entries gained a paragraph and none lost anything.** The best of it:
+
+* **The Grove of the Ancients approved the growing of Teldrassil.** The Circle
+  of Ancients meets at the grove, our entry already said so, and what it did not
+  say is what the Circle decided. Fandral Staghelm came to it after the Third
+  War, with Malfurion missing and the druids in disarray, and argued that the
+  night elves should rebuild and regain their immortality. The Circle approved
+  and the most powerful druids grew the tree. Onu's own view of the Arch Druid
+  is cooler, and it is in his reply to a message from Staghelm: the forest knows
+  that all shall come to pass in the appointed time, and Shan'do Stormrage
+  understood as much. The source is a Teldrassil quest, not a Darkshore one.
+* **Bashal'Aran's hook promised a cursed spirit and the entry never named him.**
+  Asterion is Highborne, a mage who last walked free when the Well of Eternity
+  stood, held a thousand years and more in a shrine on the western bluff by an
+  Ancient Moonstone Seal. The grells and satyrs will not approach the blue aura
+  around him. His jailor was Athrikus Narassin, who holds the Tower of Althalaxx
+  to this day, which ties two of our entries together across the zone.
+* **Ameth'Aran's dead have names.** Lady Moongazer is one. Anaya Dawnrunner is
+  the other, and her lover Cerellean Whiteclaw outlived her by following
+  Malfurion into hibernation and taking his grief into the Dream. He woke,
+  wandered into the ruins in a stupor and saw her spirit. He waits on the
+  Auberdine docks and says plainly he cannot raise his hand against her.
+
+The rest: Auberdine gained the two people who actually run it, with Sentinel
+Elissa Starbreeze telling visitors outright that she cannot protect them outside
+the town, plus a didYouKnow on its dwarves and its gnome; Mist's Edge gained the
+Silver Dawning and the Mist Veil and the marooned gnome Gelkak Gyromast;
+Cliffspring Falls gained the naga in the cave and Barithras Moonshade, who wants
+its mushrooms and was told by the Ancients to stay out; Blackwood Den gained the
+satyr talismans behind the furbolg corruption and Volcor, whose polar bear
+Grimclaw went to the road to fetch help for him; Remtravel's Excavation gained
+Archaeologist Hollee; and the zone gained its water, which runs from Felwood
+through the Cliffspring and the Wildbend into a coast of sick deer and on into
+Teldrassil.
+
+**Leads that came to nothing, recorded because they did:**
+
+* **No deletions.** Every claim checked held. Cracked golems and a stone
+  behemoth are at Remtravel's dig, Blackwood ursas and shaman are in Twilight
+  Vale, the Twilight's Hammer really are deep in the Cliffspring cave, and the
+  Stormscale really do hold the Ruins of Mathystra: Myrmidons and Sorceresses in
+  the far north past the Tower of Althalaxx, which is where the wiki puts the
+  ruins.
+* **Ghost sabers at Mathystra looked like a deletion and are not.** Our entry
+  says they are there. `Ghost Saber` has a `creature_template` row and not one
+  spawn on map 1, and the dump carries no Cat Figurine objects at all. In 1.12
+  they are summoned rather than spawned, so the absence is a hole in what this
+  dump exposes, not in the entry. The wiki places them at Mathystra outright.
+* **`tools/area-gaps.tsv` still holds 203 rows against 235.** Carried over from
+  the parked state, still not this zone's business.
+
+**Three things the third oracle corrected, and one it got wrong.** Licillin is a
+grell at Cliffspring Hollow, not a satyr at Bashal'Aran, so he stayed out of both
+entries. Gelkak Gyromast is on Mist's Edge in the far north and not on the
+southern islands, as the bare coordinate had suggested. Gubber Blump, Kurdram
+Stonehammer and Delfrum Flintbeard are dwarves and Jenna Lemkenilli is a gnome,
+which is what the didYouKnow rests on. Against that, the wiki's own infobox puts
+Anaya Dawnrunner at Bashal'Aran, while the quest that concerns her says Ameth'Aran
+twice and her spawn sits among the Ameth'Aran tablets. The first two oracles
+agreed, so Ameth'Aran it is. **Precedence is worth having written down for the
+run where the wiki is the one that is wrong.**
+
+**What a rectangle cannot do.** The derived footprint for Darkshore pulled in
+Jaedenar, Jadefire and Bloodvenom Post, all of them Felwood. Darkshore is an
+L-shaped coastal strip with Felwood inland of its southern half, and no box in
+two axes separates them. After being wrong twice from coordinates alone, every
+placement in this run came from what the quest text says or what the wiki states
+outright, and none from a point inside a box. The probe's own warning about
+points and areas is the thing to believe.
+
+**Adding a term can break an entry you never opened.** Writing "Arch Druid" and
+"Chief Archaeologist Greywhisker" made `Druid` and `Archaeologist` capitalised
+mid-sentence for the first time, which legitimised them as proper nouns
+everywhere. The validator then failed on `Druid` in Moonglade and
+`Archaeologist Flagongut` in the Deepwater Tavern, two entries this run did not
+touch. Both are real 1.12 terms and both were proved and filed rather than
+worked around. Twenty-four rows went in, each one checked against
+`creature_template`, `gameobject_template` or a named quest before it was
+written.
+
+### 2026-12-05, measuring what the map-0 bug hid
+
+Not a zone run. The question was what the hard-coded continent filter cost,
+asked after run 4 found it. `tools/check-roster.py` was run over all 47 zones
+that have an entry, 22 in Kalimdor and 25 in the Eastern Kingdoms.
+
+**Nothing that was ever used. No conclusion in this log rested on the broken
+sections.** The probe exists only from P7 run 1, its four runs were Redridge
+Mountains, Western Plaguelands, Eastern Plaguelands and Darkshore, and the first
+three are on map 0 where the hard-coded value was right. The only Kalimdor zones
+named in the whole P7 section before run 4 appear in a candidate shortlist and in
+the zone ranking, and both of those read quest text lengths out of
+`quest_template`, which the map filter never touched. The cost was availability,
+not correctness, and the distinction is worth stating because the two call for
+different responses.
+
+**What became available.** In the 18 Kalimdor zones whose footprint is small
+enough to be about one zone: 61 questgiver greetings, 2,172 creatures and 1,016
+objects, none of which the probe could read before. The Eastern Kingdoms total
+for comparison is 82 greetings across 21 zones. Greetings are the thing worth
+counting, because the docstring calls them the best single source of character in
+the corpus and run 1's best find came out of them.
+
+**Two measurement traps, both hit before the numbers were believed.**
+
+The raw Kalimdor totals look like 201 greetings and 7,029 creatures. They are
+not. Four zones, Azshara, Feralas, Winterspring and Orgrimmar, account for 140
+of those greetings and 4,857 of the creatures between them, because their
+derived boxes are not about one zone. Azshara's came out 10,275 by 6,421 yards
+and reported 1,667 creatures, which is most of Kalimdor: its quests send the
+player to Tanaris and Winterspring, so the quest-objective seed is spread across
+the continent and a 2% trim cannot pull it back. **A derived footprint is only
+about one zone while the quests that seeded it stay in it.**
+
+So the box is now measured rather than assumed. Over the 39 zones with an entry
+and a box the median longest axis is 2,261 yards, and no Eastern Kingdoms zone
+passes 3,534. The probe now prints a warning above 4,000, naming the measurement
+and saying sections 5 to 8 are likely to include a neighbour's ground. It is a
+warning and not an exit code, because a wide box in a sparse zone is not
+necessarily wrong: Tanaris spans 5,095 yards and holds 150 creatures, which is
+an empty desert rather than a broken box. Width and density are different
+signals and only the pair of them means anything.
+
+**The second trap was the register gate crying wolf.** Run across all 47 zones
+it stopped on nine, naming 26 unrecorded child areas. Twenty-four of the 26 are
+dev leftovers it failed to recognise, because the test was
+`name.startswith(("UNUSED", "Unused"))` and the client does not put the marker
+at the front: `Orgrimmar UNUSED`, `Hunter Rise UNUSED`, `Elder RiseUNUSED` with
+no space at all, `The Pools of VisionUNUSED`, `TESTAzshara`, `Delete ME`. Seven
+Teldrassil children are the Darnassus terraces under that spelling and seven more
+are in the Barrens.
+
+The rule `tools/area-sweep.md` states in prose is now a predicate in the probe,
+matching the marker anywhere in the name. After the change the gate stops on two
+zones and names two areas: **Witherbark Caverns [1837] in Arathi Highlands and
+Thieves Camp [53] in Elwynn Forest.** Those are precisely the two run 3
+identified and left outside its zone bound, so run 3's count of six genuine
+unrecorded areas, four of them in Eastern Plaguelands, is confirmed from a
+different direction. The registers were right and the gate was noisy.
+
+**A gate that stops on seven zones out of twenty-two, with only two real
+findings between them, teaches whoever runs it next to skip the message.** That
+is the reason to fix a false positive rate rather than live with it, and it is
+the same lesson as the mislabelled bin in run 3 pointing the other way: a check
+is only worth what its output is worth to the person reading it.
+
+Verified by before and after across all 47 zones, which is stronger here than a
+synthetic break: nine zones stopping became two, both real ones still named, and
+the predicate was exercised directly on thirteen spellings including the four
+real places it must not absorb. The wide-box warning fires on Azshara and is
+silent on Redridge Mountains and Darkshore.
+
+**Still open, and now measured rather than guessed:** two unrecorded areas, both
+in the Eastern Kingdoms, waiting for the runs that take those zones. Four
+Kalimdor zones need a hand-placed `--box` before their roster means anything.
+
+### 2026-12-05, adjudicating the last two unrecorded areas
+
+The two the register gate was left stopping on after its false positives were
+cleared: **Witherbark Caverns [1837]** in Arathi Highlands and **Thieves Camp
+[53]** in Elwynn Forest. Both are now rows in `tools/no-source.md` and lines on
+the `tools/coverage.md` checklist. Neither gets an entry, and the reason is the
+same for both.
+
+**Neither name appears in the 1.12 sources at all.** No quest in the dump
+contains either string. "Witherbark" is in fourteen quests and every one of them
+is about the troll tribe, not a cavern. No creature or gameobject carries either
+name. Both rows are real and vanilla in the AreaTable, and identical in the
+`wow_classic_era` and `wowf` products, so this is not a product artefact.
+
+The third oracle explains why. Thieves Camp "was a planned subzone in Elwynn
+Forest", and that is the entire article, 204 characters of it. Witherbark Caverns
+"was a planned cave area located in the Arathi Highlands" that "would have been
+under the control of the Witherbark tribe". Both are the Scourgehold shape from
+run 3: a name the client still carries for something that never shipped.
+
+**The Witherbark Caverns row carries one extra fact worth having.** The wiki
+guesses the name was an early one for the unnamed caves in the southern part of
+Witherbark Village, and our Witherbark Village entry already says trolls hold
+"the settlement and the cave behind it". So the place the planned name would have
+described is written up; only the name is orphaned. That is a better reason for
+having no entry than an empty search, and it is the reason the row now gives.
+
+**Two corrections to the register while in there.** The beta section's header
+said "Nineteen areas" over a table of twenty: run 3 appended Scourgehold and left
+the count alone. It now reads twenty-two and matches. Scourgehold's row was also
+appended below `The Rumble Cage` instead of in area-id order, where every other
+row sits, and has been moved into place.
+
+**Verified by removing the adjudication and watching the gate fire.** The first
+attempt at that test was wrong and worth recording: deleting the
+`tools/no-source.md` row alone left the gate silent, because `registers()` reads
+all four files as one set and the `tools/coverage.md` checklist line was still
+there. Removing the name from both made Elwynn Forest exit 1 naming Thieves Camp,
+and restoring them made it exit 0. **A gate that reads several files as one set
+cannot be tested by breaking one of them**, which is the same mistake in
+miniature as the first attempt at breaking the register gate in run 3.
+
+Measured over all 47 zones with an entry, `tools/check-roster.py` now stops on
+none of them. `tools/check-gaps.py` passes at 44 open and 44 explained. Every
+child area the client names is an entry or a written decision, which is the
+first time that has been true and provable in one command.
+
+### 2026-12-05, release 1.2.31
+
+Martin called it the day after 1.2.30, with Darkshore finished. Both version
+strings read 1.2.31: `ForAllTheNerds.toc` line 5 and `Core.lua` line 10.
+
+**What shipped in it: P7 run 4, and nothing else a player can see.** Nine
+Darkshore entries gain a paragraph and none loses a claim, which makes this the
+second release running with no deletion in it. Three commits are in the tag and
+only the first touches `Data/`: the other two are the Kalimdor measurement and
+the adjudication of the last two unrecorded areas, both of them inside `tools/`,
+which the packager excludes.
+
+**What a player gets.** The Grove of the Ancients now says what its Circle
+decided, which is that Teldrassil should be grown. Bashal'Aran names the cursed
+spirit its own summary had promised since the entry was written. Ameth'Aran
+gains Anaya Dawnrunner and Cerellean Whiteclaw. Auberdine gains the two people
+who run it and a note on its dwarves. Mist's Edge, Cliffspring Falls, Blackwood
+Den, Remtravel's Excavation and the zone itself gain the rest. All of it is
+vanilla ground a level 10 to 20 player walks through, so unlike 1.2.27 every
+part of it is visible to everybody, and it is the first release in the P7 series
+whose whole content sits in one low-level zone.
+
+**What rode along without shipping, and is the larger part of the work.** The
+probe had been filtering spawns to map 0 and so had read nothing at all for any
+Kalimdor zone while still exiting 0. That is fixed, gated, and measured across
+all 47 zones with an entry. The register gate's false positive rate is fixed
+too, and Witherbark Caverns and Thieves Camp are adjudicated, so every child
+area the client names is now an entry or a written decision. None of that is in
+the zip and all of it changes what the next run can see.
+
+**Re-read the section being published, not only the files being tagged.** That
+habit came out of 1.2.30, where the changelog still said Hearthglen keeps
+"foremen". This time the nine bullets were checked against the nine entries and
+five distinctive sentences were grepped out of `Data/` to confirm the prose in
+the tag matches the prose described. Nothing was wrong, which is the result the
+check is supposed to produce most of the time.
+
+**Still open after this release.** Four Kalimdor zones need a hand-placed
+`--box` before their roster means anything: Azshara, Feralas, Orgrimmar and
+Winterspring. The zone ranking was recomputed with questgiver greetings as a
+second signal and it overturns the old shortlist: Silithus tops the volume
+ranking with zero greetings and repetitive war-effort text, while Duskwood,
+Hillsbrad Foothills and Desolace score on both signals and Feralas holds 38
+greetings, more than any other unprobed zone. P7's deletion rate has now run
+3, 1, 0, 0, so the question of whether the entries are true is answered and
+gated, and what the probe finds from here is material we never had rather than
+claims we got wrong.

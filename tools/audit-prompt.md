@@ -431,6 +431,69 @@ first draft of The Scarlet Basilica cited Tyr's Hand Abbey from the wiki; the
 Abbey has zero hits in 1.12 and the claim was deleted. A new entry is held to
 the same standard as the old ones it was written beside.
 
+Run on 2026-12-04 and 2026-12-05, on Darkshore, in two sittings because a
+release interrupted it. **Check that the probe is looking at the right
+continent before reading anything it prints.** It was not. The spawn tables hold
+every map in one file and the filter was the literal `"0"`, the Eastern
+Kingdoms, written into the source. Darkshore is map 1, so the probe loaded no
+spawns whatever and printed sections 4 through 8 empty while exiting 0, which is
+exactly what a zone with nobody in it looks like. Three runs had not caught it
+because all three zones were on map 0. Passing `--box` by hand does not rescue
+it, because the rows were dropped before the box was applied.
+
+**The fix is a map derived from the AreaTable's own `ContinentID`, and the gate
+is that an empty spawn load is now fatal: no continent is empty.** The old runs
+lost nothing, and proving that is part of the fix, so re-run all three and check
+the counts still match. **A filter that is right for every case you have tried
+is the hardest kind of wrong to see.**
+
+**Then stop trusting coordinates for placement.** Darkshore is an L-shaped
+coastal strip with Felwood inland of its southern half, so the derived footprint
+swallowed Jaedenar and Bloodvenom Post and no rectangle can separate them. Two
+placements were wrong from coordinates alone before the rule changed: every
+placement in the run came from what the quest text says or what the wiki states
+outright, and none from a point falling inside a box. The probe says this about
+itself in section 4. Believe it.
+
+**The oracle order earns its keep when the third one is wrong.** The wiki's
+infobox puts Anaya Dawnrunner at Bashal'Aran; her quest says Ameth'Aran twice
+and her spawn sits among the Ameth'Aran tablets. The first two agreed, so the
+wiki lost. It was right about three other things the same day, which is the
+point of ranking them rather than choosing one.
+
+**Watch for a new term breaking an entry you never opened.** Writing "Arch
+Druid" made `Druid` a mid-sentence capitalised word for the first time, which
+legitimised it as a proper noun everywhere and failed the validator on Moonglade
+and the Deepwater Tavern. Prove and file those too, or reword; do not work
+around them.
+
+Nine entries gained a paragraph and nothing was deleted, the second clean-prose
+zone running. The find of the run is in a Teldrassil quest rather than a
+Darkshore one: the Circle of Ancients that meets at the Grove of the Ancients is
+the body that approved growing Teldrassil. **Section 3, the quests sorted
+elsewhere, has now produced the single best fact in two of four runs.**
+
+Measured afterwards over all 47 zones that have an entry, because a bug that
+hid half the world is worth costing. It hid nothing that was ever used: the four
+runs to date were three Eastern Kingdoms zones and Darkshore, and the only
+Kalimdor zones named earlier in the log come from the quest-text ranking, which
+never read a spawn. What it cost was availability. **Check the footprint's width
+before reading a roster off it.** Over 39 zones the median longest axis is 2,261
+yards and no Eastern Kingdoms zone passes 3,534; Azshara's came out 10,275 by
+6,421 and reported 1,667 creatures, because its quests send the player to Tanaris
+and Winterspring. The probe now warns above 4,000 yards. It warns rather than
+fails, because Tanaris spans 5,095 yards with 150 creatures in it and is simply
+an empty desert: width and density mean something only together.
+
+**Fix a gate's false positive rate as seriously as its misses.** Run over all 47
+zones, the register gate stopped on nine and named 26 areas, of which 24 were dev
+leftovers whose `UNUSED` the test missed because it looked only at the start of
+the name. The client writes `Orgrimmar UNUSED`, `Elder RiseUNUSED` and
+`TESTAzshara`. After the predicate was widened the gate stops on two zones and
+names the two real ones, which is what run 3 had said was left. **A gate that
+cries wolf on seven zones out of twenty-two teaches the next person to skip its
+message**, and that costs more than the misses it was written to catch.
+
 ### P8. Can two entries answer for one string?
 
 Now gated: `tools/validate.lua` fails on an alias colliding with another entry's

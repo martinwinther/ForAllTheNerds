@@ -532,6 +532,7 @@ SubsOf("Darkshore", {
 		lore = {
 			"Mist's Edge stretches north along Darkshore from near Auberdine. Murlocs inhabit the coast, and crabs scuttle across its beaches.",
 			"Huge sea creatures have washed ashore, leaving carcasses for the murlocs to scavenge. Researchers in Auberdine seek samples to investigate what has happened.",
+			"Two of the wrecks have names. The Silver Dawning and the Mist Veil were sailing into Auberdine when murlocs took them, and both went down with their captains still aboard. They lie on the bottom off this coast with the captains' logs and effects in lockboxes inside them, and Auberdine reckons the crews left ashore are owed the recovery of those. Gelkak Gyromast is on this shore as well, a gnome who styles himself a pirate captain, marooned at the northern end after threshadons sank his ship and working to get his mechanical first mate running again.",
 		},
 		readMore = { "Wowpedia: Mist's Edge", "Wowpedia: Beached Sea Creature" },
 	},

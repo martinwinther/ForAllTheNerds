@@ -52,8 +52,10 @@ Ambermill	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Amberstills	vanilla	plural of a 1.12 name (Amberstill)	cmangos 1.12.1	cs
 Ameth'Aran	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Anachronos	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Anaya Dawnrunner	vanilla	creature_template row; quest 963	cmangos 1.12.1	cs
 Ancient	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Ancient Brazier	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Ancient Moonstone Seal	vanilla	named in 1.12 game text, quest 956	cmangos 1.12.1	cs
 Ancient of Lore	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Ancients	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Andorhal	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -82,6 +84,9 @@ Arathi Highlands	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Arathor	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Arathorian	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Arathorian Empire	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Arch Druid	vanilla	title in 1.12 game text, quest 933	cmangos 1.12.1	cs
+Archaeologist Flagongut	vanilla	creature_template row; quest 942	cmangos 1.12.1	cs
+Archaeologist Hollee	vanilla	creature_template row; quest 731	cmangos 1.12.1	cs
 Archbishop Alonsus Faol	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Archbishop Benedictus	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Archbishop of the Church of the Holy Light	vanilla	every part named in 1.12 sources	cmangos 1.12.1	cs
@@ -100,6 +105,7 @@ Ashenvale	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Aspect	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Aspect of Earth	vanilla	every part named in 1.12 sources	cmangos 1.12.1	cs
 Aspects	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Asterion	vanilla	creature_template row; quest 955	cmangos 1.12.1	cs
 Astranaar	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Atal'ai	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Athridas Bearmantle	vanilla	Named in creature 2078: Athridas Bearmantle	cmangos 1.12.1 creature_template	cs
@@ -136,6 +142,7 @@ Ban'ethil Barrow Den	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Bandarion Keep	forever	used only by Forever entries	Forever	cs
 Banshee Queen	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Baradin Bay	vanilla	AreaTable row	wow_classic_era	cs
+Barithras Moonshade	vanilla	creature_template row; quest 947	cmangos 1.12.1	cs
 Barleybrew Scalder	vanilla	named in 1.12 quest text	cmangos 1.12.1 quest_template	cs
 Barleybrews	vanilla	named in 1.12 quest text	cmangos 1.12.1 quest_template	cs
 Barnil Stonepot	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -303,11 +310,13 @@ Cenarion Enclave	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Cenarion Hold	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Cenarius	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Centipaar	vanilla	named in 1.12 quest text	cmangos 1.12.1 quest_template	cs
+Cerellean Whiteclaw	vanilla	creature_template row; quest 963	cmangos 1.12.1	cs
 Champion	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Champions' Hall	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Charlga Razorflank	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Charred Vale	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Chatter	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Chief Archaeologist Greywhisker	vanilla	creature_template row; quest 741	cmangos 1.12.1	cs
 Chief Bilgewhizzle	vanilla	name or title component of creature_template 7882	cmangos 1.12.1	cs
 Chief Hawkwind	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Chief Sharptusk Thornmantle	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -438,6 +447,7 @@ Defias Brotherhood	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Defiler	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Defiler's Den	vanilla	AreaTable row	wow_classic_era	cs
 Defilers	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Delfrum Flintbeard	vanilla	creature_template row, Journeyman Blacksmith	cmangos 1.12.1	cs
 Delgren	vanilla	Delgren the Purifier, at Maestra's Post	cmangos 1.12.1	cs
 Demon	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Demon Fall Canyon	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -493,6 +503,7 @@ Dreamstalker	vanilla	Named in creature 12498: Dreamstalker	cmangos 1.12.1 creatu
 Drek'Thar	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Drogoth	vanilla	name or title component of creature_template 14231	cmangos 1.12.1 creature_template	cs
 Drowned Reef	vanilla	AreaTable row	wow_classic_era	cs
+Druid	vanilla	named in 1.12 game text, quest 30	cmangos 1.12.1	cs
 Druids	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Druids of the Fang	vanilla	Quest 914 names the corrupted druid order and its plan for the Barrens	cmangos 1.12.1 quest_template	cs
 Druids of the Talon	vanilla	Named in quest 475: A Troubling Breeze	cmangos 1.12.1 quest_template	cs
@@ -710,6 +721,7 @@ Gates of Uldum	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Gath'Ilzogg	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Gavin	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Gavin's Naze	vanilla	AreaTable row	wow_classic_era	cs
+Gelkak Gyromast	vanilla	creature_template row; quest 2098	cmangos 1.12.1	cs
 Gelkis	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Gelkis Village	vanilla	AreaTable row	wow_classic_era	cs
 General of Silvermoon	fragment	cut out of Ranger-General of Silvermoon by the hyphen	our prose	cs
@@ -770,6 +782,7 @@ Greymane Wall	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Greymist	vanilla	named in 1.12 quest text	cmangos 1.12.1 quest_template	cs
 Grim Batol	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Grim Guzzler	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Grimclaw	vanilla	creature_template row; quest 986	cmangos 1.12.1	cs
 Grimesilt	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Grimtotem	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Grimtotem Post	vanilla	AreaTable row	wow_classic_era	cs
@@ -793,6 +806,7 @@ Guard Thomas	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Guardian	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Guardian of Tirisfal	vanilla	every part named in 1.12 sources	cmangos 1.12.1	cs
 Guardians of Tirisfal	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Gubber Blump	vanilla	creature_template row; quest 1138	cmangos 1.12.1	cs
 Gul'dan	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Gul'dan's Horde	vanilla	every part named in 1.12 sources	cmangos 1.12.1	cs
 Gunstan	vanilla	Prospector Gunstan, of the Explorers' League	cmangos 1.12.1	cs
@@ -931,6 +945,7 @@ Jarod Shadowsong	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Jaron Stoneshaper	vanilla	name or title component of creature_template 10301	cmangos 1.12.1	cs
 Jasperlode	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Je'neu Sancrea	vanilla	Named in creature 12736: Je'neu Sancrea	cmangos 1.12.1 creature_template	cs
+Jenna Lemkenilli	vanilla	creature_template row, Journeyman Engineer	cmangos 1.12.1	cs
 Jer'kai Moonweaver	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Jereman	forever	used only by Forever entries	Forever	cs
 Jessica	vanilla	creature 11629 Jessica Redpath; quest 5601	cmangos 1.12.1	cs
@@ -999,9 +1014,11 @@ Kron	vanilla	Quest 816 names Misha's missing son and his crocolisk hunt	cmangos 
 Kul Tiran	vanilla	Kul Tiras is named in 1.12 game text; this is its demonym	cmangos 1.12.1	cs
 Kul Tiras	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Kul Tiras Third Fleet	vanilla	named in 1.12 quest text	cmangos 1.12.1 quest_template	cs
+Kurdram Stonehammer	vanilla	creature_template row, Mining Trainer	cmangos 1.12.1	cs
 Kurdran	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Kurdran Wildhammer	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Kurzen	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Lady Moongazer	vanilla	creature_template row	cmangos 1.12.1	cs
 Lady Sathrah	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lady Sevine	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Lady of Theramore	vanilla	every part named in 1.12 sources	cmangos 1.12.1	cs
@@ -1160,6 +1177,7 @@ Mirkfallon Lake	vanilla	quests 1134 and 6301 name the lake	cmangos 1.12.1	cs
 Mirror Lake	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Misha	vanilla	named in 1.12 game text, Rexxar's bear	cmangos 1.12.1	cs
 Misha Tor'kren	vanilla	Creature 3193; quest 816 names her farm and missing son	cmangos 1.12.1 creature_template and quest_template	cs
+Mist Veil	vanilla	ship named in 1.12 game text, quest 982	cmangos 1.12.1	cs
 Mist's Edge	vanilla	AreaTable row, and named in 1.12 quest text	wow_classic_era	cs
 Mistmantles	vanilla	plural of a 1.12 name (Mistmantle)	cmangos 1.12.1	cs
 Mistvale	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -1524,6 +1542,7 @@ Sen'jin Village	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Senior Surveyor Fizzledowser	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Sentinel	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Sentinel Arynia Cloudsbreak	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Sentinel Elissa Starbreeze	vanilla	creature_template row	cmangos 1.12.1	cs
 Sentinel Hill	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Sentinel Velene Starstrike	vanilla	the night elf who holds Silverwind Refuge, named in 1.12 quest text	cmangos 1.12.1	cs
 Sentinels	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -1561,6 +1580,7 @@ Shaka	vanilla	Khan Shaka of the Gelkis, named in 1.12 quest text	cmangos 1.12.1	
 Shal'nan	forever	used only by Forever entries	Forever	cs
 Shalzaru	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Shalzaru's Lair	vanilla	AreaTable row	wow_classic_era	cs
+Shan'do Stormrage	vanilla	title in 1.12 game text, quest 929	cmangos 1.12.1	cs
 Shandris	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Shandris Feathermoon	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Shaol'watha	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -1584,6 +1604,7 @@ Sicco Thermaplugg	out-of-era	at 1.12 he is Mekgineer Thermaplugg, with no given 
 Siege of Farholde	forever	used only by Forever entries	Forever	cs
 Sign of the Earth	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Silithus	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
+Silver Dawning	vanilla	ship named in 1.12 game text, quest 982	cmangos 1.12.1	cs
 Silver Hand	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Silver Stream	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Silverlaine	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -1855,6 +1876,7 @@ Thunderhorn	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
 Thunderhorn Water Well	vanilla	Quest 758 names the tainted well north of Bloodhoof Village	cmangos 1.12.1 quest_template	cs
 Thundering Exiles	vanilla	Plural of Thundering Exile, creature 2762; twelve original spawns around Stone of Outer Binding	cmangos 1.12.1 creature_template and creature	cs
 Thundering Key	vanilla	Named in quest 651: Stones of Binding	cmangos 1.12.1 quest_template	cs
+Thundris Windweaver	vanilla	creature_template row; quest 958	cmangos 1.12.1	cs
 Tichondrius	history	dreadlord of the Third War	warcraft.wiki.gg	cs
 Tidefury Cove	vanilla	AreaTable row	wow_classic_era	cs
 Tidehunter	vanilla	named in 1.12 game text	cmangos 1.12.1	cs
@@ -2513,4 +2535,6 @@ Turner's Logging Camp	forever	AreaTable row; named in Forever quest 95951	Foreve
 Archmage Ansirem Runeweaver	vanilla	Creature 2543, Archmage Ansirem Runeweaver of the Kirin Tor, named in quest 602	cmangos 1.12.1 creature_template and quest_template	cs
 Archmage Modera	forever	the Image of Archmage Modera who hands over the Dalaran Sewer Key; absent from the 1.12 tables	Forever	cs
 Shok'Thokar	out-of-era	Desolace area added in patch 4.0.3a, replacing Magram Village; the place in this period is Magram Village	warcraft.wiki.gg	ci
+Volcor	vanilla	creature_template row; quest 986	cmangos 1.12.1	cs
 Warug	vanilla	Magram spokesman named in quests 1367, 1369 and 1371	cmangos 1.12.1 quest_template	cs
+Wizbang Cranktoggle	vanilla	creature_template row; quest 1579	cmangos 1.12.1	cs
