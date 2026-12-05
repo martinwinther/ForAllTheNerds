@@ -24,14 +24,21 @@ entry. A gap that is never written down cannot go stale, which is why no check
 caught these; `tools/check-roster.py` now fails on an area that is neither
 entried nor listed here.
 
+Two rows arrived on 2026-12-05, from the same check once its dev-leftover rule
+was widened to match the marker anywhere in a name rather than only at the
+front. Witherbark Caverns and Thieves Camp were the last two unrecorded child
+areas the client carries, and both turned out to be planned subzones that never
+shipped. Measured over all 47 zones with an entry, the check now stops on none.
+
 ## Never left the World of Warcraft beta
 
-Nineteen areas. Each has an article on the wiki saying in as many words that it
+Twenty-two areas. Each has an article on the wiki saying in as many words that it
 was a planned subzone removed before release. Nobody has ever stood in one of
 them. These will never change.
 
 | Place | Zone | Area id | What the wiki says |
 |---|---|---|---|
+| Thieves Camp | Elwynn Forest | 53 | "Was a planned subzone in Elwynn Forest", and that is the whole article. No 1.12 quest names it |
 | Stormwind Mountains | Elwynn Forest | 80 | Planned subzone, removed |
 | The Whipple Estate | Duskwood | 244 | A house owned by the Whipples, a family who would have turned worgen at night. Never implemented |
 | Shell Beach | Stranglethorn Vale | 303 | Planned beach in northern Stranglethorn, removed |
@@ -47,11 +54,12 @@ them. These will never change.
 | Bucklebree Farm | Silverpine Forest | 926 | Planned farmstead, removed |
 | Mok'Gordun | Feralas | 1104 | Planned subzone, removed. An ogre toponym; the Gordunni Outpost article points at it |
 | Vanndir Encampment | Azshara | 1217 | Planned camp, removed |
+| Witherbark Caverns | Arathi Highlands | 1837 | "Was a planned cave area located in the Arathi Highlands", and it would have belonged to the Witherbark tribe. Nothing in 1.12 names it. The wiki guesses it was an early name for the caves at Witherbark Village, and that cave is already in the Witherbark Village entry |
 | Broken Spear Village | Desolace | 2217 | Planned village, removed |
 | Gornia | Thousand Needles | 2238 | Planned subzone, removed |
 | Zane's Eye Crater | Thousand Needles | 2239 | Planned subzone, removed |
-| The Rumble Cage | Tanaris | 2857 | Planned subzone, removed |
 | Scourgehold | Eastern Plaguelands | 2278 | "Was a planned subzone located in the Eastern Plaguelands", and that is the whole article. Nothing in 1.12 names it |
+| The Rumble Cage | Tanaris | 2857 | Planned subzone, removed |
 
 ## Nothing under that name
 

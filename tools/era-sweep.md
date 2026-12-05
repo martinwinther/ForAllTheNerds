@@ -10866,3 +10866,50 @@ silent on Redridge Mountains and Darkshore.
 **Still open, and now measured rather than guessed:** two unrecorded areas, both
 in the Eastern Kingdoms, waiting for the runs that take those zones. Four
 Kalimdor zones need a hand-placed `--box` before their roster means anything.
+
+### 2026-12-05, adjudicating the last two unrecorded areas
+
+The two the register gate was left stopping on after its false positives were
+cleared: **Witherbark Caverns [1837]** in Arathi Highlands and **Thieves Camp
+[53]** in Elwynn Forest. Both are now rows in `tools/no-source.md` and lines on
+the `tools/coverage.md` checklist. Neither gets an entry, and the reason is the
+same for both.
+
+**Neither name appears in the 1.12 sources at all.** No quest in the dump
+contains either string. "Witherbark" is in fourteen quests and every one of them
+is about the troll tribe, not a cavern. No creature or gameobject carries either
+name. Both rows are real and vanilla in the AreaTable, and identical in the
+`wow_classic_era` and `wowf` products, so this is not a product artefact.
+
+The third oracle explains why. Thieves Camp "was a planned subzone in Elwynn
+Forest", and that is the entire article, 204 characters of it. Witherbark Caverns
+"was a planned cave area located in the Arathi Highlands" that "would have been
+under the control of the Witherbark tribe". Both are the Scourgehold shape from
+run 3: a name the client still carries for something that never shipped.
+
+**The Witherbark Caverns row carries one extra fact worth having.** The wiki
+guesses the name was an early one for the unnamed caves in the southern part of
+Witherbark Village, and our Witherbark Village entry already says trolls hold
+"the settlement and the cave behind it". So the place the planned name would have
+described is written up; only the name is orphaned. That is a better reason for
+having no entry than an empty search, and it is the reason the row now gives.
+
+**Two corrections to the register while in there.** The beta section's header
+said "Nineteen areas" over a table of twenty: run 3 appended Scourgehold and left
+the count alone. It now reads twenty-two and matches. Scourgehold's row was also
+appended below `The Rumble Cage` instead of in area-id order, where every other
+row sits, and has been moved into place.
+
+**Verified by removing the adjudication and watching the gate fire.** The first
+attempt at that test was wrong and worth recording: deleting the
+`tools/no-source.md` row alone left the gate silent, because `registers()` reads
+all four files as one set and the `tools/coverage.md` checklist line was still
+there. Removing the name from both made Elwynn Forest exit 1 naming Thieves Camp,
+and restoring them made it exit 0. **A gate that reads several files as one set
+cannot be tested by breaking one of them**, which is the same mistake in
+miniature as the first attempt at breaking the register gate in run 3.
+
+Measured over all 47 zones with an entry, `tools/check-roster.py` now stops on
+none of them. `tools/check-gaps.py` passes at 44 open and 44 explained. Every
+child area the client names is an entry or a written decision, which is the
+first time that has been true and provable in one command.

@@ -12,9 +12,9 @@ without inventing lore. Those are listed in `tools/no-source.md`, along with
 three near misses that were written from adjacent sources instead. The
 checklist will not reach zero.
 
-**944 written, 39 empty, 96% covered.** 24 zones have gaps; 39 are complete.
+**944 written, 41 empty, 96% covered.** 24 zones have gaps; 39 are complete.
 
-39 checklist lines below, 39 distinct names: a few sit in two zones, and each needs its own entry, because the resolver matches a subzone against its declared parent.
+41 checklist lines below, 41 distinct names: a few sit in two zones, and each needs its own entry, because the resolver matches a subzone against its declared parent.
 
 How this relates to the other two files. `tools/area-gaps.tsv` is the machine
 list of vanilla subzones only. This file is the superset: it adds Forever's
@@ -36,17 +36,17 @@ the client's, but the matching is this file's rather than the addon's own.
 | Mulgore | 22 | 4 | 84% |
 | Dustwallow Marsh | 24 | 3 | 88% |
 | Thousand Needles | 20 | 3 | 86% |
+| Arathi Highlands | 23 | 2 | 92% |
 | Duskwood | 19 | 2 | 90% |
+| Elwynn Forest | 25 | 2 | 93% |
 | Stranglethorn Vale | 43 | 2 | 95% |
 | Tanaris | 23 | 2 | 92% |
 | Un'Goro Crater | 11 | 2 | 84% |
 | Alterac Mountains | 22 | 1 | 95% |
-| Arathi Highlands | 23 | 1 | 95% |
 | Azshara | 29 | 1 | 96% |
 | Burning Steppes | 13 | 1 | 92% |
 | Desolace | 20 | 1 | 95% |
 | Dun Morogh | 25 | 1 | 96% |
-| Elwynn Forest | 25 | 1 | 96% |
 | Feralas | 33 | 1 | 97% |
 | Hyjal Crater | 0 | 1 | 0% |
 | Searing Gorge | 12 | 1 | 92% |
@@ -158,9 +158,10 @@ is where the most ground is gained per sitting.
 
 - [ ] The Eventide
 
-### Arathi Highlands — 1 empty of 24
+### Arathi Highlands — 2 empty of 25
 
 - [ ] Blackwater Shipwrecks
+- [ ] Witherbark Caverns
 
 ### Azshara — 1 empty of 30
 
@@ -178,9 +179,10 @@ is where the most ground is gained per sitting.
 
 - [ ] Ironforge Submarine Facility
 
-### Elwynn Forest — 1 empty of 26
+### Elwynn Forest — 2 empty of 27
 
 - [ ] Stormwind Mountains
+- [ ] Thieves Camp
 
 ### Feralas — 1 empty of 34
 
