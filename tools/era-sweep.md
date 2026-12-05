@@ -10913,3 +10913,51 @@ Measured over all 47 zones with an entry, `tools/check-roster.py` now stops on
 none of them. `tools/check-gaps.py` passes at 44 open and 44 explained. Every
 child area the client names is an entry or a written decision, which is the
 first time that has been true and provable in one command.
+
+### 2026-12-05, release 1.2.31
+
+Martin called it the day after 1.2.30, with Darkshore finished. Both version
+strings read 1.2.31: `ForAllTheNerds.toc` line 5 and `Core.lua` line 10.
+
+**What shipped in it: P7 run 4, and nothing else a player can see.** Nine
+Darkshore entries gain a paragraph and none loses a claim, which makes this the
+second release running with no deletion in it. Three commits are in the tag and
+only the first touches `Data/`: the other two are the Kalimdor measurement and
+the adjudication of the last two unrecorded areas, both of them inside `tools/`,
+which the packager excludes.
+
+**What a player gets.** The Grove of the Ancients now says what its Circle
+decided, which is that Teldrassil should be grown. Bashal'Aran names the cursed
+spirit its own summary had promised since the entry was written. Ameth'Aran
+gains Anaya Dawnrunner and Cerellean Whiteclaw. Auberdine gains the two people
+who run it and a note on its dwarves. Mist's Edge, Cliffspring Falls, Blackwood
+Den, Remtravel's Excavation and the zone itself gain the rest. All of it is
+vanilla ground a level 10 to 20 player walks through, so unlike 1.2.27 every
+part of it is visible to everybody, and it is the first release in the P7 series
+whose whole content sits in one low-level zone.
+
+**What rode along without shipping, and is the larger part of the work.** The
+probe had been filtering spawns to map 0 and so had read nothing at all for any
+Kalimdor zone while still exiting 0. That is fixed, gated, and measured across
+all 47 zones with an entry. The register gate's false positive rate is fixed
+too, and Witherbark Caverns and Thieves Camp are adjudicated, so every child
+area the client names is now an entry or a written decision. None of that is in
+the zip and all of it changes what the next run can see.
+
+**Re-read the section being published, not only the files being tagged.** That
+habit came out of 1.2.30, where the changelog still said Hearthglen keeps
+"foremen". This time the nine bullets were checked against the nine entries and
+five distinctive sentences were grepped out of `Data/` to confirm the prose in
+the tag matches the prose described. Nothing was wrong, which is the result the
+check is supposed to produce most of the time.
+
+**Still open after this release.** Four Kalimdor zones need a hand-placed
+`--box` before their roster means anything: Azshara, Feralas, Orgrimmar and
+Winterspring. The zone ranking was recomputed with questgiver greetings as a
+second signal and it overturns the old shortlist: Silithus tops the volume
+ranking with zero greetings and repetitive war-effort text, while Duskwood,
+Hillsbrad Foothills and Desolace score on both signals and Feralas holds 38
+greetings, more than any other unprobed zone. P7's deletion rate has now run
+3, 1, 0, 0, so the question of whether the entries are true is answered and
+gated, and what the probe finds from here is material we never had rather than
+claims we got wrong.

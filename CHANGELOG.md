@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.31
 
 Darkshore, read against the 1.12 game's own quest text from scratch. Nine places
 gained something and nothing was deleted.
