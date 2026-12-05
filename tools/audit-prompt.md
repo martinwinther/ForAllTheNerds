@@ -431,6 +431,48 @@ first draft of The Scarlet Basilica cited Tyr's Hand Abbey from the wiki; the
 Abbey has zero hits in 1.12 and the claim was deleted. A new entry is held to
 the same standard as the old ones it was written beside.
 
+Run on 2026-12-04 and 2026-12-05, on Darkshore, in two sittings because a
+release interrupted it. **Check that the probe is looking at the right
+continent before reading anything it prints.** It was not. The spawn tables hold
+every map in one file and the filter was the literal `"0"`, the Eastern
+Kingdoms, written into the source. Darkshore is map 1, so the probe loaded no
+spawns whatever and printed sections 4 through 8 empty while exiting 0, which is
+exactly what a zone with nobody in it looks like. Three runs had not caught it
+because all three zones were on map 0. Passing `--box` by hand does not rescue
+it, because the rows were dropped before the box was applied.
+
+**The fix is a map derived from the AreaTable's own `ContinentID`, and the gate
+is that an empty spawn load is now fatal: no continent is empty.** The old runs
+lost nothing, and proving that is part of the fix, so re-run all three and check
+the counts still match. **A filter that is right for every case you have tried
+is the hardest kind of wrong to see.**
+
+**Then stop trusting coordinates for placement.** Darkshore is an L-shaped
+coastal strip with Felwood inland of its southern half, so the derived footprint
+swallowed Jaedenar and Bloodvenom Post and no rectangle can separate them. Two
+placements were wrong from coordinates alone before the rule changed: every
+placement in the run came from what the quest text says or what the wiki states
+outright, and none from a point falling inside a box. The probe says this about
+itself in section 4. Believe it.
+
+**The oracle order earns its keep when the third one is wrong.** The wiki's
+infobox puts Anaya Dawnrunner at Bashal'Aran; her quest says Ameth'Aran twice
+and her spawn sits among the Ameth'Aran tablets. The first two agreed, so the
+wiki lost. It was right about three other things the same day, which is the
+point of ranking them rather than choosing one.
+
+**Watch for a new term breaking an entry you never opened.** Writing "Arch
+Druid" made `Druid` a mid-sentence capitalised word for the first time, which
+legitimised it as a proper noun everywhere and failed the validator on Moonglade
+and the Deepwater Tavern. Prove and file those too, or reword; do not work
+around them.
+
+Nine entries gained a paragraph and nothing was deleted, the second clean-prose
+zone running. The find of the run is in a Teldrassil quest rather than a
+Darkshore one: the Circle of Ancients that meets at the Grove of the Ancients is
+the body that approved growing Teldrassil. **Section 3, the quests sorted
+elsewhere, has now produced the single best fact in two of four runs.**
+
 ### P8. Can two entries answer for one string?
 
 Now gated: `tools/validate.lua` fails on an alias colliding with another entry's

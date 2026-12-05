@@ -313,6 +313,7 @@ Zone{
 		"Darkshore is the coastline south of Teldrassil, and a ruin field from end to end. Ten thousand years ago this was inland territory of the night elf empire. Then came the War of the Ancients and the Sundering: the Well of Eternity collapsed, the single continent of Kalimdor was blown apart, and the sea came in.",
 		"What is left along this coast are the drowned and broken remains of night elf cities. Ameth'Aran, Bashal'Aran and Mathystra were real places with real populations, and the night elves walk past them daily.",
 		"The zone's live problems are the Twilight Hammer cultists at the Master's Glaive, the naga coming out of the water, the warlocks of the Cult of the Dark Strand in the Tower of Althalaxx, and a dwarven archaeologist digging up things he does not understand. Auberdine is the Alliance's port and the only organised settlement on the coast.",
+		"Darkshore's other trouble is its water. Cliffspring Falls is the principal source of drinking water for the whole region and the cave at its source is poisoned, while the Wildbend River carries Felwood's corruption down out of the mountains on the other side. The deer are visibly sick the length of the coast, from the Cliffspring River in the north down to the Ashenvale border, and Auberdine ran out of answers and asked Moonglade for help. It is not staying here either. The druids on Teldrassil report that the sickness gripping Darkshore's forests and rivers has begun to taint their own.",
 	},
 	didYouKnow = "The Master's Glaive is an enormous blade driven into the ground, and the Twilight Hammer cult gathers there because something very old is buried beneath it. The cult worships the Old Gods, and on the question of one being down there somewhere they may well be right.",
 	readMore = { "Wowpedia: Darkshore", "Wowpedia: Great Sundering" },
@@ -325,7 +326,9 @@ SubsOf("Darkshore", {
 		lore = {
 			"Auberdine is a working port with two boats: one to Rut'theran Village at the foot of Teldrassil, the other to Menethil Harbor in the Wetlands. For Alliance players it is the main crossing between Kalimdor and the Eastern Kingdoms.",
 			"It is also the night elves' administrative centre for Darkshore, coordinating responses to naga, cultists and a coastline full of things washing ashore.",
+			"Two people run the place between them. Thundris Windweaver serves as its elder and handles the day-to-day affairs, a well-regarded citizen rather than an officer of anything. Sentinel Elissa Starbreeze has the defence, and she is candid about its limits: Auberdine is surrounded by enemies both new and old, she must keep vigilant watch, and she tells visitors outright that she cannot protect them once they leave the town. There is a moonwell in the village, and most of what the night elves try against the corruption in Darkshore begins by filling something from it.",
 		},
+		didYouKnow = "The night elves' own port is staffed in part by the allies they acquired in the Third War. Auberdine's mining trainer Kurdram Stonehammer, its blacksmith Delfrum Flintbeard and its fishing trainer Gubber Blump are all dwarves, and its engineer Jenna Lemkenilli is a gnome. Wizbang Cranktoggle came out from Ironforge on his own account, because he wanted somewhere quiet to invent things.",
 		readMore = { "Wowpedia: Auberdine", "Wowpedia: Moonspray" },
 	},
 	{
@@ -342,6 +345,7 @@ SubsOf("Darkshore", {
 		lore = {
 			"Ameth'Aran was a place where the servants of Azshara practised their magic freely, and the restless spirits in the ruins are the Highborne who lived there. Ten thousand years is a long time to be restless.",
 			"How any of this is known is two stone tablets lying in the ruins, carrying the lay of Ameth'Aran and the account of its fall. A Sentinel sent to read them was set on by the spirits and had to leave. Records from the years around the destruction of the Well of Eternity are thin, so the tablets are worth the trouble.",
+			"Two of the dead have names. Lady Moongazer walks the ruins as a ghost, and Anaya Dawnrunner is here because Ameth'Aran was her home when it fell. Her lover Cerellean Whiteclaw outlived it. He is a druid who followed Malfurion Stormrage into hibernation and took his grief into the Dream with him, and thousands of years later the memory of her was still in it. He woke, wandered the woods of Darkshore in a stupor, found himself in these ruins and saw her spirit. He waits on the Auberdine docks now, and he says plainly that he cannot raise his hand against her.",
 		},
 	},
 	{
@@ -350,6 +354,7 @@ SubsOf("Darkshore", {
 		lore = {
 			"Bashal'Aran is a sister ruin to Ameth'Aran, and like it the Sundering caught the population where they stood.",
 			"The night elves who investigate these sites are, in effect, doing archaeology on their own living memory. Some of them remember the towns standing.",
+			"The cursed spirit has a name, a history and a jailor. Asterion is Highborne, a mage who last walked free when the Well of Eternity still stood and the Highborne held court with Azshara, and he has spent a thousand years and more inside a shrine on a bluff at the western edge of the ruins. An Ancient Moonstone Seal holds him there. The grells and satyrs that feed on the magic of this place will not go near the blue aura around him, and the warlock who put him in it is Athrikus Narassin, who holds the Tower of Althalaxx up the coast to this day.",
 		},
 	},
 	{
@@ -376,6 +381,7 @@ SubsOf("Darkshore", {
 		lore = {
 			"The Ancients are enormous sentient trees, allies of the night elves since the War of the Ancients. They fought at Mount Hyjal and they are not decorative.",
 			"What is at this grove is one of them. Onu sits in the ruins of an old night elf temple, in against the mountains, with two merchants and a sleeping druid for company. He is a keeper of lore rather than a garrison, and the Circle of Ancients meets here.",
+			"That Circle took the decision that shaped everything north of this coast. After the Third War, with Malfurion Stormrage missing and the druids in disarray, Fandral Staghelm came to it arguing that the night elves should rebuild and regain the immortality they had lost. The Circle gave its approval, and Staghelm and the most powerful druids grew Teldrassil. Onu's own opinion of the Arch Druid runs cooler. The forest knows that all shall come to pass in the appointed time, he says, and Shan'do Stormrage understood as much.",
 		},
 	},
 	{
@@ -384,6 +390,7 @@ SubsOf("Darkshore", {
 		lore = {
 			"The falls are the origin of the Cliffspring River and the principal source of drinking water for the whole of Darkshore, and that makes the cave behind them matter more than a cave usually would.",
 			"That cave has been corrupted. Something is reaching the spring at its source, and the argument locally is whether it is seeping across from Felwood or being done deliberately: members of the Twilight's Hammer have been found deep inside, at the water's source, which does not settle it but does not help their case either.",
+			"The cave is not only corrupted, it is occupied, and the naga are in it in numbers. Barithras Moonshade in Auberdine wants two mushrooms that grow nowhere else, scaber stalk and death cap, for a potion he is devising, and he will not go and fetch them himself. The Grove of the Ancients told him to stay away, on the grounds that the Ancients sense the cave hides a new evil in Darkshore. He sends other people instead, and asks them to confirm what the Ancients already fear.",
 		},
 		readMore = { "Wowpedia: Cliffspring Falls", "Wowpedia: Twilight's Hammer", "Wowpedia: Darkshore" },
 	},
@@ -393,6 +400,7 @@ SubsOf("Darkshore", {
 		lore = {
 			"Prospector Remtravel of the Explorers' League is excavating the ruins at Darkshore's southern end. The night elves regard it as grave-robbing conducted by an ally.",
 			"He is also alone out there, and the digging has woken something up. Cracked golems walk the site with a stone behemoth among them, and Remtravel is still at his work in the middle of it.",
+			"He was not alone to begin with. Archaeologist Hollee was assigned to work under him by Chief Archaeologist Greywhisker in Darnassus, and she was at the dig when the golems came up out of the ground and overran it. Remtravel never seemed to notice them. She ran to Auberdine for help and will not leave Darkshore without him, so she waits in the village asking passers-by to go south and find out whether he is still alive.",
 		},
 	},
 	{
@@ -410,6 +418,7 @@ SubsOf("Darkshore", {
 		lore = {
 			"The Blackwood furbolgs hold this den, and like the Gnarlpine on Teldrassil they have turned hostile. Theirs is the camp the Sentinels name as the biggest threat to Auberdine.",
 			"The corruption in them is going downstream. The Cliffspring River has begun to turn foul on its way to Mist's Edge, the Blackwood up-river are taken to be the cause, and the night elves looking into it suspect the furbolgs are not the root of it either.",
+			"They were right about that. Satyr hold sway over the tribe through talismans they channel magic through, and a corruptor can be drawn out of the northern camps by cleansing the furbolgs' own food with moonwell water. There is also a night elf in the den. Volcor was wounded by the Blackwood and could not get himself out, and the only reason anybody knows is that his polar bear Grimclaw went down to the road and flagged help for him.",
 		},
 	},
 })

@@ -10678,3 +10678,115 @@ not a regression. They are work for the runs that take those zones.
 
 `tools/` does not ship. The packager excludes it and `.pkgmeta` says so, which
 is why run 4's gate fix is invisible to a player even though it is in the tag.
+
+### 2026-12-05, audit P7 run 4 resumed: Darkshore
+
+Zone bound: Darkshore alone, as before. The parked state above stands; this
+continues from it after release 1.2.30 shipped.
+
+**The probe had been reading the wrong continent, and still exited 0.** The spawn
+tables carry every map in one file, and `tools/check-roster.py` filtered them to
+`map == "0"` with the number written into the source. Darkshore is on map 1.
+Pointed at it, the probe loaded no spawns at all: no footprint, no roster, no
+greetings, no placements, sections 4 through 8 blank, exit 0. That is
+indistinguishable from a zone with nobody standing in it, and it is the failure
+the probe's own docstring says it exists to prevent.
+
+It survived three runs because Redridge Mountains, Western Plaguelands and
+Eastern Plaguelands are all in the Eastern Kingdoms. Darkshore is the first
+Kalimdor zone this probe was ever pointed at. Those three runs lost nothing,
+because for them the hard-coded value was the right one: re-run on this tree
+they still report 83, 67 and 107 creatures, the same as they did at the time.
+**What the bug cost was the whole of Kalimdor, silently, and a `--box` passed by
+hand did not help, because the filter had already dropped every row.**
+
+Both halves are fixed. `areas()` now returns the zone's `ContinentID` from the
+AreaTable and the filter uses it, and an empty spawn load is now a gate: no
+continent is empty, so that case cannot be a true result. Broken deliberately by
+returning a map id nothing spawns on, confirmed to exit 1 naming the map and the
+zone, restored, and the three Eastern Kingdoms zones re-run to prove the fix
+narrowed nothing. The docstring's "exactly two ways" the probe can exit 1 is now
+three.
+
+With the probe working, Darkshore gave 73 in-zone quests, 25 outside it naming
+it, 121 creatures, 69 objects and 6 greetings against our 17 entries.
+
+**Nine entries gained a paragraph and none lost anything.** The best of it:
+
+* **The Grove of the Ancients approved the growing of Teldrassil.** The Circle
+  of Ancients meets at the grove, our entry already said so, and what it did not
+  say is what the Circle decided. Fandral Staghelm came to it after the Third
+  War, with Malfurion missing and the druids in disarray, and argued that the
+  night elves should rebuild and regain their immortality. The Circle approved
+  and the most powerful druids grew the tree. Onu's own view of the Arch Druid
+  is cooler, and it is in his reply to a message from Staghelm: the forest knows
+  that all shall come to pass in the appointed time, and Shan'do Stormrage
+  understood as much. The source is a Teldrassil quest, not a Darkshore one.
+* **Bashal'Aran's hook promised a cursed spirit and the entry never named him.**
+  Asterion is Highborne, a mage who last walked free when the Well of Eternity
+  stood, held a thousand years and more in a shrine on the western bluff by an
+  Ancient Moonstone Seal. The grells and satyrs will not approach the blue aura
+  around him. His jailor was Athrikus Narassin, who holds the Tower of Althalaxx
+  to this day, which ties two of our entries together across the zone.
+* **Ameth'Aran's dead have names.** Lady Moongazer is one. Anaya Dawnrunner is
+  the other, and her lover Cerellean Whiteclaw outlived her by following
+  Malfurion into hibernation and taking his grief into the Dream. He woke,
+  wandered into the ruins in a stupor and saw her spirit. He waits on the
+  Auberdine docks and says plainly he cannot raise his hand against her.
+
+The rest: Auberdine gained the two people who actually run it, with Sentinel
+Elissa Starbreeze telling visitors outright that she cannot protect them outside
+the town, plus a didYouKnow on its dwarves and its gnome; Mist's Edge gained the
+Silver Dawning and the Mist Veil and the marooned gnome Gelkak Gyromast;
+Cliffspring Falls gained the naga in the cave and Barithras Moonshade, who wants
+its mushrooms and was told by the Ancients to stay out; Blackwood Den gained the
+satyr talismans behind the furbolg corruption and Volcor, whose polar bear
+Grimclaw went to the road to fetch help for him; Remtravel's Excavation gained
+Archaeologist Hollee; and the zone gained its water, which runs from Felwood
+through the Cliffspring and the Wildbend into a coast of sick deer and on into
+Teldrassil.
+
+**Leads that came to nothing, recorded because they did:**
+
+* **No deletions.** Every claim checked held. Cracked golems and a stone
+  behemoth are at Remtravel's dig, Blackwood ursas and shaman are in Twilight
+  Vale, the Twilight's Hammer really are deep in the Cliffspring cave, and the
+  Stormscale really do hold the Ruins of Mathystra: Myrmidons and Sorceresses in
+  the far north past the Tower of Althalaxx, which is where the wiki puts the
+  ruins.
+* **Ghost sabers at Mathystra looked like a deletion and are not.** Our entry
+  says they are there. `Ghost Saber` has a `creature_template` row and not one
+  spawn on map 1, and the dump carries no Cat Figurine objects at all. In 1.12
+  they are summoned rather than spawned, so the absence is a hole in what this
+  dump exposes, not in the entry. The wiki places them at Mathystra outright.
+* **`tools/area-gaps.tsv` still holds 203 rows against 235.** Carried over from
+  the parked state, still not this zone's business.
+
+**Three things the third oracle corrected, and one it got wrong.** Licillin is a
+grell at Cliffspring Hollow, not a satyr at Bashal'Aran, so he stayed out of both
+entries. Gelkak Gyromast is on Mist's Edge in the far north and not on the
+southern islands, as the bare coordinate had suggested. Gubber Blump, Kurdram
+Stonehammer and Delfrum Flintbeard are dwarves and Jenna Lemkenilli is a gnome,
+which is what the didYouKnow rests on. Against that, the wiki's own infobox puts
+Anaya Dawnrunner at Bashal'Aran, while the quest that concerns her says Ameth'Aran
+twice and her spawn sits among the Ameth'Aran tablets. The first two oracles
+agreed, so Ameth'Aran it is. **Precedence is worth having written down for the
+run where the wiki is the one that is wrong.**
+
+**What a rectangle cannot do.** The derived footprint for Darkshore pulled in
+Jaedenar, Jadefire and Bloodvenom Post, all of them Felwood. Darkshore is an
+L-shaped coastal strip with Felwood inland of its southern half, and no box in
+two axes separates them. After being wrong twice from coordinates alone, every
+placement in this run came from what the quest text says or what the wiki states
+outright, and none from a point inside a box. The probe's own warning about
+points and areas is the thing to believe.
+
+**Adding a term can break an entry you never opened.** Writing "Arch Druid" and
+"Chief Archaeologist Greywhisker" made `Druid` and `Archaeologist` capitalised
+mid-sentence for the first time, which legitimised them as proper nouns
+everywhere. The validator then failed on `Druid` in Moonglade and
+`Archaeologist Flagongut` in the Deepwater Tavern, two entries this run did not
+touch. Both are real 1.12 terms and both were proved and filed rather than
+worked around. Twenty-four rows went in, each one checked against
+`creature_template`, `gameobject_template` or a named quest before it was
+written.
