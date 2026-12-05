@@ -230,6 +230,23 @@ def areas(path, zone):
     return zid, kids, hit[0]["ContinentID"]
 
 
+# The dev-leftover rule `tools/area-sweep.md` states, as a predicate. The first
+# version of this test was `name.startswith(("UNUSED", "Unused"))`, and the
+# client does not put the marker at the front: it writes "Orgrimmar UNUSED",
+# "Hunter Rise UNUSED", "Elder RiseUNUSED" with no space, "TESTAzshara" and
+# "Delete ME". Measured across all 47 zones with an entry, that spelling missed
+# 24 leftovers and stopped the gate on nine zones, of which only two held a real
+# unrecorded place. A gate that cries wolf on seven zones out of twenty-two
+# teaches whoever runs it next to skip the message.
+LEFTOVER = re.compile(r"UNUSED|\bUnused\b|^TEST|^Delete ME$|\*\*\*|DELETE ME"
+                      r"|Designer Island|Programmer Isle|GM Island|Prototype")
+
+
+def leftover(name):
+    """True for a name the client never meant a player to read."""
+    return bool(LEFTOVER.search(name))
+
+
 def registers():
     """Every area name written down anywhere, whatever the verdict was.
 
@@ -357,7 +374,7 @@ def main():
         hits = index.get(addon_entries.norm(name), [])
         if hits:
             mark = "ok      "
-        elif name in written_down or name.startswith(("UNUSED", "Unused")):
+        elif name in written_down or leftover(name):
             mark = "gap, logged"
         else:
             mark = "UNRECORDED"
@@ -463,6 +480,19 @@ def main():
         print("  seeded from %d spawns of %d quest-objective creatures, padded"
               " %.0f, trimmed %.0f%%" % (len(seed), len(wanted), args.pad,
                                          args.trim * 100))
+        # A derived box is only about one zone while the quests that seeded it
+        # stay in it. Azshara's send the player to Tanaris and Winterspring, so
+        # its box came out 10,275 by 6,421 and section 7 reported 1,667
+        # creatures. Measured over the 39 zones with an entry and a box, the
+        # median longest axis is 2,261 yards and no Eastern Kingdoms zone passes
+        # 3,534, so 4,000 is a line nothing legitimate sat above.
+        longest = max(x1 - x0, y1 - y0)
+        if longest > 4000:
+            print("  WARNING: the longest axis is %.0f yards against a median of"
+                  " 2,261 for\n  all zones measured. A box this wide is not"
+                  " about one zone, so sections 5\n  to 8 below are likely to"
+                  " include a neighbour's ground. Pass --box to\n  cut it down"
+                  " before reading a roster off it." % longest)
     else:
         x0 = x1 = y0 = y1 = None
         print("  Only %d usable seed spawns, too few to place a box. Everything"

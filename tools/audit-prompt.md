@@ -473,6 +473,27 @@ Darkshore one: the Circle of Ancients that meets at the Grove of the Ancients is
 the body that approved growing Teldrassil. **Section 3, the quests sorted
 elsewhere, has now produced the single best fact in two of four runs.**
 
+Measured afterwards over all 47 zones that have an entry, because a bug that
+hid half the world is worth costing. It hid nothing that was ever used: the four
+runs to date were three Eastern Kingdoms zones and Darkshore, and the only
+Kalimdor zones named earlier in the log come from the quest-text ranking, which
+never read a spawn. What it cost was availability. **Check the footprint's width
+before reading a roster off it.** Over 39 zones the median longest axis is 2,261
+yards and no Eastern Kingdoms zone passes 3,534; Azshara's came out 10,275 by
+6,421 and reported 1,667 creatures, because its quests send the player to Tanaris
+and Winterspring. The probe now warns above 4,000 yards. It warns rather than
+fails, because Tanaris spans 5,095 yards with 150 creatures in it and is simply
+an empty desert: width and density mean something only together.
+
+**Fix a gate's false positive rate as seriously as its misses.** Run over all 47
+zones, the register gate stopped on nine and named 26 areas, of which 24 were dev
+leftovers whose `UNUSED` the test missed because it looked only at the start of
+the name. The client writes `Orgrimmar UNUSED`, `Elder RiseUNUSED` and
+`TESTAzshara`. After the predicate was widened the gate stops on two zones and
+names the two real ones, which is what run 3 had said was left. **A gate that
+cries wolf on seven zones out of twenty-two teaches the next person to skip its
+message**, and that costs more than the misses it was written to catch.
+
 ### P8. Can two entries answer for one string?
 
 Now gated: `tools/validate.lua` fails on an alias colliding with another entry's

@@ -10790,3 +10790,79 @@ touch. Both are real 1.12 terms and both were proved and filed rather than
 worked around. Twenty-four rows went in, each one checked against
 `creature_template`, `gameobject_template` or a named quest before it was
 written.
+
+### 2026-12-05, measuring what the map-0 bug hid
+
+Not a zone run. The question was what the hard-coded continent filter cost,
+asked after run 4 found it. `tools/check-roster.py` was run over all 47 zones
+that have an entry, 22 in Kalimdor and 25 in the Eastern Kingdoms.
+
+**Nothing that was ever used. No conclusion in this log rested on the broken
+sections.** The probe exists only from P7 run 1, its four runs were Redridge
+Mountains, Western Plaguelands, Eastern Plaguelands and Darkshore, and the first
+three are on map 0 where the hard-coded value was right. The only Kalimdor zones
+named in the whole P7 section before run 4 appear in a candidate shortlist and in
+the zone ranking, and both of those read quest text lengths out of
+`quest_template`, which the map filter never touched. The cost was availability,
+not correctness, and the distinction is worth stating because the two call for
+different responses.
+
+**What became available.** In the 18 Kalimdor zones whose footprint is small
+enough to be about one zone: 61 questgiver greetings, 2,172 creatures and 1,016
+objects, none of which the probe could read before. The Eastern Kingdoms total
+for comparison is 82 greetings across 21 zones. Greetings are the thing worth
+counting, because the docstring calls them the best single source of character in
+the corpus and run 1's best find came out of them.
+
+**Two measurement traps, both hit before the numbers were believed.**
+
+The raw Kalimdor totals look like 201 greetings and 7,029 creatures. They are
+not. Four zones, Azshara, Feralas, Winterspring and Orgrimmar, account for 140
+of those greetings and 4,857 of the creatures between them, because their
+derived boxes are not about one zone. Azshara's came out 10,275 by 6,421 yards
+and reported 1,667 creatures, which is most of Kalimdor: its quests send the
+player to Tanaris and Winterspring, so the quest-objective seed is spread across
+the continent and a 2% trim cannot pull it back. **A derived footprint is only
+about one zone while the quests that seeded it stay in it.**
+
+So the box is now measured rather than assumed. Over the 39 zones with an entry
+and a box the median longest axis is 2,261 yards, and no Eastern Kingdoms zone
+passes 3,534. The probe now prints a warning above 4,000, naming the measurement
+and saying sections 5 to 8 are likely to include a neighbour's ground. It is a
+warning and not an exit code, because a wide box in a sparse zone is not
+necessarily wrong: Tanaris spans 5,095 yards and holds 150 creatures, which is
+an empty desert rather than a broken box. Width and density are different
+signals and only the pair of them means anything.
+
+**The second trap was the register gate crying wolf.** Run across all 47 zones
+it stopped on nine, naming 26 unrecorded child areas. Twenty-four of the 26 are
+dev leftovers it failed to recognise, because the test was
+`name.startswith(("UNUSED", "Unused"))` and the client does not put the marker
+at the front: `Orgrimmar UNUSED`, `Hunter Rise UNUSED`, `Elder RiseUNUSED` with
+no space at all, `The Pools of VisionUNUSED`, `TESTAzshara`, `Delete ME`. Seven
+Teldrassil children are the Darnassus terraces under that spelling and seven more
+are in the Barrens.
+
+The rule `tools/area-sweep.md` states in prose is now a predicate in the probe,
+matching the marker anywhere in the name. After the change the gate stops on two
+zones and names two areas: **Witherbark Caverns [1837] in Arathi Highlands and
+Thieves Camp [53] in Elwynn Forest.** Those are precisely the two run 3
+identified and left outside its zone bound, so run 3's count of six genuine
+unrecorded areas, four of them in Eastern Plaguelands, is confirmed from a
+different direction. The registers were right and the gate was noisy.
+
+**A gate that stops on seven zones out of twenty-two, with only two real
+findings between them, teaches whoever runs it next to skip the message.** That
+is the reason to fix a false positive rate rather than live with it, and it is
+the same lesson as the mislabelled bin in run 3 pointing the other way: a check
+is only worth what its output is worth to the person reading it.
+
+Verified by before and after across all 47 zones, which is stronger here than a
+synthetic break: nine zones stopping became two, both real ones still named, and
+the predicate was exercised directly on thirteen spellings including the four
+real places it must not absorb. The wide-box warning fires on Azshara and is
+silent on Redridge Mountains and Darkshore.
+
+**Still open, and now measured rather than guessed:** two unrecorded areas, both
+in the Eastern Kingdoms, waiting for the runs that take those zones. Four
+Kalimdor zones need a hand-placed `--box` before their roster means anything.
